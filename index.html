@@ -582,9 +582,26 @@ const MANA = (() => { const ok = /^[\w-]{40,90}$/; let v = (/^#m=([\w-]+)$/.exec
 if (MANA) { const a = document.getElementById("manaBk"); a.href = MANA; a.target = "_top"; a.hidden = false; if (location.hash.startsWith("#m=")) history.replaceState(null, "", location.pathname); }
 let state = load();
 
+(function fixState(){ const _td = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }, S = state, str = v => typeof v === "string", obj = v => v && typeof v === "object" && !Array.isArray(v), dt = v => str(v) && /^\d{4}-\d{2}-\d{2}$/.test(v) && !isNaN(Date.parse(v + "T12:00"));
+  for (const k of ["tasks","grades","interests","hard","styles","days","checkins","customSch","chat","errorLog","forever"]) if (!Array.isArray(S[k])) S[k] = [];
+  for (const k of ["progress","milestones","customSubjects","sch","col","td","rings"]) if (!obj(S[k])) S[k] = k === "rings" ? { study: 0, apply: 0, self: 0 } : {};
+  for (const k of ["mood","goal","essayNotes","promptAnswer","discoverQuery"]) if (!str(S[k])) S[k] = "";
+  for (const k of ["xp","focus","streak"]) S[k] = isFinite(+S[k]) && S[k] !== null ? Math.max(0, +S[k]) : 0;
+  if (!/^#[0-9a-f]{6}$/i.test(S.accent)) S.accent = "#7dd3fc";
+  S.tasks = S.tasks.filter(t => obj(t) && str(t.t) && t.t.trim()).slice(-500).map(t => Object.assign(t, { t: t.t.slice(0, 140), s: str(t.s) ? t.s : "Other", type: str(t.type) ? t.type : "Homework", d: dt(t.d) ? t.d : _td(), done: !!t.done, id: isFinite(+t.id) ? +t.id : Math.random() }));
+  S.grades = S.grades.filter(g => obj(g) && g.v !== "" && g.v != null && isFinite(+g.v)).map(g => Object.assign(g, { v: Math.max(0, Math.min(100, Math.round(+g.v))), s: str(g.s) ? g.s : "Other", d: dt(g.d) ? g.d : _td() }));
+  S.days = [...new Set(S.days.filter(dt))].slice(-800); S.checkins = S.checkins.filter(c => obj(c) && str(c.wk)).slice(-200).map(c => Object.assign(c, { win: str(c.win) ? c.win : "", block: str(c.block) ? c.block : "", help: str(c.help) ? c.help : "", en: isFinite(+c.en) && c.en !== null ? Math.max(1, Math.min(5, +c.en)) : 3 }));
+  for (const k of ["interests","hard","styles"]) S[k] = S[k].filter(str).slice(0, 40);
+  for (const k in S.sch) if (!obj(S.sch[k])) delete S.sch[k];
+  for (const k in S.td) if (typeof S.td[k] === "object" && S.td[k] !== null) delete S.td[k];
+  for (const k in S.progress) if (!obj(S.progress[k])) S.progress[k] = {};
+  if (!["home","today","learn","plan","me","tutor","errlog","live","discover","mentor","status","aid","college","collegeplan"].includes(S.view)) S.view = "today"; if (!str(S.theme)) S.theme = "peach";
+})();
+
+
 function load() {
-  try { const r = localStorage.getItem(KEY); if (r) return JSON.parse(r); } catch(e){}
-  return {
+  let o = null; try { const r = localStorage.getItem(KEY); if (r) o = JSON.parse(r); } catch(e){}
+  const d = {
     theme: "peach",
     streak: 0, lastOpen: null, xp: 0,
     rings: { study: 0, apply: 0, self: 0 },
@@ -601,6 +618,9 @@ function load() {
     customSubjects: {},  // {id: {name, inst, icon, grad, lectures, ...}}
     discoverQuery: ""
   };
+  if (!o || typeof o !== "object" || Array.isArray(o)) return d;
+  for (const k in o) { if (k === "__proto__" || k === "constructor") continue; const a = d[k], b = o[k]; if (!(k in d) || a === null || (Array.isArray(a) ? Array.isArray(b) : (typeof a === typeof b && (typeof a !== "object" || (b && !Array.isArray(b))) && (typeof a !== "number" || isFinite(b))))) d[k] = b; }
+  return d;
 }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){} }
 
@@ -1669,6 +1689,7 @@ function toggleMore(){ state.more = !state.more; save(); render(); }
 state.tasks = state.tasks || []; state.grades = state.grades || []; state.focus = state.focus || 0; state.mood = state.mood || "";
 state.interests = state.interests || ["Mechanical engineering"]; state.hard = state.hard || []; state.styles = state.styles || ["Videos"]; state.goal = state.goal || "";
 state.accent = state.accent || "#7dd3fc"; state.days = state.days || [];
+
 if (state.filter === "sat" || state.filter === "all") state.filter = "calc";
 const IC = { today:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>', learn:'<path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 7h6M9 11h4"/>', plan:'<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16M8 14h3M8 17h6"/>', college:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v6"/>', me:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>', fire:'<path d="M12 3c1 3 4 4.5 4 8.5A4 4 0 0 1 8 12c0-1.5.7-2.6 1.5-3.4C10 10 11 10 11 8.5 11 6.5 12 5 12 3z"/>', arrow:'<path d="M9 6l6 6-6 6"/>', plus:'<path d="M12 5v14M5 12h14"/>' };
 const ic = n => `<svg class="i" viewBox="0 0 24 24">${IC[n]}</svg>`;
@@ -1781,7 +1802,7 @@ function dlg(html){ const d=document.getElementById("dlg"); d.innerHTML=html; d.
 function addTask(){ dlg(`<div class="card-q">Add to plan</div><label class="m-l">What</label><input class="chat-in" id="tT" placeholder="e.g. Physics lab report"><label class="m-l">Subject</label><select id="tS">${SUBJECTS_P.map(x=>`<option>${x}</option>`).join("")}</select><label class="m-l">Type</label><select id="tY">${["Homework","Test","Project","College","Other"].map(x=>`<option>${x}</option>`).join("")}</select><label class="m-l">Due</label><input class="chat-in" id="tD" type="date" value="${TODAY()}"><div class="m-row"><button class="m-btn" onclick="saveTask()">Save</button><button class="m-btn alt" onclick="this.closest('dialog').close()">Cancel</button></div>`); }
 function saveTask(){ const t=document.getElementById("tT").value.trim(); if(!t) return toast("Add a title"); state.tasks.push({id:Date.now(), t:t.slice(0,80), s:document.getElementById("tS").value, type:document.getElementById("tY").value, d:document.getElementById("tD").value||TODAY(), done:false}); save(); document.getElementById("dlg").close(); render(); }
 function addGrade(){ dlg(`<div class="card-q">Current grade</div><label class="m-l">Subject</label><select id="gS">${SUBJECTS_P.map(x=>`<option>${x}</option>`).join("")}</select><label class="m-l">Grade %</label><input class="chat-in" id="gV" type="number" min="0" max="100" inputmode="numeric"><div class="m-row"><button class="m-btn" onclick="saveGrade()">Save</button><button class="m-btn alt" onclick="this.closest('dialog').close()">Cancel</button></div>`); }
-function saveGrade(){ const v=document.getElementById("gV").value, s=document.getElementById("gS").value; if(!v) return toast("Enter a number"); state.grades=state.grades.filter(g=>g.s!==s); state.grades.push({s, v:Math.max(0,Math.min(100,Math.round(+v))), d:TODAY()}); save(); document.getElementById("dlg").close(); render(); }
+function saveGrade(){ const v=document.getElementById("gV").value, s=document.getElementById("gS").value; if(!v || !isFinite(+v) || +v < 0 || +v > 100) return toast("Enter a grade from 0 to 100"); state.grades=state.grades.filter(g=>g.s!==s); state.grades.push({s, v:Math.max(0,Math.min(100,Math.round(+v))), d:TODAY()}); save(); document.getElementById("dlg").close(); render(); }
 function renderCollegeTab(){
   renderStatus();
   const sz = season();
