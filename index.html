@@ -314,6 +314,8 @@
   .ms-actions { display: flex; gap: 4px; flex-shrink: 0; }
   
   /* BACK BUTTON */
+  .mana-bk { display: block; max-width: 460px; margin: 0 auto; padding: calc(12px + env(safe-area-inset-top)) 18px 4px; font-weight: 900; font-size: 14px; color: inherit; text-decoration: none; }
+  .mana-bk[hidden] { display: none; }
   .back-btn { background: var(--surface); border: 1px solid var(--border); color: var(--text); border-radius: 12px; padding: 8px 14px; font-size: 12px; font-weight: 900; cursor: pointer; margin-bottom: 12px; font-family: inherit; box-shadow: var(--shadow); }
   .detail-h { font-size: 28px; font-weight: 900; letter-spacing: -0.8px; line-height: 1.05; margin-bottom: 4px; color: var(--text); }
   .detail-h .em { background: var(--grad-hero); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
@@ -419,6 +421,7 @@
 </head>
 <body data-theme="peach">
 
+<a class="mana-bk" id="manaBk" hidden>‹ Mana Illu</a>
 <div class="app" id="app"></div>
 <div class="sheet" id="sheet"></div>
 <div class="modal-bg" id="modalBg" onclick="if(event.target===this)closeModal()">
@@ -454,7 +457,7 @@ const SUBJECTS = {
   lit:     { hide:true, name:"¶ Lit",       icon:"¶",  prof:"Paul H. Fry",       inst:"Yale",     grad:"--grad-lit",     url:"https://oyc.yale.edu/english/engl-300" },
   env:     { hide:true, name:"⊕ Env",       icon:"⊕",  prof:"Ronald B. Smith",   inst:"Yale",     grad:"--grad-env",     url:"https://oyc.yale.edu/geology-and-geophysics/gg-140" },
   art:     { hide:true, name:"◐ Art",       icon:"◐",  prof:"Lisa Mazzola",      inst:"MoMA",     grad:"--grad-art",     url:"https://www.coursera.org/learn/modern-art-ideas" },
-  collin:  { name:"🎓 Collin",   icon:"🎓", prof:"Dual Credit",       inst:"Frisco ISD", grad:"--grad-collin",  url:"https://www.friscoisd.org/departments/dual-credit/collin-college/home" },
+  collin:  { name:"🎓 Collin",   icon:"🎓", prof:"Dual Credit",       inst:"Frisco ISD", grad:"--grad-collin",  url:"https://www.friscoisd.org/page/collin-college-dual-credit/" },
   algebra: { hide:true, name:"x² Algebra",  icon:"x²", prof:"Khan Academy",      inst:"Khan",     grad:"--grad-algebra", url:"https://www.khanacademy.org/math/algebra2" }
 };
 
@@ -474,23 +477,23 @@ const LECTURES = {
     {t:"Bluebook Test #5", m:"Test · 2h14m", u:"https://bluebook.collegeboard.org"},
     {t:"Bluebook Test #6 · Dress rehearsal", m:"Test · 2h14m", u:"https://bluebook.collegeboard.org"},
     {t:"Error-Log Redrill: weak categories", m:"Custom · 2h", u:"https://www.khanacademy.org/digital-sat"},
-    {t:"Mock from Princeton Review", m:"Test · 2h14m", u:"https://www.princetonreview.com/college-prep/sat-test-prep"},
+    {t:"Mock from Princeton Review", m:"Test · 2h14m", u:"https://www.princetonreview.com/college/free-sat-practice-test"},
     {t:"🎯 SAT TEST DAY · Aug 22", m:"REAL · 7:45 AM check-in", u:"https://bluebook.collegeboard.org"}
   ],
   calc: [
     {t:"Rate of Change", m:"Lec 1 · 50min", u:"https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lecture-1-derivatives/"},
-    {t:"Limits & Continuity", m:"Lec 2 · 50min", u:"https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lecture-2-limits-and-continuity/"},
-    {t:"Derivatives", m:"Lec 3 · 50min", u:"https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lecture-3-derivatives-of-products-quotients-sine-and-cosine/"},
-    {t:"Chain Rule", m:"Lec 4 · 50min", u:"https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lecture-4-chain-rule-and-higher-derivatives/"},
-    {t:"Implicit Differentiation", m:"Lec 5 · 50min", u:"https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lecture-5-implicit-differentiation-inverses/"},
+    {t:"Limits & Continuity", m:"Lec 2 · 50min", u:"https://www.youtube.com/watch?v=ryLdyDrBfvI"},
+    {t:"Derivatives", m:"Lec 3 · 50min", u:"https://www.youtube.com/watch?v=kCPVBl953eY"},
+    {t:"Chain Rule", m:"Lec 4 · 50min", u:"https://www.youtube.com/watch?v=4sTKcvYMNxk"},
+    {t:"Implicit Differentiation", m:"Lec 5 · 50min", u:"https://www.youtube.com/watch?v=5q_3FDOkVRQ"},
     {t:"Exponential & Log", m:"Lec 6 · 50min", u:"https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lecture-6-exponential-and-log/"},
-    {t:"Hyperbolic Functions", m:"Lec 7 · 50min", u:"https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lecture-7-hyperbolic-functions/"},
+    {t:"Hyperbolic Functions", m:"Lec 7 · 50min", u:"https://www.youtube.com/watch?v=eHJuAByQf5A"},
     {t:"Linear & Quadratic Approx", m:"Lec 9 · 50min", u:"https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lecture-9-linear-and-quadratic-approximations/"},
     {t:"Curve Sketching", m:"Lec 10 · 50min", u:"https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lecture-10-curve-sketching/"},
     {t:"Related Rates", m:"Lec 12 · 50min", u:"https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lecture-12-related-rates/"},
     {t:"Definite Integrals", m:"Lec 18 · 50min", u:"https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lecture-18-definite-integrals/"},
     {t:"Fundamental Theorem", m:"Lec 20 · 50min", u:"https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lecture-20-second-fundamental-theorem/"},
-    {t:"Apps of Integration", m:"Lec 21 · 50min", u:"https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lecture-21-applications-to-logarithms-and-geometry/"},
+    {t:"Apps of Integration", m:"Lec 21 · 50min", u:"https://www.youtube.com/watch?v=_JXPe2J069c"},
     {t:"Methods of Integration", m:"Lec 29 · 50min", u:"https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lecture-29-partial-fractions/"},
     {t:"Volumes", m:"Lec 24", u:"https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/video_galleries/video-lectures/"},
     {t:"Final Review", m:"Lec 36+", u:"https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/video_galleries/video-lectures/"}
@@ -500,12 +503,12 @@ const LECTURES = {
     {t:"Story Proofs, Axioms", m:"Lec 2 · 47min", u:"https://www.youtube.com/watch?v=FJd_1H3rZGg"},
     {t:"Birthday Problem", m:"Lec 3 · 47min", u:"https://www.youtube.com/watch?v=LZ5Wergp_PA"},
     {t:"Conditional Probability", m:"Lec 4 · 47min", u:"https://www.youtube.com/watch?v=P7NE4WF8j-Q"},
-    {t:"Random Variables", m:"Lec 5 · 47min", u:"https://www.youtube.com/watch?v=fDcjhAKuhqQ"},
+    {t:"Conditioning, Total Probability", m:"Lec 5 · 47min", u:"https://www.youtube.com/watch?v=JzDvVgNDxo8"},
     {t:"Monty Hall, Simpson's", m:"Lec 6 · 47min", u:"https://www.youtube.com/watch?v=fDcjhAKuhqQ"},
-    {t:"Independence", m:"Lec 9 · 47min", u:"https://www.youtube.com/watch?v=LX2q356N2rU"},
+    {t:"Expectation, Indicators", m:"Lec 9 · 47min", u:"https://www.youtube.com/watch?v=LX2q356N2rU"},
     {t:"Poisson Distribution", m:"Lec 11 · 47min", u:"https://www.youtube.com/watch?v=TD1N4hxqMzY"},
-    {t:"Universality of Uniform", m:"Lec 13 · 47min", u:"https://www.youtube.com/watch?v=ywvjkqoZ-ms"},
-    {t:"Midterm Review", m:"Lec 15 · 47min", u:"https://www.youtube.com/watch?v=72QjzHnYvL0"},
+    {t:"Normal Distribution", m:"Lec 13 · 47min", u:"https://www.youtube.com/watch?v=72QjzHnYvL0"},
+    {t:"Midterm Review", m:"Lec 15 · 47min", u:"https://www.youtube.com/watch?v=yFRZf81sB5k"},
     {t:"MGFs", m:"Lec 17 · 47min", u:"https://www.youtube.com/watch?v=N8O6zd6vTZ8"},
     {t:"Joint Distributions", m:"Lec 19 · 47min", u:"https://www.youtube.com/watch?v=J70dP_AECzQ"},
     {t:"Covariance", m:"Lec 21 · 47min", u:"https://www.youtube.com/watch?v=IujCYxtpszU"},
@@ -562,7 +565,7 @@ const LECTURES = {
     {t:"HIST 1302 · US History II", m:"Spring 2027 · 3 cr", u:"https://www.collin.edu/"},
     {t:"GOVT 2306 · Texas Gov", m:"Spring 2027 · 3 cr", u:"https://www.collin.edu/"},
     {t:"⚠ Watch 70% floor in every class", m:"Below 70% blocks future dual credit in that subject", u:""},
-    {t:"⚠ Order transcript by Nov 15, 2026", m:"Order through Workday, 1-2 weeks delivery", u:"https://www.collin.edu/transcripts/"},
+    {t:"⚠ Order transcript by Nov 15, 2026", m:"Order through Workday, 1-2 weeks delivery", u:"https://www.collin.edu/register/transcripts"},
     {t:"⚠ Jan 16, 2027 Spring HARD STOP", m:"$100 late fee after", u:""},
     {t:"⚠ Feb 3, 2027 CENSUS DATE", m:"Last drop date · C/D/F is PERMANENT", u:""}
   ]
@@ -570,11 +573,11 @@ const LECTURES = {
 
 const LIVE_SESSIONS = [
   { t:"Schoolhouse.world · SAT Bootcamp", o:"Sal Khan's free live SAT cohort", g:"--grad-sat", i:"▲", u:"https://schoolhouse.world/sat-bootcamp" },
-  { t:"Schoolhouse.world · AP Calc", o:"Free peer tutoring · live Zoom", g:"--grad-calc", i:"∫", u:"https://schoolhouse.world/topics/ap-calc" },
-  { t:"Schoolhouse.world · AP Stats", o:"Free live group tutoring", g:"--grad-stats", i:"Σ", u:"https://schoolhouse.world/topics/ap-statistics" },
+  { t:"Schoolhouse.world · AP Calc", o:"Free peer tutoring · live Zoom", g:"--grad-calc", i:"∫", u:"https://schoolhouse.world/" },
+  { t:"Schoolhouse.world · AP Stats", o:"Free live group tutoring", g:"--grad-stats", i:"Σ", u:"https://schoolhouse.world/" },
   { t:"Khan SAT + Khanmigo AI", o:"Official CB partnership + AI", g:"--grad-sat", i:"▲", u:"https://www.khanacademy.org/digital-sat" },
-  { t:"Schoolhouse.world · AP English", o:"Rhetorical analysis + FRQ", g:"--grad-lit", i:"¶", u:"https://schoolhouse.world/topics/ap-english-language" },
-  { t:"Schoolhouse.world · AP Env Sci", o:"Live APES tutoring", g:"--grad-env", i:"⊕", u:"https://schoolhouse.world/topics/ap-environmental-science" },
+  { t:"Schoolhouse.world · AP English", o:"Rhetorical analysis + FRQ", g:"--grad-lit", i:"¶", u:"https://schoolhouse.world/" },
+  { t:"Schoolhouse.world · AP Env Sci", o:"Live APES tutoring", g:"--grad-env", i:"⊕", u:"https://schoolhouse.world/" },
   { t:"Fiveable AP Cram Streams", o:"Free live AP review streams", g:"--grad-stats", i:"★", u:"https://library.fiveable.me/" },
   { t:"Frisco Library · Brainfuse", o:"24/7 free live tutor (library card)", g:"--grad-lit", i:"📚", u:"https://www.friscolibrary.com/" },
   { t:"MoMA Free Programs", o:"Virtual studio + artist talks", g:"--grad-art", i:"◐", u:"https://www.moma.org/calendar/" },
@@ -608,18 +611,18 @@ let AES_MILESTONES = [];
 const CATALOG = {
   "🔥 trending for class of 2027": [
     {id:"physics", name:"AP Physics 1", inst:"MIT (Walter Lewin)", icon:"⚡", grad:"linear-gradient(135deg,#4a90e2,#7b68ee)", diff:"Intermediate", hrs:"22h", desc:"The legendary MIT 8.01 — Lewin's chalkboard pendulums.", lectures:[
-      {t:"Powers of 10, Units, Dimensions",m:"Lec 1 · 49min",u:"https://ocw.mit.edu/courses/8-01-physics-i-classical-mechanics-fall-1999/video_galleries/video-lectures/"},
-      {t:"1D Kinematics",m:"Lec 2 · 49min",u:"https://ocw.mit.edu/courses/8-01-physics-i-classical-mechanics-fall-1999/video_galleries/video-lectures/"},
-      {t:"Vectors",m:"Lec 3 · 49min",u:"https://ocw.mit.edu/courses/8-01-physics-i-classical-mechanics-fall-1999/video_galleries/video-lectures/"},
-      {t:"3D Kinematics",m:"Lec 4 · 49min",u:"https://ocw.mit.edu/courses/8-01-physics-i-classical-mechanics-fall-1999/video_galleries/video-lectures/"},
-      {t:"Circular Motion",m:"Lec 5 · 49min",u:"https://ocw.mit.edu/courses/8-01-physics-i-classical-mechanics-fall-1999/video_galleries/video-lectures/"},
-      {t:"Newton's Laws",m:"Lec 6 · 49min",u:"https://ocw.mit.edu/courses/8-01-physics-i-classical-mechanics-fall-1999/video_galleries/video-lectures/"},
-      {t:"Weight, Free Fall",m:"Lec 7 · 49min",u:"https://ocw.mit.edu/courses/8-01-physics-i-classical-mechanics-fall-1999/video_galleries/video-lectures/"},
-      {t:"Friction",m:"Lec 8 · 49min",u:"https://ocw.mit.edu/courses/8-01-physics-i-classical-mechanics-fall-1999/video_galleries/video-lectures/"},
-      {t:"Hooke's Law, SHM",m:"Lec 10 · 49min",u:"https://ocw.mit.edu/courses/8-01-physics-i-classical-mechanics-fall-1999/video_galleries/video-lectures/"},
-      {t:"Work, Energy, Power",m:"Lec 11 · 49min",u:"https://ocw.mit.edu/courses/8-01-physics-i-classical-mechanics-fall-1999/video_galleries/video-lectures/"},
-      {t:"Momentum",m:"Lec 15 · 49min",u:"https://ocw.mit.edu/courses/8-01-physics-i-classical-mechanics-fall-1999/video_galleries/video-lectures/"},
-      {t:"Angular Momentum",m:"Lec 20 · 49min",u:"https://ocw.mit.edu/courses/8-01-physics-i-classical-mechanics-fall-1999/video_galleries/video-lectures/"}
+      {t:"Powers of 10, Units, Dimensions",m:"Lec 1 · 49min",u:"https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/"},
+      {t:"1D Kinematics",m:"Lec 2 · 49min",u:"https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/"},
+      {t:"Vectors",m:"Lec 3 · 49min",u:"https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/"},
+      {t:"3D Kinematics",m:"Lec 4 · 49min",u:"https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/"},
+      {t:"Circular Motion",m:"Lec 5 · 49min",u:"https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/"},
+      {t:"Newton's Laws",m:"Lec 6 · 49min",u:"https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/"},
+      {t:"Weight, Free Fall",m:"Lec 7 · 49min",u:"https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/"},
+      {t:"Friction",m:"Lec 8 · 49min",u:"https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/"},
+      {t:"Hooke's Law, SHM",m:"Lec 10 · 49min",u:"https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/"},
+      {t:"Work, Energy, Power",m:"Lec 11 · 49min",u:"https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/"},
+      {t:"Momentum",m:"Lec 15 · 49min",u:"https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/"},
+      {t:"Angular Momentum",m:"Lec 20 · 49min",u:"https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/"}
     ]},
     {id:"cs50", name:"CS50: Intro to CompSci", inst:"Harvard (David Malan)", icon:"💻", grad:"linear-gradient(135deg,#e54b4b,#ffa07a)", diff:"Beginner", hrs:"30h", desc:"Most-watched CS course on Earth. Real Harvard credit available.", lectures:[
       {t:"Lecture 0: Scratch",m:"~2h · YouTube",u:"https://cs50.harvard.edu/x/2024/weeks/0/"},
@@ -667,13 +670,13 @@ const CATALOG = {
   "🌍 languages": [
     {id:"spanish", name:"Spanish", inst:"Duolingo + Coffee Break", icon:"🇪🇸", grad:"linear-gradient(135deg,#ff6b35,#ffd23f)", diff:"Beginner", hrs:"Flexible", desc:"Duolingo daily + Coffee Break podcast = real fluency path.", lectures:[
       {t:"Duolingo Spanish Unit 1",m:"~3 weeks",u:"https://www.duolingo.com/course/es/en/Learn-Spanish"},
-      {t:"Coffee Break Spanish: Season 1",m:"40 episodes",u:"https://radiolingua.com/coffeebreakspanish/"},
+      {t:"Coffee Break Spanish: Season 1",m:"40 episodes",u:"https://coffeebreaklanguages.com/coffeebreakspanish/"},
       {t:"Duolingo Unit 2-3",m:"~3 weeks",u:"https://www.duolingo.com/course/es/en/Learn-Spanish"},
       {t:"Easy Spanish street videos",m:"YouTube",u:"https://www.youtube.com/c/EasySpanish"},
-      {t:"Coffee Break Season 2",m:"40 episodes",u:"https://radiolingua.com/coffeebreakspanish/"},
+      {t:"Coffee Break Season 2",m:"40 episodes",u:"https://coffeebreaklanguages.com/coffeebreakspanish/"},
       {t:"Duolingo Unit 4-5",m:"~3 weeks",u:"https://www.duolingo.com/course/es/en/Learn-Spanish"},
       {t:"Dreaming Spanish (input)",m:"YouTube",u:"https://www.dreamingspanish.com/"},
-      {t:"Coffee Break Season 3",m:"40 episodes",u:"https://radiolingua.com/coffeebreakspanish/"},
+      {t:"Coffee Break Season 3",m:"40 episodes",u:"https://coffeebreaklanguages.com/coffeebreakspanish/"},
       {t:"Spanish with Paul (grammar)",m:"YouTube",u:"https://www.youtube.com/c/LearnSpanishwithPaul"},
       {t:"News in Slow Spanish",m:"Podcast",u:"https://www.newsinslowspanish.com/"},
       {t:"Duolingo Unit 6+",m:"Ongoing",u:"https://www.duolingo.com/course/es/en/Learn-Spanish"},
@@ -681,13 +684,13 @@ const CATALOG = {
     ]},
     {id:"french", name:"French", inst:"Duolingo + Coffee Break", icon:"🇫🇷", grad:"linear-gradient(135deg,#0055a4,#ef4135)", diff:"Beginner", hrs:"Flexible", desc:"Same proven stack, en français.", lectures:[
       {t:"Duolingo French Unit 1",m:"~3 weeks",u:"https://www.duolingo.com/course/fr/en/Learn-French"},
-      {t:"Coffee Break French S1",m:"40 episodes",u:"https://radiolingua.com/coffeebreakfrench/"},
+      {t:"Coffee Break French S1",m:"40 episodes",u:"https://coffeebreaklanguages.com/coffeebreakfrench/"},
       {t:"Duolingo Unit 2-3",m:"~3 weeks",u:"https://www.duolingo.com/course/fr/en/Learn-French"},
       {t:"Easy French street videos",m:"YouTube",u:"https://www.youtube.com/c/EasyFrench"},
-      {t:"Coffee Break S2",m:"40 episodes",u:"https://radiolingua.com/coffeebreakfrench/"},
+      {t:"Coffee Break S2",m:"40 episodes",u:"https://coffeebreaklanguages.com/coffeebreakfrench/"},
       {t:"Duolingo Unit 4-5",m:"~3 weeks",u:"https://www.duolingo.com/course/fr/en/Learn-French"},
       {t:"InnerFrench podcast",m:"Intermediate",u:"https://innerfrench.com/"},
-      {t:"Coffee Break S3",m:"40 episodes",u:"https://radiolingua.com/coffeebreakfrench/"},
+      {t:"Coffee Break S3",m:"40 episodes",u:"https://coffeebreaklanguages.com/coffeebreakfrench/"},
       {t:"Français Authentique",m:"YouTube",u:"https://www.francaisauthentique.com/"},
       {t:"News in Slow French",m:"Podcast",u:"https://www.newsinslowfrench.com/"},
       {t:"Duolingo Unit 6+",m:"Ongoing",u:"https://www.duolingo.com/course/fr/en/Learn-French"},
@@ -702,7 +705,7 @@ const CATALOG = {
       {t:"Hindi Pandit",m:"YouTube",u:"https://www.youtube.com/c/HindiPandit"},
       {t:"Reading children's books",m:"e.g. Akbar-Birbal",u:"https://www.epustakalay.com/"},
       {t:"Bollywood w/subs (RRR, 3 Idiots)",m:"Film",u:"https://www.imdb.com/list/ls004021610/"},
-      {t:"Coffee Break Hindi (if available)",m:"Podcast",u:"https://radiolingua.com/"},
+      {t:"Coffee Break Hindi (if available)",m:"Podcast",u:"https://coffeebreaklanguages.com/"},
       {t:"Daily speak w/family",m:"Practice",u:""},
       {t:"News in slow Hindi",m:"Podcast",u:"https://www.youtube.com/results?search_query=slow+hindi+news"},
       {t:"Write 1 paragraph daily",m:"Practice",u:""}
@@ -812,18 +815,18 @@ const CATALOG = {
   ],
   "💼 future skills": [
     {id:"econ", name:"Microeconomics", inst:"MIT (Jonathan Gruber)", icon:"📊", grad:"linear-gradient(135deg,#059669,#0891b2)", diff:"Beginner", hrs:"24h", desc:"How markets, prices, and incentives really work.", lectures:[
-      {t:"Intro & Supply/Demand",m:"Lec 1",u:"https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2018/"},
-      {t:"Preferences & Utility",m:"Lec 2",u:"https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2018/"},
-      {t:"Demand Curves",m:"Lec 5",u:"https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2018/"},
-      {t:"Production",m:"Lec 7",u:"https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2018/"},
-      {t:"Costs",m:"Lec 8",u:"https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2018/"},
-      {t:"Competition",m:"Lec 10",u:"https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2018/"},
-      {t:"Monopoly",m:"Lec 14",u:"https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2018/"},
-      {t:"Game Theory",m:"Lec 17",u:"https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2018/"},
-      {t:"Externalities",m:"Lec 19",u:"https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2018/"},
-      {t:"Public Goods",m:"Lec 20",u:"https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2018/"},
-      {t:"Inequality",m:"Lec 22",u:"https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2018/"},
-      {t:"Health Care",m:"Lec 24",u:"https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2018/"}
+      {t:"Intro & Supply/Demand",m:"Lec 1",u:"https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/"},
+      {t:"Preferences & Utility",m:"Lec 2",u:"https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/"},
+      {t:"Demand Curves",m:"Lec 5",u:"https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/"},
+      {t:"Production",m:"Lec 7",u:"https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/"},
+      {t:"Costs",m:"Lec 8",u:"https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/"},
+      {t:"Competition",m:"Lec 10",u:"https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/"},
+      {t:"Monopoly",m:"Lec 14",u:"https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/"},
+      {t:"Game Theory",m:"Lec 17",u:"https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/"},
+      {t:"Externalities",m:"Lec 19",u:"https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/"},
+      {t:"Public Goods",m:"Lec 20",u:"https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/"},
+      {t:"Inequality",m:"Lec 22",u:"https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/"},
+      {t:"Health Care",m:"Lec 24",u:"https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/"}
     ]},
     {id:"finlit", name:"Personal Finance", inst:"Khan Academy", icon:"💰", grad:"linear-gradient(135deg,#16a34a,#84cc16)", diff:"Beginner", hrs:"12h", desc:"Budgeting, taxes, credit, investing — what school doesn't teach.", lectures:[
       {t:"Budgeting",m:"Unit 1",u:"https://www.khanacademy.org/college-careers-more/personal-finance"},
@@ -840,18 +843,18 @@ const CATALOG = {
       {t:"Buying a Home",m:"Unit 12",u:"https://www.khanacademy.org/college-careers-more/personal-finance"}
     ]},
     {id:"datasci", name:"Data Science", inst:"Harvard (PH125)", icon:"📈", grad:"linear-gradient(135deg,#0ea5e9,#22d3ee)", diff:"Intermediate", hrs:"40h", desc:"R, statistics, real datasets. PH125 is the gold-standard data science path.", lectures:[
-      {t:"R Basics",m:"Wk 1",u:"https://www.edx.org/course/data-science-r-basics"},
-      {t:"Visualization",m:"Wk 2",u:"https://www.edx.org/course/data-science-visualization"},
-      {t:"Probability",m:"Wk 3",u:"https://www.edx.org/course/data-science-probability"},
-      {t:"Inference & Modeling",m:"Wk 4",u:"https://www.edx.org/course/data-science-inference-and-modeling"},
-      {t:"Productivity Tools",m:"Wk 5",u:"https://www.edx.org/course/data-science-productivity-tools"},
-      {t:"Wrangling",m:"Wk 6",u:"https://www.edx.org/course/data-science-wrangling"},
-      {t:"Linear Regression",m:"Wk 7",u:"https://www.edx.org/course/data-science-linear-regression"},
-      {t:"Machine Learning",m:"Wk 8",u:"https://www.edx.org/course/data-science-machine-learning"},
-      {t:"Capstone setup",m:"Wk 9",u:"https://www.edx.org/course/data-science-capstone"},
-      {t:"Recommendation System",m:"Wk 10",u:"https://www.edx.org/course/data-science-capstone"},
-      {t:"Capstone Project",m:"Wk 11",u:"https://www.edx.org/course/data-science-capstone"},
-      {t:"Final Submission",m:"Wk 12",u:"https://www.edx.org/course/data-science-capstone"}
+      {t:"R Basics",m:"Wk 1",u:"https://pll.harvard.edu/course/data-science-r-basics"},
+      {t:"Visualization",m:"Wk 2",u:"https://pll.harvard.edu/course/data-science-visualization"},
+      {t:"Probability",m:"Wk 3",u:"https://pll.harvard.edu/course/data-science-probability"},
+      {t:"Inference & Modeling",m:"Wk 4",u:"https://pll.harvard.edu/course/data-science-inference-and-modeling"},
+      {t:"Productivity Tools",m:"Wk 5",u:"https://pll.harvard.edu/course/data-science-productivity-tools"},
+      {t:"Wrangling",m:"Wk 6",u:"https://pll.harvard.edu/course/data-science-wrangling"},
+      {t:"Linear Regression",m:"Wk 7",u:"https://pll.harvard.edu/course/data-science-linear-regression"},
+      {t:"Machine Learning",m:"Wk 8",u:"https://pll.harvard.edu/course/data-science-machine-learning"},
+      {t:"Capstone setup",m:"Wk 9",u:"https://pll.harvard.edu/course/data-science-capstone"},
+      {t:"Recommendation System",m:"Wk 10",u:"https://pll.harvard.edu/course/data-science-capstone"},
+      {t:"Capstone Project",m:"Wk 11",u:"https://pll.harvard.edu/course/data-science-capstone"},
+      {t:"Final Submission",m:"Wk 12",u:"https://pll.harvard.edu/course/data-science-capstone"}
     ]},
     {id:"ai", name:"Intro to AI", inst:"Harvard CS50 AI", icon:"🤖", grad:"linear-gradient(135deg,#7c3aed,#ec4899)", diff:"Intermediate", hrs:"30h", desc:"Build your own AI. Search, knowledge, neural nets, NLP.", lectures:[
       {t:"Search",m:"Wk 0",u:"https://cs50.harvard.edu/ai/2024/weeks/0/"},
@@ -865,7 +868,7 @@ const CATALOG = {
       {t:"Project: Knowledge",m:"Pset 1",u:"https://cs50.harvard.edu/ai/2024/projects/1/"},
       {t:"Project: Uncertainty",m:"Pset 2",u:"https://cs50.harvard.edu/ai/2024/projects/2/"},
       {t:"Project: Neural net",m:"Pset 4",u:"https://cs50.harvard.edu/ai/2024/projects/4/"},
-      {t:"Final Project",m:"Free choice",u:"https://cs50.harvard.edu/ai/2024/project/"}
+      {t:"Final Project",m:"Free choice",u:"https://cs50.harvard.edu/ai/"}
     ]}
   ],
   "🎨 creative": [
@@ -916,6 +919,8 @@ const CATALOG = {
 
 // ===================== STATE =====================
 const KEY = "vibha.v6";
+const MANA = (() => { const ok = /^[\w-]{40,90}$/; let v = (/^#m=([\w-]+)$/.exec(location.hash || "") || [])[1]; try { if (v && ok.test(v)) localStorage.setItem("manaId", v); else v = localStorage.getItem("manaId"); } catch (e) {} return v && ok.test(v) ? "https://script.google.com/macros/s/" + v + "/exec" : ""; })();
+if (MANA) { const a = document.getElementById("manaBk"); a.href = MANA; a.target = "_top"; a.hidden = false; if (location.hash.startsWith("#m=")) history.replaceState(null, "", location.pathname); }
 let state = load();
 
 function load() {
