@@ -1455,7 +1455,7 @@ function lockCard(){
   if (STATUS_STATE === "loading") return `<div class="card"><div class="card-label">My college status</div><div class="m-sub">Loading...</div></div>`;
   if (STATUS_STATE === "none") return `<div class="card"><div class="card-label">My college status</div><div class="m-sub">No status has been published yet. Ask Dad to update it.</div></div>`;
   return `<div class="card m-card"><div class="card-label"><span>My college status</span></div>
-    <div class="m-sub">Enter the family passcode to see your schools, deadlines and to-dos.</div>
+    <div class="m-sub">Enter the family passcode once to see your schools, real deadlines and step-by-step to-dos. It stays unlocked on this phone.</div>
     <input class="chat-in" id="passIn" type="password" placeholder="Passcode" autocomplete="off" onkeypress="if(event.key==='Enter')doUnlock()">
     <label class="m-elig" style="margin:8px 0"><input type="checkbox" id="passRem" checked> Remember on this device</label>
     ${STATUS_MSG ? `<div class="m-sub" style="color:var(--accent)">${escapeH(STATUS_MSG)}</div>` : ""}
@@ -1747,6 +1747,7 @@ function mentorLines(){
 function nextMoves(){
   const m = [];
   state.tasks.filter(t=>!t.done && dTo(t.d)<=3).sort((a,b)=>a.d.localeCompare(b.d)).forEach(t=>m.push({t:t.t, sub:t.type+" · "+t.s, d:t.d, act:`go('plan')`}));
+  if (STATUS_STATE==="ok") (STATUS.todos||[]).filter(t=>!state.td[t.id] && t.due && dleft(t.due)<=21).sort((a,b)=>a.due.localeCompare(b.due)).slice(0,3).forEach(t=>m.push({t:t.t, sub:(t.who==="Parents"?"Parents · ":"")+(((t.how||[])[0])||"Tap for the steps"), d:t.due, act:`go('status')`}));
   if (STATUS_STATE==="ok") openItems().filter(s=>dleft(s.d)<=14).slice(0,2).forEach(s=>m.push({t:s.t, sub:"Scholarship or college to-do", d:s.d, act:`go('aid')`}));
   seasonOpen().forEach(o=>m.push({t:o.t, sub:o.why || season().n, d:o.d, act:`go('college')`}));
   return m.slice(0,4);
@@ -1768,9 +1769,10 @@ function renderToday(){
     <div class="bar"><i style="width:${Math.round(done/sz.items.length*100)}%"></i></div><div class="aes-traj" style="margin-top:6px">${done} of ${sz.items.length} season goals done</div>
     ${mentorLines().map(l=>`<p class="m-p" style="color:var(--tx)">${l}</p>`).join("")}</div>`;
   const mv = nextMoves();
+  if (STATUS_STATE !== "ok") h += `<h2>Your real deadlines</h2>` + lockCard();
   h += `<h2>Next moves</h2><div class="card">${mv.length ? mv.map(x=>`<div class="item tap" onclick="${x.act}" style="cursor:pointer"><div style="flex:1;min-width:0"><b>${E(x.t)}</b><div class="m-sub">${E(x.sub)}</div></div>${dueTag(x.d)}${ic("arrow")}</div>`).join("") : `<p class="m-sub" style="margin:0">All clear. Add homework or a test in Plan.</p>`}</div>`;
   h += `<h2>Focus</h2><div class="card"><div class="m-top"><div><div class="m-title">25-minute focus block</div><div class="m-sub">Phone face down · ${state.focus} done</div></div><div class="timer" id="ft">${ftText()}</div></div><div class="m-row"><button class="m-btn" onclick="ftToggle()">${FT?"Stop":"Start focus"}</button></div></div>`;
-  h += `<h2>College</h2>` + statusCard();
+  if (STATUS_STATE === "ok") h += `<h2>College</h2>` + statusCard();
   h += `<h2>Check-in</h2><div class="card"><div class="m-sub">How's today? The plan adjusts.</div><div class="m-row">${[["great","Great"],["ok","Okay"],["tired","Tired"],["stressed","Stressed"]].map(([k,t])=>`<span class="chip" aria-pressed="${state.mood===k}" onclick="state.mood='${k}';save();render()">${t}</span>`).join("")}<button class="m-btn alt" onclick="go('mentor')">Weekly check-in</button></div></div>`;
   appEl.innerHTML = h;
 }
