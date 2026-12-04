@@ -578,7 +578,7 @@ const CATALOG = {
 
 // ===================== STATE =====================
 const KEY = "vibha.v6";
-const MANA = (() => { const ok = /^[\w-]{40,90}$/; let v = (/^#m=([\w-]+)$/.exec(location.hash || "") || [])[1]; try { if (v && ok.test(v)) localStorage.setItem("manaId", v); else v = localStorage.getItem("manaId"); } catch (e) {} return v && ok.test(v) ? "https://script.google.com/macros/s/" + v + "/exec" : ""; })();
+const MANA = (() => { const ok = /^[\w-]{40,90}$/; let v = (/^#m=([\w-]+)$/.exec(location.hash || "") || [])[1]; try { if (v && ok.test(v)) localStorage.setItem("manaId", v); else v = localStorage.getItem("manaId"); } catch (e) {} return v && ok.test(v) ? "https://vamshijogim.github.io/mana-illu/" : ""; })();
 if (MANA) { const a = document.getElementById("manaBk"); a.href = MANA; a.target = "_top"; a.hidden = false; if (location.hash.startsWith("#m=")) history.replaceState(null, "", location.pathname); }
 let state = load();
 
@@ -1439,6 +1439,8 @@ async function initStatus(){
     ENC_FILE = await r.json();
   } catch(e) { STATUS_STATE = "none"; render(); return; }
   STATUS_STATE = "locked";
+  const hk = (/[#&]k=([\w-]{20,80})/.exec(location.hash || "") || [])[1];
+  if (hk && await tryUnlock(hk, true)) { render(); return; }
   const saved = lsGet("vibha.pass");
   if (saved) await tryUnlock(saved, false);
   render();
