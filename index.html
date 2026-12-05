@@ -578,8 +578,8 @@ const CATALOG = {
 
 // ===================== STATE =====================
 const KEY = "vibha.v6";
-const MANA = (() => { const ok = /^[\w-]{40,90}$/; let v = (/^#m=([\w-]+)$/.exec(location.hash || "") || [])[1]; try { if (v && ok.test(v)) localStorage.setItem("manaId", v); else v = localStorage.getItem("manaId"); } catch (e) {} return v && ok.test(v) ? "https://vamshijogim.github.io/mana-illu/" : ""; })();
-if (MANA) { const a = document.getElementById("manaBk"); a.href = MANA; a.target = "_top"; a.hidden = false; if (location.hash.startsWith("#m=")) history.replaceState(null, "", location.pathname); }
+const MANA = (() => { const ok = /^[\w-]{40,90}$/; let v = (/#m=([\w-]+)/.exec(location.hash || "") || [])[1]; try { if (v && ok.test(v)) localStorage.setItem("manaId", v); else v = localStorage.getItem("manaId"); } catch (e) {} return v && ok.test(v) ? "https://vamshijogim.github.io/mana-illu/" : ""; })();
+if (MANA) { const a = document.getElementById("manaBk"); a.href = MANA; a.target = "_top"; a.hidden = false; if (/#m=/.test(location.hash) && !/[#&]k=/.test(location.hash)) history.replaceState(null, "", location.pathname); }
 let state = load();
 
 (function fixState(){ const _td = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }, S = state, str = v => typeof v === "string", obj = v => v && typeof v === "object" && !Array.isArray(v), dt = v => str(v) && /^\d{4}-\d{2}-\d{2}$/.test(v) && !isNaN(Date.parse(v + "T12:00"));
@@ -1440,7 +1440,7 @@ async function initStatus(){
   } catch(e) { STATUS_STATE = "none"; render(); return; }
   STATUS_STATE = "locked";
   const hk = (/[#&]k=([\w-]{20,80})/.exec(location.hash || "") || [])[1];
-  if (hk && await tryUnlock(hk, true)) { render(); return; }
+  if (hk && await tryUnlock(hk, true)) { try { history.replaceState(null, "", location.pathname); } catch (e) {} render(); return; }
   const saved = lsGet("vibha.pass");
   if (saved) await tryUnlock(saved, false);
   render();
