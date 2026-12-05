@@ -1447,7 +1447,7 @@ async function initStatus(){
 }
 async function doUnlock(){
   const raw = document.getElementById("passIn").value.trim();
-  const p = (/[#&]k(?:=|%3D)([\w-]{20,80})/i.exec(raw) || [])[1] || raw;   // a pasted link works too
+  const p = (/(?:[#&]|%23)k(?:=|%3D)([\w-]{20,80})/i.exec(raw) || [])[1] || raw;   // a pasted link works too
   const rem = document.getElementById("passRem").checked;
   if (!p) return;
   await tryUnlock(p, rem); render();
