@@ -1872,6 +1872,7 @@ render();
 (() => {
 const CFG = {
  name: "Vibha", ai: true,
+ top() { return window.QUEST ? QUEST.html() : ""; },
  allow: ["ocw.mit.edu","youtube.com","youtu.be","oyc.yale.edu","coursera.org","khanacademy.org","cs50.harvard.edu","pll.harvard.edu","stat110.hsites.harvard.edu","duolingo.com","coffeebreaklanguages.com","collegeboard.org","collin.edu","schoolhouse.world","tofugu.com","nhk.or.jp","wanikani.com","princetonreview.com","newsinslowspanish.com","newsinslowfrench.com","moma.org","jlpt.jp","japanesepod101.com","hindipod101.com","friscolibrary.com","friscoisd.org","francaisauthentique.com","epustakalay.com","dreamingspanish.com","vamshijogim.github.io","fiveable.me","languagedrops.com","innerfrench.com","fisd.instructure.com","calendar.google.com","onshape.com"],
  week(wk, iso) {
   const e = new Date(); e.setDate(e.getDate() + 8); const E = iso(e), W = iso(wk), out = [];
@@ -1980,7 +1981,7 @@ function tutor(id) { const a = M.asks.find(x => x.id === id); if (a && typeof as
 function mount() {
   const box = document.getElementById("mw"); if (!box) return;
   const w = weekItems();
-  let h = `<div class="card"><div class="mw-h"><b>This week from your mentor</b><span class="mw-s">${fmt(WK)} to ${fmt(WKE)}</span></div>`;
+  let h = (CFG.top ? CFG.top() : "") + `<div class="card"><div class="mw-h"><b>This week from your mentor</b><span class="mw-s">${fmt(WK)} to ${fmt(WKE)}</span></div>`;
   if (CFG.pick) h += `<div class="mw-chips">${CFG.pick.map(o => `<button class="mw-chip" aria-pressed="${(M.pick || CFG.pick[0]) === o}" onclick="MW.pick('${o}')">${o}</button>`).join("")}</div>`;
   h += w.map((x, i) => `<label class="mw-row"><input type="checkbox" ${M.done[WKS + ":" + i] ? "checked" : ""} onchange="MW.tick('w',${i})"><span style="flex:1;min-width:0"><b style="display:block;${M.done[WKS + ":" + i] ? "opacity:.5;text-decoration:line-through" : ""}">${esc(x.t)}</b>${x.sub ? `<span class="mw-s">${esc(x.sub)}</span>` : ""}${x.u ? ` <a href="${esc(x.u)}" target="_blank" rel="noopener">Open</a>` : ""}</span></label>`).join("");
   h += `<div class="mw-ask"><b>Ask your mentor</b><div class="mw-s">Want to learn something or curious about anything? Ask, and your plan starts right away.</div>
@@ -1999,5 +2000,6 @@ mount();
 })();
 </script>
 
+<script src="manga.js"></script>
 </body>
 </html>
