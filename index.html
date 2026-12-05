@@ -1446,7 +1446,8 @@ async function initStatus(){
   render();
 }
 async function doUnlock(){
-  const p = document.getElementById("passIn").value;
+  const raw = document.getElementById("passIn").value.trim();
+  const p = (/[#&]k(?:=|%3D)([\w-]{20,80})/i.exec(raw) || [])[1] || raw;   // a pasted link works too
   const rem = document.getElementById("passRem").checked;
   if (!p) return;
   await tryUnlock(p, rem); render();
@@ -1457,8 +1458,8 @@ function lockCard(){
   if (STATUS_STATE === "loading") return `<div class="card"><div class="card-label">My college status</div><div class="m-sub">Loading...</div></div>`;
   if (STATUS_STATE === "none") return `<div class="card"><div class="card-label">My college status</div><div class="m-sub">No status has been published yet. Ask Dad to update it.</div></div>`;
   return `<div class="card m-card"><div class="card-label"><span>My college status</span></div>
-    <div class="m-sub">Enter the family passcode once to see your schools, real deadlines and step-by-step to-dos. It stays unlocked on this phone.</div>
-    <input class="chat-in" id="passIn" type="password" placeholder="Passcode" autocomplete="off" onkeypress="if(event.key==='Enter')doUnlock()">
+    <div class="m-sub">Open your Vibha link once on this phone (the one Dad sent you) to see your schools, real deadlines and step-by-step to-dos. It then stays unlocked here, also from the Mana Illu tile. Or paste that link below.</div>
+    <input class="chat-in" id="passIn" type="password" placeholder="Paste your Vibha link" autocomplete="off" onkeypress="if(event.key==='Enter')doUnlock()">
     <label class="m-elig" style="margin:8px 0"><input type="checkbox" id="passRem" checked> Remember on this device</label>
     ${STATUS_MSG ? `<div class="m-sub" style="color:var(--accent)">${escapeH(STATUS_MSG)}</div>` : ""}
     <button class="m-btn" onclick="doUnlock()">Unlock</button></div>`;
