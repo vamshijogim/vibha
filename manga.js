@@ -109,14 +109,14 @@ function panelHTML(p) {
   if (p.k === "title") return `<div class="mg-p mg-title"><div style="font-size:12px;letter-spacing:.2em">MANGA LESSON</div><div style="font-size:26px;font-weight:900;line-height:1.1;margin:8px 0">${p.t}</div><div style="font-weight:700">${p.sub}</div></div>`;
   if (p.k === "choice") return `<div class="mg-p mg-choice" id="mgc"><div style="font-weight:900;font-size:17px;margin-bottom:10px">YOUR CALL</div><div style="font-weight:700;margin-bottom:10px">${p.q}</div>${p.opts.map((o, i) => `<button class="mg-opt" onclick="MANGA.choose(${i})">${o.t}</button>`).join("")}<div id="mgres"></div></div>`;
   if (p.k === "quiz") return `<div class="mg-p mg-choice"><div style="font-weight:900;font-size:17px">POWER CHECK</div><div class="mg-s">3 quick taps. +10 XP each on the first try.</div>${p.qs.map((q, i) => `<div style="margin-top:12px"><b>${i + 1}. ${q[0]}</b>${q[1].map((o, j) => `<button class="mg-opt" id="q${i}_${j}" onclick="MANGA.answer(${i},${j})">${o}</button>`).join("")}<div class="mg-s" id="qx${i}"></div></div>`).join("")}</div>`;
-  if (p.k === "end") return `<div class="mg-p mg-choice"><div style="font-weight:900;font-size:17px">END OF EPISODE 1</div><p>Hana's rule: <b>the closer the deadline, the more you act.</b> One small step today.</p><button class="mg-opt mg-go" onclick="MANGA.close(true)">⚔️ Go to my quest</button><button class="mg-opt" onclick="MANGA.teach()">✏️ Explain derivatives in one panel, send it to Dad</button><p class="mg-s">Next episode: The Bridge That Sang (forces and resonance).</p></div>`;
-  let svg = (BG[p.bg] || "") + (p.art || "");
+  if (p.k === "end") return `<div class="mg-p mg-choice"><div style="font-weight:900;font-size:17px">END OF EPISODE ${cur.n}</div><p>Hana's rule: <b>${p.rule || "the closer the deadline, the more you act."}</b> One small step today.</p><button class="mg-opt mg-go" onclick="MANGA.close(true)">⚔️ Go to my quest</button><button class="mg-opt" onclick="MANGA.teach()">✏️ ${p.teachBtn || "Explain derivatives in one panel, send it to Dad"}</button><p class="mg-s">A new episode arrives every Sunday night.</p></div>`;
+  let svg = (BG[p.bg] || "") + (p.art || "") + (p.board ? board(p.board) : "");
   (p.chars || []).forEach(([c, e, x, y, sc]) => { svg += `<g transform="translate(${x},${y}) scale(${sc || 1})">${face(c, e)}</g>`; });
-  let h = `<div class="mg-p"><svg viewBox="0 0 360 240" style="display:block;width:100%">${svg}</svg>`;
+  let h = `<div class="mg-p">` + (p.flow ? `<div class="mg-flow">${p.flow.map(([t, c]) => `<div class="mg-fb"><span class="mg-nm">${NAME[c]}</span>${t}</div>`).join("")}${p.think ? `<div class="mg-fb mg-think">${p.think}</div>` : ""}</div>` : "") + `<svg viewBox="0 0 360 240" style="display:block;width:100%">${svg}</svg>`;
   if (p.sfx) h += `<div class="mg-sfx">${p.sfx}</div>`;
   if (p.cap) h += `<div class="mg-cap">${p.cap}</div>`;
   (p.say || []).forEach(([t, x, y]) => { h += `<div class="mg-bub" style="left:${x}%;top:${y}%">${t}</div>`; });
-  (p.think || []).forEach(([t, x, y]) => { h += `<div class="mg-bub mg-think" style="left:${x}%;top:${y}%">${t}</div>`; });
+  (Array.isArray(p.think) ? p.think : []).forEach(([t, x, y]) => { h += `<div class="mg-bub mg-think" style="left:${x}%;top:${y}%">${t}</div>`; });
   return h + `</div>`;
 }
 const CSS = `.mg-ov{position:fixed;inset:0;z-index:50;background:#e7e5e4;overflow-y:auto;-webkit-overflow-scrolling:touch;color:#111;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -132,7 +132,9 @@ const CSS = `.mg-ov{position:fixed;inset:0;z-index:50;background:#e7e5e4;overflo
 .mg-cap{position:absolute;left:0;bottom:0;background:#fef9c3;border-top:2px solid #111;border-right:2px solid #111;padding:4px 8px;font-size:12px;font-weight:700}
 .mg-opt{display:block;width:100%;text-align:left;margin-top:8px;padding:12px;border:2.5px solid #111;border-radius:12px;background:#fff;font:inherit;font-weight:700;cursor:pointer;color:#111;min-height:46px}
 .mg-opt.ok{background:#bbf7d0}.mg-opt.no{background:#fecaca}.mg-go{background:#111;color:#fff}
-.mg-s{font-size:13px;color:#444;margin-top:4px}`;
+.mg-s{font-size:13px;color:#444;margin-top:4px}
+.mg-flow{display:grid;gap:6px;padding:10px 10px 0}.mg-fb{background:#fff;border:2.5px solid #111;border-radius:16px;padding:7px 10px;font-size:14px;font-weight:700;line-height:1.35}.mg-nm{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#555}
+.mg-more{display:flex;gap:6px;flex-wrap:wrap;margin:-6px 0 14px}.mg-more button{border:2px solid #111;background:#fff;color:#111;border-radius:10px;padding:6px 10px;font-weight:700;font-size:13px;cursor:pointer;min-height:36px}`;
 function open(n) {
   cur = EP[n]; if (!cur) return;
   if (!document.getElementById("mgcss")) { const st = document.createElement("style"); st.id = "mgcss"; st.textContent = CSS; document.head.append(st); }
@@ -156,18 +158,46 @@ function answer(i, j) {
   if (Object.values(cur.quiz).filter(v => v === "ok").length === 3 && !Q.ep[cur.n]) { Q.ep[cur.n] = day(); saveQ(); addXP(20); appSave(); toast("Episode complete! +20 XP"); }
 }
 async function teach() {
-  const text = "Vibha explains derivatives in one panel (photo attached): ";
-  try { if (navigator.share) { await navigator.share({ text: text + "the derivative is how fast something changes, the slope at one moment." }); return; } } catch (e) { return; }
+  const text = cur && cur.teach ? cur.teach : "Vibha explains derivatives in one panel (photo attached): the derivative is how fast something changes, the slope at one moment.";
+  try { if (navigator.share) { await navigator.share({ text }); return; } } catch (e) { return; }
   toast("Draw it on paper, snap a photo, send it to Dad.");
 }
 function close(toQuest) { const ov = document.getElementById("mgov"); if (ov) ov.remove(); document.body.style.overflow = ""; appSave(); reRender(); if (toQuest) setTimeout(() => { const m = document.getElementById("mw"); if (m) m.scrollIntoView({ behavior: "smooth" }); }, 80); }
 function mangaCard() {
-  const done = !!Q.ep[1];
-  return `<div class="card" onclick="MANGA.open(1)" style="cursor:pointer;display:flex;gap:12px;align-items:center;margin-bottom:14px;background:#fafafa;color:#111;border:3px solid #111;box-shadow:4px 4px 0 #111">
+  const ns = Object.keys(EP).map(Number).sort((a, b) => b - a), n = ns[0], e = EP[n], done = !!Q.ep[n];
+  let h = `<div class="card" onclick="MANGA.open(${n})" style="cursor:pointer;display:flex;gap:12px;align-items:center;margin-bottom:14px;background:#fafafa;color:#111;border:3px solid #111;box-shadow:4px 4px 0 #111">
     <svg viewBox="-50 -60 100 150" width="56" height="84" style="flex:none">${face("hana", "determined")}</svg>
-    <span style="flex:1;min-width:0"><b style="display:block;font-size:16px">Hana's Engineering Files</b><span style="font-size:13px;color:#444">Manga · Ep 1 · The Overshooting Arm · 6 min${done ? " · read ✓" : " · NEW"}</span></span>
+    <span style="flex:1;min-width:0"><b style="display:block;font-size:16px">Hana's Engineering Files</b><span style="font-size:13px;color:#444">Manga · Ep ${n} · ${e.title} · 6 min${done ? " · read ✓" : " · NEW"}</span></span>
     <span class="mw-btn" style="background:#111;color:#fff;display:inline-flex;align-items:center">Read</span></div>`;
+  if (ns.length > 1) h += `<div class="mg-more"><span style="font-size:13px;align-self:center">Earlier:</span>${ns.slice(1, 7).map(k => `<button onclick="MANGA.open(${k})">Ep ${k}${Q.ep[k] ? " ✓" : ""}</button>`).join("")}</div>`;
+  if (!document.getElementById("mgcss")) { const st = document.createElement("style"); st.id = "mgcss"; st.textContent = CSS; document.head.append(st); }
+  return h;
 }
+// Weekly episodes: written by Gemini every Sunday night (learn-hub repo), checked there and again here.
+const NAME = { hana: "Hana", kenji: "Kenji", mori: "Prof. Mori" }, CH = ["hana", "kenji", "mori"], EXS = ["normal", "happy", "shock", "think", "determined"], BGS = ["dots", "speed", "lab", "plain"], POS = { left: 80, center: 180, right: 280 };
+const T = (v, n) => esc(String(v == null ? "" : v).slice(0, n));
+const BLOCK = /\b(sex|porn|nude|naked|drug|weed|cannabis|cocaine|alcohol|beer|wine|vodka|drunk|vape|vaping|smok|cigar|gambl|casino|betting|gun|rifle|weapon|bomb|kill|suicide|self-harm|cutting|dating|kiss|hack)/i;
+function board(lines) { return `<g><rect x="95" y="14" width="170" height="${18 + lines.length * 22}" rx="6" fill="#fff" stroke="${INK}" stroke-width="3"/>${lines.map((l, i) => `<text x="180" y="${38 + i * 22}" text-anchor="middle" font-size="15" font-weight="800">${l}</text>`).join("")}</g>`; }
+function cv(p) {
+  if (!p || typeof p !== "object") return null;
+  const bd = Array.isArray(p.board) && p.board.length ? p.board.slice(0, 3).map(l => T(l, 30)) : null;
+  const chars = (Array.isArray(p.chars) ? p.chars : []).slice(0, 2).filter(c => Array.isArray(c) && CH.includes(c[0])).map(c => [c[0], EXS.includes(c[1]) ? c[1] : "normal", POS[c[2]] || 180, bd ? 175 : 135, bd ? .8 : 1]);
+  const flow = (Array.isArray(p.say) ? p.say : []).slice(0, 2).filter(x => Array.isArray(x)).map(x => [T(x[1], 140), CH.includes(x[0]) ? x[0] : "hana"]);
+  return { bg: BGS.includes(p.bg) ? p.bg : "plain", chars, flow, think: p.think ? T(p.think, 140) : "", sfx: T(p.sfx, 18), cap: T(p.cap, 60), board: bd };
+}
+function convert(e) {
+  const n = +e.n; if (!(n >= 2 && n < 1000) || BLOCK.test(JSON.stringify(e))) return null;
+  const before = (e.panels || []).slice(0, 8).map(cv).filter(Boolean), after = (e.after || []).slice(0, 4).map(cv).filter(Boolean);
+  const c = e.choice || {}, opts = (c.opts || []).slice(0, 3).map(o => ({ t: T(o.t, 90), ok: o.ok === true, res: [cv(o.res)].filter(Boolean) }));
+  const qs = (e.quiz || []).slice(0, 3).map(q => [T(q[0], 110), (q[1] || []).slice(0, 3).map(o => T(o, 70)), +q[2], T(q[3], 140)]).filter(q => q[1].length === 3 && q[2] >= 0 && q[2] < 3);
+  if (before.length < 3 || opts.filter(o => o.ok).length !== 1 || opts.length < 2 || qs.length !== 3) return null;
+  return { n, title: T(e.title, 60), teach: String(e.teach || "").slice(0, 220), panels: [{ k: "title", t: "HANA'S ENGINEERING FILES", sub: `Episode ${n} · ${T(e.title, 60)}` }, ...before, { k: "choice", q: T(c.q, 120), opts }, ...after, { k: "quiz", qs }, { k: "end", rule: T(e.rule, 110), teachBtn: `Explain ${T(e.topic, 40)} in one panel, send it to Dad` }] };
+}
+fetch("/learn-hub/manga/episodes.json", { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(j => {
+  if (!j || !Array.isArray(j.items)) return; let added = 0;
+  j.items.forEach(e => { try { const x = convert(e); if (x) { EP[x.n] = x; added++; } } catch (err) {} });
+  if (added) reRender();
+}).catch(() => {});
 window.QUEST = { html: () => questHTML() + mangaCard(), step, skip, finish };
 window.MANGA = { open, close, choose, answer, teach };
 if (window.MW) MW.mount();
