@@ -198,7 +198,7 @@ fetch("/learn-hub/manga/episodes.json", { cache: "no-store" }).then(r => r.ok ? 
   j.items.forEach(e => { try { const x = convert(e); if (x) { EP[x.n] = x; added++; } } catch (err) {} });
   if (added) reRender();
 }).catch(() => {});
-window.QUEST = { html: () => questHTML() + mangaCard(), step, skip, finish };
+window.QUEST = { html: () => questHTML() + mangaCard() + '<div class="cxslot" data-track="eng"></div>', step, skip, finish };
 window.MANGA = { open, close, choose, answer, teach };
 if (window.MW) MW.mount();
 })();
