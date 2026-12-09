@@ -19,7 +19,7 @@
     [/\(?\b\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}\b/, "a phone number"],
     [/\b\d{3}-\d{2}-\d{4}\b/, "an ID number"],
     [/\b\d+\s+\w+(\s\w+)?\s(st|street|ave|avenue|dr|drive|ln|lane|rd|road|blvd|ct|court|way|pkwy|cir)\b/i, "a street address"],
-    [/\b(visa|l-?1a?|l-?2s?|h-?1b|f-?1|uscis|i-?94|i-?140|i-?485|i-?797|ead|cspa|green ?card|immigra\w*|citizen\w*|deport\w*|asylum|passport|work (permit|authori\w*)|ssn|social security|a-?number)\b/i, "visa or status words"],
+    [/^(?=[\s\S]*\b(my|our|i|i'm|im|we|me|us|mine|dad|mom|father|mother|family|sister|parents?)\b)[\s\S]*\b(visa|l-?1a?|l-?2s?|h-?1b|f-?1|uscis|i-?94|i-?140|i-?485|i-?797|ead|cspa|green ?card|immigra\w*|citizen\w*|deport\w*|asylum|passport|work (permit|authori\w*)|ssn|social security|a-?number)\b/i, "visa or status words about you or your family"],
     [/\b(my|i have|i'm on|i am on|i take|i'm taking|dad's|mom's|sister's)\s+(\w+\s+)?(diagnos\w*|medicat\w*|medicine|meds|prescription|blood pressure|therap\w*|doctor|disorder|illness|allerg\w*)\b/i, "personal health words"],
     [/\b(my|our|dad's|mom's|family)\s+(\w+\s+)?(salary|income|bank|account|credit card|debit card|pin|password|tax return|loan)\b/i, "money or account words"],
     [/\bpassword|passcode\b/i, "a password"]
@@ -74,12 +74,33 @@
     var url = build(a.text, b.text);
     if (new URL(url).hostname !== host) { log(host, "(not sent)", "blocked: wrong host"); return { ok: false, why: "wrong service" }; }
     log(host, b.text, "sent");
+    passes[url] = 1;
     var res = await fetch(url, Object.assign({ credentials: "omit", referrerPolicy: "no-referrer" }, opts || {}));
     var txt = await res.text();
     var map = Object.assign({}, a.map, b.map);
     priv.forEach(function (p) { if (!map[p.as]) map[p.as] = p.real; });
     return { ok: true, text: restore(txt, map) };
   }
+
+  /* GUARD: every app that loads this file can only talk to its own site, the family's own Apps Script server
+     (which runs the server-side Mana Shield), and font files. Anything else is stopped unless it came from Shield.ask. */
+  var HOME = [location.host, "script.google.com", "script.googleusercontent.com", "fonts.googleapis.com", "fonts.gstatic.com"];
+  var passes = {};
+  function okUrl(u) {
+    var h; try { h = new URL(String(u), location.href).host; } catch (e) { return false; }
+    if (HOME.indexOf(h) >= 0) return true;
+    if (passes[String(u)]) { delete passes[String(u)]; return true; }
+    log(h, "(not sent)", "blocked: not through Mana Shield"); return false;
+  }
+  var realFetch = window.fetch.bind(window);
+  window.fetch = function (input, init) {
+    var u = typeof input === "string" ? input : (input && input.url) || String(input);
+    if (!okUrl(u)) return Promise.reject(new Error("Mana Shield stopped a call to an outside service"));
+    return realFetch(input, init);
+  };
+  var realOpen = XMLHttpRequest.prototype.open;
+  XMLHttpRequest.prototype.open = function (m, u) { if (!okUrl(u)) throw new Error("Mana Shield stopped a call to an outside service"); return realOpen.apply(this, arguments); };
+  if (navigator.sendBeacon) { var realBeacon = navigator.sendBeacon.bind(navigator); navigator.sendBeacon = function (u, d) { return okUrl(u) ? realBeacon(u, d) : false; }; }
 
   window.Shield = { setPrivate: setPrivate, wrap: wrap, restore: restore, ask: ask, log: getLog, allow: ALLOW.slice() };
 })();

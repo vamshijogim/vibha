@@ -1368,7 +1368,7 @@ Words in square brackets like [STUDENT] are placeholders: keep them exactly as t
   }
 }
 function shieldPrivate(){
-  const L = [{real:NAME, as:"[STUDENT]"}, {real:"Liberty High School", as:"[HIGH SCHOOL]"}, {real:"Liberty HS", as:"[HIGH SCHOOL]"}, {real:"Liberty", as:"[HIGH SCHOOL]"}, {real:"LHS", as:"[HIGH SCHOOL]"},
+  const L = [{real:NAME, as:"[STUDENT]"}, {real:"Liberty High School", as:"[HIGH SCHOOL]"}, {real:"Liberty HS", as:"[HIGH SCHOOL]"},
     {real:"Frisco ISD", as:"[SCHOOL DISTRICT]"}, {real:"FISD", as:"[SCHOOL DISTRICT]"}, {real:"Frisco", as:"[CITY]"}, {real:"Collin College", as:"[COMMUNITY COLLEGE]"}, {real:"Collin", as:"[COMMUNITY COLLEGE]"}];
   ((STATUS && STATUS.shield) || []).forEach(w => L.push({real:w, as:"[PRIVATE]"}));
   Shield.setPrivate(L);
