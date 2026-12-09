@@ -75,6 +75,7 @@ nav.tabs button[aria-current=page]{color:var(--tx)}nav.tabs button[aria-current=
 dialog{border:1px solid var(--ln);border-radius:20px;background:var(--s1);color:var(--tx);padding:20px;width:min(94vw,480px)}dialog::backdrop{background:rgba(0,0,0,.6)}
 @media(min-width:900px){body{padding-bottom:20px;padding-left:88px}nav.tabs{top:0;right:auto;width:88px;flex-direction:column;border-top:0;border-right:1px solid var(--ln);padding:20px 8px;gap:6px}nav.tabs button{flex:none}}
 .opp-fit{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;background:rgba(127,127,127,.18)}.opp details{margin:6px 0}.opp summary{cursor:pointer;font-weight:600}.opp ol{margin:6px 0 0 18px;padding:0}
+.shield-log{font-size:11px;margin:0 0 6px;opacity:.8}.shield-log summary{cursor:pointer}.shield-log div{padding:4px 0;border-top:1px solid rgba(127,127,127,.2);word-break:break-word}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bangers&display=swap" rel="stylesheet">
 </head>
@@ -89,6 +90,7 @@ dialog{border:1px solid var(--ln);border-radius:20px;background:var(--s1);color:
   <div class="modal" id="modal"></div>
 </div>
 
+<script src="shield.js"></script>
 <script>
 // ===================== DATA =====================
 const NAME = "Vibha";
@@ -1048,7 +1050,7 @@ function renderTutor() {
         <span class="quick-chip" onclick="qp('Draft a 650-word Common App essay opening — I want to write about changing my mind.')">Essay opener</span>
         <span class="quick-chip" onclick="qp('Explain limits like I just finished APs.')">Limits 101</span>
       </div>
-      <div class="m-sub" style="font-size:11px;margin-bottom:6px;">Questions about your own deadlines, schools and visa are answered from your private status and never leave this device. Other questions go to a free AI service without your name. Do not type ID numbers, addresses or passwords.</div><div class="chat-input-row">
+      <div class="m-sub" style="font-size:11px;margin-bottom:6px;">Questions about your own deadlines, schools and visa are answered from your private status and never leave this device. Other questions go through Mana Shield: your name, school and city are swapped for stand-ins before anything leaves, and anything with ID numbers, addresses, passwords or visa words is not sent at all.</div>${shieldLogHtml()}<div class="chat-input-row">
         <input class="chat-in" id="chatIn" placeholder="${NAME}, ask anything..." onkeypress="if(event.key==='Enter')sendChat()" />
         <button class="send-btn" onclick="sendChat()">Send</button>
       </div>
@@ -1322,7 +1324,7 @@ async function sendChat() {
   const mwc = window.MW ? MW.check(q) : "";
   if (mwc) { state.chat.push({r:"tutor",p:"Mentor",t: mwc === "hurt" ? "You matter, and you don't have to handle this alone. Please talk to Dad or Mom right now, or call or text 988 any time." : "That one is a talk with Dad or Mom. Ask me about school, college or anything you're curious to learn."}); save(); render(); return; }
   if (/\d{6,}/.test(q) || /\S+@\S+\.\S+/.test(q)) {
-    state.chat.push({r:"tutor",p:"Private check",t:"That looks like it has a personal number or email in it, so I did not send it anywhere. Ask again without it, or ask Dad."});
+    state.chat.push({r:"tutor",p:"Mana Shield",t:"That looks like it has a personal number or email in it, so I did not send it anywhere. Ask again without it, or ask Dad."});
     save(); render(); return;
   }
   const la = localAnswer(q);
@@ -1343,11 +1345,17 @@ async function sendChat() {
 
 Warm Ivy-professor tone. MAX 160 words. Reference specific lectures when relevant. No markdown headers. Flowing prose. Concrete & actionable. Do not ask for or use any personal details. She is a teenager: keep every answer age-appropriate. Refuse anything sexual, drugs, alcohol, vaping, gambling, weapons, violence, hacking or risky, and say "That one is a talk with Dad or Mom." Only point to well-known education sites. Never give visa, immigration, work-authorization or legal advice: for those say "check with a parent first". If asked about internships or jobs, describe what exists and say eligibility must be checked on the official page.
 
-Question: ${q}`;
+Words in square brackets like [STUDENT] are placeholders: keep them exactly as they are.`;
   try {
-    const url = "https://text.pollinations.ai/" + encodeURIComponent(sys) + "?model=openai&private=true";
-    const res = await fetch(url);
-    let txt = await res.text();
+    if (!window.Shield) throw new Error("no shield");
+    shieldPrivate();
+    const r = await Shield.ask("text.pollinations.ai", {sys, q}, (a, b) => "https://text.pollinations.ai/" + encodeURIComponent(a + "\n\nQuestion: " + b) + "?model=openai&private=true");
+    if (!r.ok) {
+      state.chat.pop();
+      state.chat.push({r:"tutor",p:"Mana Shield",t:"I did not send that anywhere because it has " + r.why + " in it. Ask again without it, or ask Dad."});
+      save(); render(); return;
+    }
+    let txt = r.text;
     if (window.MW && MW.check(txt)) txt = "Let's keep to school, college and learning. Try asking another way.";
     state.chat.pop();
     state.chat.push({r:"tutor", p: state.prof === "any" ? "Faculty" : profMap[state.prof], t: (txt||"Hmm, try again.").trim()});
@@ -1358,6 +1366,17 @@ Question: ${q}`;
     state.chat.push({r:"tutor",p:"Faculty",t:`(${NAME}, AI offline — try again in 60 sec.)`});
     save(); render();
   }
+}
+function shieldPrivate(){
+  const L = [{real:NAME, as:"[STUDENT]"}, {real:"Liberty High School", as:"[HIGH SCHOOL]"}, {real:"Liberty HS", as:"[HIGH SCHOOL]"}, {real:"Liberty", as:"[HIGH SCHOOL]"}, {real:"LHS", as:"[HIGH SCHOOL]"},
+    {real:"Frisco ISD", as:"[SCHOOL DISTRICT]"}, {real:"FISD", as:"[SCHOOL DISTRICT]"}, {real:"Frisco", as:"[CITY]"}, {real:"Collin College", as:"[COMMUNITY COLLEGE]"}, {real:"Collin", as:"[COMMUNITY COLLEGE]"}];
+  ((STATUS && STATUS.shield) || []).forEach(w => L.push({real:w, as:"[PRIVATE]"}));
+  Shield.setPrivate(L);
+}
+function shieldLogHtml(){
+  const L = window.Shield ? Shield.log().slice(0, 15) : [];
+  if (!L.length) return "";
+  return `<details class="shield-log"><summary>What left this phone (Mana Shield)</summary>${L.map(x => `<div><b>${escapeH(fmtD(x.at.slice(0,10)))} · ${escapeH(x.result)}</b><br>${escapeH(x.sent)}</div>`).join("")}</details>`;
 }
 function localAnswer(q){
   if (STATUS_STATE !== "ok" || !STATUS) return null;
