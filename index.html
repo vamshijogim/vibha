@@ -74,6 +74,7 @@ nav.tabs button[aria-current=page]{color:var(--tx)}nav.tabs button[aria-current=
 .sw{width:30px;height:30px;border-radius:50%;border:2px solid var(--ln)}
 dialog{border:1px solid var(--ln);border-radius:20px;background:var(--s1);color:var(--tx);padding:20px;width:min(94vw,480px)}dialog::backdrop{background:rgba(0,0,0,.6)}
 @media(min-width:900px){body{padding-bottom:20px;padding-left:88px}nav.tabs{top:0;right:auto;width:88px;flex-direction:column;border-top:0;border-right:1px solid var(--ln);padding:20px 8px;gap:6px}nav.tabs button{flex:none}}
+.opp-fit{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;background:rgba(127,127,127,.18)}.opp details{margin:6px 0}.opp summary{cursor:pointer;font-weight:600}.opp ol{margin:6px 0 0 18px;padding:0}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bangers&display=swap" rel="stylesheet">
 </head>
@@ -1436,6 +1437,22 @@ async function tryUnlock(pass, remember){
     return true;
   } catch(e) { STATUS = null; STATUS_STATE = "locked"; STATUS_MSG = "That passcode did not work. Check it and try again."; return false; }
 }
+// OPPORTUNITIES (12/9): matched by the daily search (fit = how well it suits you). "Tell Dad" opens your share sheet; nothing is sent by itself.
+function oppFit(f){ f=+f||0; return f>=80?"Great fit":f>=60?"Good fit":f>0?"Maybe":""; }
+function oppList(L){ const t0=new Date().toISOString().slice(0,10); return (L||[]).filter(o=>o&&o.t&&(!o.date||o.date>=t0)).sort((a,b)=>((+b.fit||0)-(+a.fit||0))||(a.date||"9").localeCompare(b.date||"9")); }
+function oppsCard(L){
+  const list=oppList(L); if(!list.length) return "";
+  return `<div class="card"><div class="card-label"><span>Opportunities for you</span><span>${list.length} found</span></div>${list.map((o,i)=>`<div class="m-p opp"><b>${escapeH(o.t)}</b>${o.kind?" · "+escapeH(o.kind):""}${o.date?" "+dchip(o.date):""}${oppFit(o.fit)?` <span class="opp-fit">${oppFit(o.fit)}</span>`:""}
+<br>${escapeH(o.where||"")}${o.cost?" · "+escapeH(o.cost):""}${o.why?`<br>${escapeH(o.why)}`:""}${o.elig?`<br><i>Who can apply: ${escapeH(o.elig)}</i>`:""}
+${Array.isArray(o.how)&&o.how.length?`<details><summary>How to sign up</summary><ol>${o.how.slice(0,6).map(h=>`<li>${escapeH(h)}</li>`).join("")}</ol></details>`:""}
+<div class="m-row">${/^https:\/\//.test(o.url||"")?`<a class="m-btn" href="${escapeH(o.url)}" target="_blank" rel="noopener noreferrer">Details</a>`:""}<button class="m-btn" onclick="oppWant(${i})">Tell Dad I want this</button></div></div>`).join("")}</div>`;
+}
+async function oppWant(i){
+  const o=oppList(STATUS.opps)[i]; if(!o) return;
+  const text="Dad, I want to do this: "+o.t+(o.date?" (deadline "+o.date+")":"")+". Can you help me sign up?", url=/^https:\/\//.test(o.url||"")?o.url:undefined;
+  try { if(navigator.share){ await navigator.share({title:o.t,text,url}); return; } } catch(e){ if(e&&e.name==="AbortError") return; }
+  try { await navigator.clipboard.writeText(text+(url?" "+url:"")); alert("Copied. Paste it in a message to Dad."); } catch(e){ prompt("Copy this and send it to Dad:", text+(url?" "+url:"")); }
+}
 async function initStatus(){
   try {
     const r = await fetch("status.enc.json?ts=" + Date.now(), {cache:"no-store"});
@@ -1574,7 +1591,7 @@ function renderStatus(){
   html += `<div class="card"><div class="card-label">Your to-dos</div>` + ((STATUS.todos||[]).slice().sort((a,b)=>(a.due||"9").localeCompare(b.due||"9")).map(t=>`<label class="m-chk"><input type="checkbox" ${state.td[t.id]?"checked":""} onchange="tdToggle('${t.id}')"><span>${escapeH(t.t)}${t.who?" <i>("+escapeH(t.who)+")</i>":""}${t.due?" "+dchip(t.due):""}</span></label>${(t.how||[]).length?`<details style="margin:2px 0 10px 28px;"><summary style="cursor:pointer;font-size:12px;font-weight:800;color:var(--accent);">How to do it</summary><ol style="margin:6px 0 0 18px;font-size:13px;line-height:1.5;">${t.how.map(h=>`<li>${escapeH(h)}</li>`).join("")}</ol>${/^https:\/\//.test(t.url||"")?`<a href="${escapeH(t.url)}" target="_blank" rel="noopener noreferrer" style="font-size:12px;font-weight:800;">Open the official page</a>`:""}</details>`:""}`).join("") || `<div class="m-sub">Nothing open.</div>`) + `</div>`;
   const items = allSch(), sub = items.filter(s=>["sub","won"].includes(sget(s.id).st)).length;
   html += `<div class="card"><div class="card-label"><span>Scholarships</span><span>${sub} submitted · ${items.length} tracked</span></div><div class="m-row"><button class="m-btn" onclick="go('aid')">Open aid tracker</button></div></div>`;
-  if ((STATUS.opps||[]).length) html += `<div class="card"><div class="card-label">Opportunities for you</div>${STATUS.opps.slice().sort((a,b)=>(a.date||"9").localeCompare(b.date||"9")).map(o=>`<p class="m-p"><b>${escapeH(o.t)}</b>${o.kind?" · "+escapeH(o.kind):""}${o.date?" "+dchip(o.date):""}<br>${escapeH(o.where||"")}${o.elig?`<br><i>Who can apply: ${escapeH(o.elig)}</i>`:""}${/^https:\/\//.test(o.url||"")?`<br><a href="${escapeH(o.url)}" target="_blank" rel="noopener noreferrer">Details</a>`:""}</p>`).join("")}</div>`;
+  if ((STATUS.opps||[]).length) html += oppsCard(STATUS.opps);
   if ((STATUS.events||[]).length) html += `<div class="card"><div class="card-label">Events for you</div>${STATUS.events.slice().sort((a,b)=>(a.date||"9").localeCompare(b.date||"9")).map(e=>`<p class="m-p"><b>${escapeH(e.t)}</b>${e.date?" "+dchip(e.date):""}<br>${escapeH(e.where||"")}${e.why?" · "+escapeH(e.why):""}${/^https:\/\//.test(e.url||"")?`<br><a href="${escapeH(e.url)}" target="_blank" rel="noopener noreferrer">Details</a>`:""}</p>`).join("")}</div>`;
   if ((STATUS.imm||[]).length) html += `<div class="card"><div class="card-label">Your visa: what to know and do</div>${STATUS.imm.map(m=>`<p class="m-p"><b>${escapeH(m.t)}</b>${m.due?" "+dchip(m.due):""}<br>${escapeH(m.note||"")}</p>`).join("")}</div>`;
   if ((STATUS.money||[]).length) html += `<div class="card"><div class="card-label">Cost and aid notes</div>${STATUS.money.map(m=>`<p class="m-p">${escapeH(m)}</p>`).join("")}</div>`;
