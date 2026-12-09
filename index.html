@@ -76,6 +76,7 @@ dialog{border:1px solid var(--ln);border-radius:20px;background:var(--s1);color:
 @media(min-width:900px){body{padding-bottom:20px;padding-left:88px}nav.tabs{top:0;right:auto;width:88px;flex-direction:column;border-top:0;border-right:1px solid var(--ln);padding:20px 8px;gap:6px}nav.tabs button{flex:none}}
 .opp-fit{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;background:rgba(127,127,127,.18)}.opp details{margin:6px 0}.opp summary{cursor:pointer;font-weight:600}.opp ol{margin:6px 0 0 18px;padding:0}
 .shield-log{font-size:11px;margin:0 0 6px;opacity:.8}.shield-log summary{cursor:pointer}.shield-log div{padding:4px 0;border-top:1px solid rgba(127,127,127,.2);word-break:break-word}
+.safe summary{cursor:pointer;font-weight:700}.safe p{margin:8px 0 0}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bangers&display=swap" rel="stylesheet">
 </head>
@@ -1459,6 +1460,7 @@ async function tryUnlock(pass, remember){
 // OPPORTUNITIES (12/9): matched by the daily search (fit = how well it suits you). "Tell Dad" opens your share sheet; nothing is sent by itself.
 function oppFit(f){ f=+f||0; return f>=80?"Great fit":f>=60?"Good fit":f>0?"Maybe":""; }
 function oppList(L){ const t0=new Date().toISOString().slice(0,10); return (L||[]).filter(o=>o&&o.t&&(!o.date||o.date>=t0)).sort((a,b)=>((+b.fit||0)-(+a.fit||0))||(a.date||"9").localeCompare(b.date||"9")); }
+const SAFE_RULES = ["Real programs never charge you to apply. A fee means it is a scam.", "Never send your Social Security number, passport, bank or visa details to a program. If a form asks, stop and show Dad.", "Check the web address belongs to the real school, library, hospital or group (.edu, .gov, .org).", "Keep chats with adults you meet online inside the program's own site. Never move to private apps or DMs.", "Don't post your school, address, or where you'll be. Something feels off? Send it to Dad."];
 function oppsCard(L){
   const list=oppList(L); if(!list.length) return "";
   return `<div class="card"><div class="card-label"><span>Opportunities for you</span><span>${list.length} found</span></div>${list.map((o,i)=>`<div class="m-p opp"><b>${escapeH(o.t)}</b>${o.kind?" · "+escapeH(o.kind):""}${o.date?" "+dchip(o.date):""}${oppFit(o.fit)?` <span class="opp-fit">${oppFit(o.fit)}</span>`:""}
@@ -1611,6 +1613,7 @@ function renderStatus(){
   const items = allSch(), sub = items.filter(s=>["sub","won"].includes(sget(s.id).st)).length;
   html += `<div class="card"><div class="card-label"><span>Scholarships</span><span>${sub} submitted · ${items.length} tracked</span></div><div class="m-row"><button class="m-btn" onclick="go('aid')">Open aid tracker</button></div></div>`;
   if ((STATUS.opps||[]).length) html += oppsCard(STATUS.opps);
+  html += `<details class="card safe"><summary>🛡️ Stay safe online (1 min)</summary>${SAFE_RULES.map(t=>`<p class="m-sub">• ${escapeH(t)}</p>`).join("")}</details>`;
   if ((STATUS.events||[]).length) html += `<div class="card"><div class="card-label">Events for you</div>${STATUS.events.slice().sort((a,b)=>(a.date||"9").localeCompare(b.date||"9")).map(e=>`<p class="m-p"><b>${escapeH(e.t)}</b>${e.date?" "+dchip(e.date):""}<br>${escapeH(e.where||"")}${e.why?" · "+escapeH(e.why):""}${/^https:\/\//.test(e.url||"")?`<br><a href="${escapeH(e.url)}" target="_blank" rel="noopener noreferrer">Details</a>`:""}</p>`).join("")}</div>`;
   if ((STATUS.imm||[]).length) html += `<div class="card"><div class="card-label">Your visa: what to know and do</div>${STATUS.imm.map(m=>`<p class="m-p"><b>${escapeH(m.t)}</b>${m.due?" "+dchip(m.due):""}<br>${escapeH(m.note||"")}</p>`).join("")}</div>`;
   if ((STATUS.money||[]).length) html += `<div class="card"><div class="card-label">Cost and aid notes</div>${STATUS.money.map(m=>`<p class="m-p">${escapeH(m)}</p>`).join("")}</div>`;
