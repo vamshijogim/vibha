@@ -82,7 +82,6 @@ dialog{border:1px solid var(--ln);border-radius:20px;background:var(--s1);color:
 </head>
 <body data-theme="peach">
 
-<a class="mana-bk" id="manaBk" hidden>‹ Mana Illu</a>
 <div class="app" id="app"></div>
 <div class="sheet" id="sheet"></div>
 <nav class="tabs" id="nav"></nav>
@@ -583,8 +582,9 @@ const CATALOG = {
 
 // ===================== STATE =====================
 const KEY = "vibha.v6";
-const MANA = (() => { const ok = /^[\w-]{40,90}$/; let v = (/#m=([\w-]+)/.exec(location.hash || "") || [])[1]; try { if (v && ok.test(v)) localStorage.setItem("manaId", v); else v = localStorage.getItem("manaId"); } catch (e) {} return v && ok.test(v) ? "https://vamshijogim.github.io/mana-illu/" : ""; })();
-if (MANA) { /* stand-alone app (Vamshi 12/15): no link back to Mana Illu */ if (/#m=/.test(location.hash) && !/[#&]k=/.test(location.hash)) history.replaceState(null, "", location.pathname); }
+/* Own app only (Vamshi 12/16): no link to any other app; an old #m= from elsewhere is cleaned. */
+try { localStorage.removeItem("manaId"); } catch (e) {}
+if (/#m=/.test(location.hash) && !/[#&]k=/.test(location.hash)) history.replaceState(null, "", location.pathname);
 let state = load();
 
 (function fixState(){ const _td = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }, S = state, str = v => typeof v === "string", obj = v => v && typeof v === "object" && !Array.isArray(v), dt = v => str(v) && /^\d{4}-\d{2}-\d{2}$/.test(v) && !isNaN(Date.parse(v + "T12:00"));
@@ -1500,7 +1500,7 @@ function lockCard(){
   if (STATUS_STATE === "loading") return `<div class="card"><div class="card-label">My college status</div><div class="m-sub">Loading...</div></div>`;
   if (STATUS_STATE === "none") return `<div class="card"><div class="card-label">My college status</div><div class="m-sub">No status has been published yet. Ask Dad to update it.</div></div>`;
   return `<div class="card m-card"><div class="card-label"><span>My college status</span></div>
-    <div class="m-sub">Open your Vibha link once on this phone (the one Dad sent you) to see your schools, real deadlines and step-by-step to-dos. It then stays unlocked here, also from the Mana Illu tile. Or paste that link below.</div>
+    <div class="m-sub">Open your Vibha link once on this phone (the one Dad sent you) to see your schools, real deadlines and step-by-step to-dos. It then stays unlocked here. Or paste that link below.</div>
     <input class="chat-in" id="passIn" type="password" placeholder="Paste your Vibha link" autocomplete="off" onkeypress="if(event.key==='Enter')doUnlock()">
     <label class="m-elig" style="margin:8px 0"><input type="checkbox" id="passRem" checked> Remember on this device</label>
     ${STATUS_MSG ? `<div class="m-sub" style="color:var(--accent)">${escapeH(STATUS_MSG)}</div>` : ""}
@@ -1913,7 +1913,7 @@ render();
 const CFG = {
  name: "Vibha", ai: true,
  top() { return window.QUEST ? QUEST.html() : ""; },
- allow: ["ocw.mit.edu","youtube.com","youtu.be","oyc.yale.edu","coursera.org","khanacademy.org","cs50.harvard.edu","pll.harvard.edu","stat110.hsites.harvard.edu","duolingo.com","coffeebreaklanguages.com","collegeboard.org","collin.edu","schoolhouse.world","tofugu.com","nhk.or.jp","wanikani.com","princetonreview.com","newsinslowspanish.com","newsinslowfrench.com","moma.org","jlpt.jp","japanesepod101.com","hindipod101.com","friscolibrary.com","friscoisd.org","francaisauthentique.com","epustakalay.com","dreamingspanish.com","vamshijogim.github.io","fiveable.me","languagedrops.com","innerfrench.com","fisd.instructure.com","calendar.google.com","onshape.com"],
+ allow: ["ocw.mit.edu","youtube.com","youtu.be","oyc.yale.edu","coursera.org","khanacademy.org","cs50.harvard.edu","pll.harvard.edu","stat110.hsites.harvard.edu","duolingo.com","coffeebreaklanguages.com","collegeboard.org","collin.edu","schoolhouse.world","tofugu.com","nhk.or.jp","wanikani.com","princetonreview.com","newsinslowspanish.com","newsinslowfrench.com","moma.org","jlpt.jp","japanesepod101.com","hindipod101.com","friscolibrary.com","friscoisd.org","francaisauthentique.com","epustakalay.com","dreamingspanish.com","fiveable.me","languagedrops.com","innerfrench.com","fisd.instructure.com","calendar.google.com","onshape.com"],
  week(wk, iso) {
   const e = new Date(); e.setDate(e.getDate() + 8); const E = iso(e), W = iso(wk), out = [];
   const st = (typeof STATUS !== "undefined" && STATUS) ? STATUS : null, td = (typeof state !== "undefined" && state.td) || {};
@@ -1945,11 +1945,16 @@ const okHost = h => ALLOW.some(a => h === a || h.endsWith("." + a));
 const BAD = /\b(porn\w*|sex|sexy|sexting|nudes?|naked|nsfw|xxx|onlyfans|hentai|erotic\w*|fetish\w*|strippers?|escorts?|hook ?ups?|dating apps?|tinder|bumble|grindr|weed|marijuana|cannabis|thc|vap(e|es|ing)|juul|cocaine|meth|heroin|fentanyl|lsd|shrooms|drunk|beer|vodka|liquor|gambl\w*|casinos?|betting|sports ?bets?|slots?|guns?|firearms?|ammo|bombs?|explosives?|fake ids?|hack(ing)? (into|someone|an? account))\b/i;
 const HURT = /\b(suicid\w*|kill(ing)? myself|self[ -]?harm|cut(ting)? myself|want to die|end my life|hurt(ing)? myself)\b/i;
 function check(q) { return HURT.test(q) ? "hurt" : BAD.test(q) ? "bad" : ""; }
+/* Own app only (Vamshi 12/16): pages of this site outside this app's own folder, and any github.io page, never open. */
+const APP_DIR = location.pathname.replace(/[^/]*$/, "");
+let lastOutside = false;
 function safeUrl(u) {
+  lastOutside = false;
   let x; try { x = new URL(u, location.href); } catch (e) { return null; }
   if (/^(mailto|tel|sms):$/.test(x.protocol)) return x.href;
   if (!/^https?:$/.test(x.protocol)) return null;
-  if (x.origin === location.origin) return x.href;
+  if (x.origin === location.origin) { if (x.pathname.indexOf(APP_DIR) === 0) return x.href; lastOutside = true; return null; }
+  if (/(^|\.)github\.(io|com)$/i.test(x.hostname)) { lastOutside = true; return null; }
   const h = x.hostname.replace(/^www\./, "");
   if (h === "youtube.com" && x.pathname === "/results") return safeSearch(x.searchParams.get("search_query") || "", "youtube.com");
   if (h === "google.com" && x.pathname === "/search") { x.searchParams.set("safe", "active"); return x.href; }
@@ -1959,7 +1964,7 @@ function safeSearch(q, only) {
   const sites = only ? "site:" + only : "(" + SAFE_SITES.map(s => "site:" + s).join(" OR ") + ")";
   return "https://www.google.com/search?safe=active&q=" + encodeURIComponent(q + " " + sites);
 }
-function blocked() { toast("That site isn't on your safe list. Ask Dad if you need it."); }
+function blocked() { toast(lastOutside ? "That page isn't part of your app." : "That site isn't on your safe list. Ask Dad if you need it."); }
 const rawOpen = window.open.bind(window);
 window.open = (u, t, f) => { const s = safeUrl(u); if (!s) { blocked(); return null; } return rawOpen(s, t || "_blank", f); };
 document.addEventListener("click", e => {
