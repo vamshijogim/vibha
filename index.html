@@ -1793,7 +1793,7 @@ function mentorLines(){
 function nextMoves(){
   const m = [];
   state.tasks.filter(t=>!t.done && dTo(t.d)<=3).sort((a,b)=>a.d.localeCompare(b.d)).forEach(t=>m.push({t:t.t, sub:t.type+" · "+t.s, d:t.d, act:`go('plan')`}));
-  if (STATUS_STATE==="ok") (STATUS.todos||[]).filter(t=>!state.td[t.id] && t.due && dleft(t.due)<=21).sort((a,b)=>a.due.localeCompare(b.due)).slice(0,3).forEach(t=>m.push({t:t.t, sub:(t.who==="Parents"?"Parents · ":"")+(((t.how||[])[0])||"Tap for the steps"), d:t.due, act:`go('status')`}));
+  if (STATUS_STATE==="ok") (STATUS.todos||[]).filter(t=>!state.td[t.id] && t.due && dleft(t.due)<=21 && dleft(t.due)>=-7).sort((a,b)=>a.due.localeCompare(b.due)).slice(0,3).forEach(t=>m.push({t:t.t, sub:(t.who==="Parents"?"Parents · ":"")+(((t.how||[])[0])||"Tap for the steps"), d:t.due, act:`go('status')`}));
   if (STATUS_STATE==="ok") openItems().filter(s=>dleft(s.d)<=14).slice(0,2).forEach(s=>m.push({t:s.t, sub:"Scholarship or college to-do", d:s.d, act:`go('aid')`}));
   seasonOpen().forEach(o=>m.push({t:o.t, sub:o.why || season().n, d:o.d, act:`go('college')`}));
   return m.slice(0,4);
