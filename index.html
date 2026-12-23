@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#f5f5f7">
-<title>Vibha</title><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Vibha">
+<title>Study app</title><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Vibha">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
 <style>
 :root{color-scheme:light;--bg:#f5f5f7;--s1:#14161c;--s2:#1c1f27;--s3:#252935;--ln:#2a2e39;--tx:#eef0f5;--mu:#9aa1b2;--ac:#7dd3fc;--acs:rgba(125,211,252,.14);--ok:#34d399;--oks:rgba(52,211,153,.14);--bad:#f87171;--bads:rgba(248,113,113,.14);--warn:#fbbf24;
@@ -76,8 +76,33 @@ dialog{border:1px solid var(--ln);border-radius:20px;background:var(--s1);color:
 .safe summary{cursor:pointer;font-weight:700}.safe p{margin:8px 0 0}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bangers&display=swap" rel="stylesheet">
+<style>html.gated body>*:not(#gate){display:none!important}#gate{min-height:100vh;display:grid;place-items:center;padding:24px;background:#f5f5f7;color:#1d1d1f;text-align:center;box-sizing:border-box}#gate>div{max-width:360px;width:100%}#gate h1{font-size:24px;margin:14px 0 6px}#gate p{color:#515154;margin:0 0 18px;font-size:16px}#gate form{display:grid;gap:10px}#gate input,#gate button{font-size:16px;min-height:48px;border-radius:14px;box-sizing:border-box;width:100%}#gate input{border:1px solid #86868b;background:#fff;color:#1d1d1f;padding:0 14px}#gate button{border:0;background:#0066cc;color:#fff;font-weight:600}</style>
 </head>
 <body data-theme="peach">
+<script>/* Private app: a device that never got the private link sees only a lock page, so a forwarded address shows nothing personal.
+   Devices already in use stay open. The link is checked by tryUnlock (it must open status.enc.json). */
+window.GATE = (function () {
+  var shut = false, D = document.documentElement;
+  try {
+    var L = localStorage, s = L.getItem('vibha.dev');
+    if (!s) { s = L.getItem('vibha.v6') ? 'ok' : 'new'; L.setItem('vibha.dev', s); }
+    if (s === 'ok' || L.getItem('vibha.pass') || L.getItem('mana.k')) s = 'ok';
+    shut = s !== 'ok';
+  } catch (e) { shut = true; }
+  function open() { shut = false; try { localStorage.setItem('vibha.dev', 'ok'); } catch (e) {} D.classList.remove('gated'); var g = document.getElementById('gate'); if (g) g.remove(); document.title = 'Vibha'; }
+  if (!shut) { document.title = 'Vibha'; return { open: open, shut: function () { return false; } }; }
+  D.classList.add('gated');
+  document.write('<main id="gate"><div><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><h1>This app is private</h1><p id="gateMsg">It opens only with the family\u2019s own link. If it is yours, paste the link you were sent.</p><form id="gateF"><input id="gateIn" type="password" autocomplete="off" aria-label="Your private link" placeholder="Paste your link"><button>Open</button></form></div></main>');
+  document.getElementById('gateF').addEventListener('submit', async function (e) {
+    e.preventDefault(); var raw = document.getElementById('gateIn').value.trim(), m = document.getElementById('gateMsg');
+    if (!raw) { m.textContent = 'Paste your link first.'; return; }
+    if (typeof ENC_FILE === 'undefined' || !ENC_FILE) { m.textContent = 'Could not check it. Look at your internet and try again.'; return; }
+    m.textContent = 'Checking\u2026';
+    var k = (/(?:[#&]|%23)k(?:=|%3D)([\w-]{20,80})/i.exec(raw) || [])[1] || raw;
+    if (await tryUnlock(k, true)) { open(); render(); } else m.textContent = 'That link did not work. Ask for a new one.';
+  });
+  return { open: open, shut: function () { return shut; } };
+})();</script>
 <script>/* Parent view only: shown on a device where the family hub is set up (a parent's), or when opened from the hub (#hub). Never shown on the girls' own devices. */
 (function () { try { if (location.hash === '#hub') { sessionStorage.setItem('hub', '1'); history.replaceState(null, '', location.pathname + location.search); } if (window.top !== window.self || !(sessionStorage.getItem('hub') || localStorage.getItem('mana.k'))) return; } catch (e) { return; }
   var a = document.createElement('a'); a.className = 'hubb'; a.href = '../mana-illu/'; a.textContent = '\u2039 Mana Illu'; document.body.prepend(a);
@@ -1345,6 +1370,7 @@ async function tryUnlock(pass, remember){
     STATUS_STATE = "ok"; STATUS_MSG = "";
     AES_MILESTONES = STATUS.milestones || [];
     if (remember) lsSet("vibha.pass", pass);
+    if (window.GATE && GATE.shut() && remember) GATE.open();
     return true;
   } catch(e) { STATUS = null; STATUS_STATE = "locked"; STATUS_MSG = "That passcode did not work. Check it and try again."; return false; }
 }
@@ -1950,7 +1976,7 @@ KK.init({ app: "vibha", skin: "manga", name: "Vibha", grade: 12, subs: () => ["M
  { n: "Curve Hunter", t: [["g9-graphing-parabolas", "Parabolas"], ["g9-quadratic-formula", "Quadratic formula"], ["g9-the-pythagorean-theorem", "Pythagorean theorem"], ["g9-similar-triangles", "Similar triangles"]] },
  { n: "Calculus Pilot", t: [["eng-derivative-slope-at-a-point", "Derivative"], ["eng-the-chain-rule", "Chain rule"], ["eng-integral-adding-up-tiny-pieces", "Integral"], ["eng-newton-s-three-laws", "Newton's laws"]] }
 ] }).fab("⚡ POWER-UPS");
-</script><script src="/learn-hub/kkplus.js"></script><script src="/learn-hub/classpath.js?v=20261223j"></script><script src="/learn-hub/kidstudy.js?v=7"></script>
+</script><script src="/learn-hub/kkplus.js"></script><script src="/learn-hub/classpath.js?v=20261223k"></script><script src="/learn-hub/kidstudy.js?v=7"></script>
 <script src="manga.js?v=2"></script>
 <script src="launch.js?v=2"></script>
 <script src="/vamfit/cook.js?v=4"></script><script src="feel.js?v=6"></script><script src="college.js?v=1"></script>
