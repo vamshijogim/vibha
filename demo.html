@@ -111,14 +111,14 @@ const PROMPTS = [
 
 const SUBJECTS = {
   all:     { name:"✦ All",       icon:"✦",  grad:"--grad-hero" },
-  sat:     { hide:true, name:"SAT (optional)",       icon:"▲",  prof:"Khan + Bluebook",   inst:"Official", grad:"--grad-sat",     url:"https://www.khanacademy.org/digital-sat" },
-  calc:    { name:"∫ Math for Eng",      icon:"∫",  prof:"David Jerison",     inst:"MIT",      grad:"--grad-calc",    url:"https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/" },
-  stats:   { hide:true, name:"Σ Stats",     icon:"Σ",  prof:"Joe Blitzstein",    inst:"Harvard",  grad:"--grad-stats",   url:"https://stat110.hsites.harvard.edu/youtube" },
-  lit:     { hide:true, name:"¶ Lit",       icon:"¶",  prof:"Paul H. Fry",       inst:"Yale",     grad:"--grad-lit",     url:"https://oyc.yale.edu/english/engl-300" },
-  env:     { hide:true, name:"⊕ Env",       icon:"⊕",  prof:"Ronald B. Smith",   inst:"Yale",     grad:"--grad-env",     url:"https://oyc.yale.edu/geology-and-geophysics/gg-140" },
-  art:     { hide:true, name:"◐ Art",       icon:"◐",  prof:"Lisa Mazzola",      inst:"MoMA",     grad:"--grad-art",     url:"https://www.coursera.org/learn/modern-art-ideas" },
+  sat:     { hide:true, name:"SAT (optional)",       icon:"▲",  prof:"Practice",   inst:"In-app lessons", grad:"--grad-sat" },
+  calc:    { name:"∫ Math for Eng",      icon:"∫",  prof:"Moving pictures",     inst:"In-app lessons",      grad:"--grad-calc" },
+  stats:   { hide:true, name:"Σ Stats",     icon:"Σ",  prof:"Moving pictures",    inst:"In-app lessons",  grad:"--grad-stats" },
+  lit:     { hide:true, name:"¶ Lit",       icon:"¶",  prof:"Reading and ideas",       inst:"In-app lessons",     grad:"--grad-lit" },
+  env:     { hide:true, name:"⊕ Env",       icon:"⊕",  prof:"Air, sea and ice",   inst:"In-app lessons",     grad:"--grad-env" },
+  art:     { hide:true, name:"◐ Art",       icon:"◐",  prof:"Looking closely",      inst:"In-app lessons",     grad:"--grad-art" },
   collin:  { name:"🎓 Collin",   icon:"🎓", prof:"Dual Credit",       inst:"Frisco ISD", grad:"--grad-collin",  url:"https://www.friscoisd.org/page/collin-college-dual-credit/" },
-  algebra: { hide:true, name:"x² Algebra",  icon:"x²", prof:"Khan Academy",      inst:"Khan",     grad:"--grad-algebra", url:"https://www.khanacademy.org/math/algebra2" }
+  algebra: { hide:true, name:"x² Algebra",  icon:"x²", prof:"Moving pictures",      inst:"In-app lessons",     grad:"--grad-algebra" }
 };
 
 const LECTURES = {
@@ -270,181 +270,90 @@ let AES_MILESTONES = [];
 // Curated by category. Each course has 12 real free lectures from MIT/Harvard/Yale/Khan/Coursera/edX/YouTube.
 const CATALOG = {
   "🔥 trending for class of 2027": [
-    {id:"physics", name:"AP Physics 1", inst:"MIT (Walter Lewin)", icon:"⚡", grad:"linear-gradient(135deg,#4a90e2,#7b68ee)", diff:"Intermediate", hrs:"22h", desc:"The legendary MIT 8.01 — Lewin's chalkboard pendulums.", lectures:[
-      {t:"Powers of 10, Units, Dimensions",m:"Lec 1 · 49min",u:"https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/"},
-      {t:"1D Kinematics",m:"Lec 2 · 49min",u:"https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/"},
-      {t:"Vectors",m:"Lec 3 · 49min",u:"https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/"},
-      {t:"3D Kinematics",m:"Lec 4 · 49min",u:"https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/"},
-      {t:"Circular Motion",m:"Lec 5 · 49min",u:"https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/"},
-      {t:"Newton's Laws",m:"Lec 6 · 49min",u:"https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/"},
-      {t:"Weight, Free Fall",m:"Lec 7 · 49min",u:"https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/"},
-      {t:"Friction",m:"Lec 8 · 49min",u:"https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/"},
-      {t:"Hooke's Law, SHM",m:"Lec 10 · 49min",u:"https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/"},
-      {t:"Work, Energy, Power",m:"Lec 11 · 49min",u:"https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/"},
-      {t:"Momentum",m:"Lec 15 · 49min",u:"https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/"},
-      {t:"Angular Momentum",m:"Lec 20 · 49min",u:"https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/"}
+    {id:"physics", name:"AP Physics 1", inst:"In-app lessons", icon:"⚡", grad:"linear-gradient(135deg,#4a90e2,#7b68ee)", diff:"Intermediate", hrs:"22h", desc:"Motion, forces, energy. Each idea moves on the screen.", lectures:[
+      {t:"Powers of 10, Units, Dimensions",m:"about 3 min",u:""},
+      {t:"1D Kinematics",m:"about 3 min",u:""},
+      {t:"Vectors",m:"about 3 min",u:""},
+      {t:"3D Kinematics",m:"about 3 min",u:""},
+      {t:"Circular Motion",m:"about 3 min",u:""},
+      {t:"Newton's Laws",m:"about 3 min",u:""},
+      {t:"Weight, Free Fall",m:"about 3 min",u:""},
+      {t:"Friction",m:"about 3 min",u:""},
+      {t:"Hooke's Law, SHM",m:"about 3 min",u:""},
+      {t:"Work, Energy, Power",m:"about 3 min",u:""},
+      {t:"Momentum",m:"about 3 min",u:""},
+      {t:"Angular Momentum",m:"about 3 min",u:""}
     ]},
-    {id:"cs50", name:"CS50: Intro to CompSci", inst:"Harvard (David Malan)", icon:"💻", grad:"linear-gradient(135deg,#e54b4b,#ffa07a)", diff:"Beginner", hrs:"30h", desc:"Most-watched CS course on Earth. Real Harvard credit available.", lectures:[
-      {t:"Lecture 0: Scratch",m:"~2h · YouTube",u:"https://cs50.harvard.edu/x/2024/weeks/0/"},
-      {t:"Lecture 1: C",m:"~2h",u:"https://cs50.harvard.edu/x/2024/weeks/1/"},
-      {t:"Lecture 2: Arrays",m:"~2h",u:"https://cs50.harvard.edu/x/2024/weeks/2/"},
-      {t:"Lecture 3: Algorithms",m:"~2h",u:"https://cs50.harvard.edu/x/2024/weeks/3/"},
-      {t:"Lecture 4: Memory",m:"~2h",u:"https://cs50.harvard.edu/x/2024/weeks/4/"},
-      {t:"Lecture 5: Data Structures",m:"~2h",u:"https://cs50.harvard.edu/x/2024/weeks/5/"},
-      {t:"Lecture 6: Python",m:"~2h",u:"https://cs50.harvard.edu/x/2024/weeks/6/"},
-      {t:"Lecture 7: SQL",m:"~2h",u:"https://cs50.harvard.edu/x/2024/weeks/7/"},
-      {t:"Lecture 8: HTML/CSS/JS",m:"~2h",u:"https://cs50.harvard.edu/x/2024/weeks/8/"},
-      {t:"Lecture 9: Flask",m:"~2h",u:"https://cs50.harvard.edu/x/2024/weeks/9/"},
-      {t:"Lecture 10: Ethics",m:"~1h",u:"https://cs50.harvard.edu/x/2024/weeks/10/"},
-      {t:"Final Project",m:"Self-directed",u:"https://cs50.harvard.edu/x/2024/project/"}
-    ]},
-    {id:"psych", name:"Intro to Psychology", inst:"Yale (Paul Bloom)", icon:"🧠", grad:"linear-gradient(135deg,#8e44ad,#f39c12)", diff:"Beginner", hrs:"20h", desc:"Yale PSYC 110 — why people do what they do.", lectures:[
-      {t:"What is Psychology?",m:"Lec 1",u:"https://oyc.yale.edu/psychology/psyc-110/lecture-1"},
-      {t:"Foundations: Freud",m:"Lec 2",u:"https://oyc.yale.edu/psychology/psyc-110/lecture-2"},
-      {t:"Foundations: Skinner",m:"Lec 3",u:"https://oyc.yale.edu/psychology/psyc-110/lecture-3"},
-      {t:"Brain & Neurons",m:"Lec 4",u:"https://oyc.yale.edu/psychology/psyc-110/lecture-4"},
-      {t:"Cognitive Development",m:"Lec 7",u:"https://oyc.yale.edu/psychology/psyc-110/lecture-7"},
-      {t:"Language",m:"Lec 8",u:"https://oyc.yale.edu/psychology/psyc-110/lecture-8"},
-      {t:"Sex",m:"Lec 9",u:"https://oyc.yale.edu/psychology/psyc-110/lecture-9"},
-      {t:"Evolution & Rationality",m:"Lec 10",u:"https://oyc.yale.edu/psychology/psyc-110/lecture-10"},
-      {t:"Emotion",m:"Lec 12",u:"https://oyc.yale.edu/psychology/psyc-110/lecture-12"},
-      {t:"Morality",m:"Lec 14",u:"https://oyc.yale.edu/psychology/psyc-110/lecture-14"},
-      {t:"Sleep & Dreams",m:"Lec 16",u:"https://oyc.yale.edu/psychology/psyc-110/lecture-16"},
-      {t:"Happiness",m:"Lec 18",u:"https://oyc.yale.edu/psychology/psyc-110/lecture-18"}
-    ]},
-    {id:"philo-death", name:"Philosophy: Death", inst:"Yale (Shelly Kagan)", icon:"💭", grad:"linear-gradient(135deg,#2c3e50,#bdc3c7)", diff:"Intermediate", hrs:"22h", desc:"Yale PHIL 176. Kagan in his red sneakers on a desk — iconic.", lectures:[
-      {t:"Course Introduction",m:"Lec 1",u:"https://oyc.yale.edu/philosophy/phil-176/lecture-1"},
-      {t:"The Nature of Persons",m:"Lec 2",u:"https://oyc.yale.edu/philosophy/phil-176/lecture-2"},
-      {t:"Dualism vs Physicalism",m:"Lec 3",u:"https://oyc.yale.edu/philosophy/phil-176/lecture-3"},
-      {t:"Body Theory",m:"Lec 5",u:"https://oyc.yale.edu/philosophy/phil-176/lecture-5"},
-      {t:"Personality View",m:"Lec 7",u:"https://oyc.yale.edu/philosophy/phil-176/lecture-7"},
-      {t:"What Matters?",m:"Lec 9",u:"https://oyc.yale.edu/philosophy/phil-176/lecture-9"},
-      {t:"The Nature of Death",m:"Lec 11",u:"https://oyc.yale.edu/philosophy/phil-176/lecture-11"},
-      {t:"Deprivation Account",m:"Lec 14",u:"https://oyc.yale.edu/philosophy/phil-176/lecture-14"},
-      {t:"Immortality",m:"Lec 16",u:"https://oyc.yale.edu/philosophy/phil-176/lecture-16"},
-      {t:"Fear of Death",m:"Lec 19",u:"https://oyc.yale.edu/philosophy/phil-176/lecture-19"},
-      {t:"Suicide",m:"Lec 23",u:"https://oyc.yale.edu/philosophy/phil-176/lecture-23"},
-      {t:"Final Reflection",m:"Lec 26",u:"https://oyc.yale.edu/philosophy/phil-176/lecture-26"}
-    ]}
+    {id:"cs50", name:"CS50: Intro to CompSci", inst:"In-app lessons", icon:"💻", grad:"linear-gradient(135deg,#e54b4b,#ffa07a)", diff:"Beginner", hrs:"30h", desc:"How computers think, from first loops to a small web app.", lectures:[{t:"Scratch: Thinking in Steps",m:"Lesson 1 · about 3 min",u:""},{t:"C: Variables & Loops",m:"Lesson 2 · about 3 min",u:""},{t:"Arrays",m:"Lesson 3 · about 3 min",u:""},{t:"Algorithms: Search & Sort",m:"Lesson 4 · about 3 min",u:""},{t:"Memory & Pointers",m:"Lesson 5 · about 3 min",u:""},{t:"Data Structures",m:"Lesson 6 · about 3 min",u:""},{t:"Python",m:"Lesson 7 · about 3 min",u:""},{t:"SQL: Asking a Database",m:"Lesson 8 · about 3 min",u:""},{t:"HTML, CSS, JavaScript",m:"Lesson 9 · about 3 min",u:""},{t:"Flask: A Web App",m:"Lesson 10 · about 3 min",u:""},{t:"Ethics in Computing",m:"Lesson 11 · about 3 min",u:""},{t:"Planning a Final Project",m:"Lesson 12 · about 3 min",u:""}]},
+    {id:"psych", name:"Intro to Psychology", inst:"In-app lessons", icon:"🧠", grad:"linear-gradient(135deg,#8e44ad,#f39c12)", diff:"Beginner", hrs:"20h", desc:"Why people think, feel and act the way they do.", lectures:[{t:"What is Psychology?",m:"Lesson 1 · about 3 min",u:""},{t:"Foundations: Freud",m:"Lesson 2 · about 3 min",u:""},{t:"Foundations: Skinner",m:"Lesson 3 · about 3 min",u:""},{t:"Brain & Neurons",m:"Lesson 4 · about 3 min",u:""},{t:"Cognitive Development",m:"Lesson 5 · about 3 min",u:""},{t:"Language",m:"Lesson 6 · about 3 min",u:""},{t:"Memory",m:"Lesson 7 · about 3 min",u:""},{t:"Evolution & Rationality",m:"Lesson 8 · about 3 min",u:""},{t:"Emotion",m:"Lesson 9 · about 3 min",u:""},{t:"Morality",m:"Lesson 10 · about 3 min",u:""},{t:"Sleep & Dreams",m:"Lesson 11 · about 3 min",u:""},{t:"Happiness",m:"Lesson 12 · about 3 min",u:""}]},
+    {id:"philo-death", name:"Philosophy: Death", inst:"In-app lessons", icon:"💭", grad:"linear-gradient(135deg,#2c3e50,#bdc3c7)", diff:"Intermediate", hrs:"22h", desc:"Big questions about persons, meaning and living well.", lectures:[{t:"What Philosophy Asks",m:"Lesson 1 · about 3 min",u:""},{t:"The Nature of Persons",m:"Lesson 2 · about 3 min",u:""},{t:"Dualism vs Physicalism",m:"Lesson 3 · about 3 min",u:""},{t:"Body Theory",m:"Lesson 4 · about 3 min",u:""},{t:"Personality View",m:"Lesson 5 · about 3 min",u:""},{t:"What Matters?",m:"Lesson 6 · about 3 min",u:""},{t:"Why Life Has Value",m:"Lesson 7 · about 3 min",u:""},{t:"Deprivation Account",m:"Lesson 8 · about 3 min",u:""},{t:"Immortality",m:"Lesson 9 · about 3 min",u:""},{t:"Facing Fear",m:"Lesson 10 · about 3 min",u:""},{t:"Living Well",m:"Lesson 11 · about 3 min",u:""},{t:"Final Reflection",m:"Lesson 12 · about 3 min",u:""}]}
   ],
   "🌍 languages": [
-    {id:"spanish", name:"Spanish", inst:"Duolingo + Coffee Break", icon:"🇪🇸", grad:"linear-gradient(135deg,#ff6b35,#ffd23f)", diff:"Beginner", hrs:"Flexible", desc:"Duolingo daily + Coffee Break podcast = real fluency path.", lectures:[
-      {t:"Duolingo Spanish Unit 1",m:"~3 weeks",u:"https://www.duolingo.com/course/es/en/Learn-Spanish"},
-      {t:"Coffee Break Spanish: Season 1",m:"40 episodes",u:"https://coffeebreaklanguages.com/coffeebreakspanish/"},
-      {t:"Duolingo Unit 2-3",m:"~3 weeks",u:"https://www.duolingo.com/course/es/en/Learn-Spanish"},
-      {t:"Easy Spanish street videos",m:"YouTube",u:"https://www.youtube.com/c/EasySpanish"},
-      {t:"Coffee Break Season 2",m:"40 episodes",u:"https://coffeebreaklanguages.com/coffeebreakspanish/"},
-      {t:"Duolingo Unit 4-5",m:"~3 weeks",u:"https://www.duolingo.com/course/es/en/Learn-Spanish"},
-      {t:"Dreaming Spanish (input)",m:"YouTube",u:"https://www.dreamingspanish.com/"},
-      {t:"Coffee Break Season 3",m:"40 episodes",u:"https://coffeebreaklanguages.com/coffeebreakspanish/"},
-      {t:"Spanish with Paul (grammar)",m:"YouTube",u:"https://www.youtube.com/c/LearnSpanishwithPaul"},
-      {t:"News in Slow Spanish",m:"Podcast",u:"https://www.newsinslowspanish.com/"},
-      {t:"Duolingo Unit 6+",m:"Ongoing",u:"https://www.duolingo.com/course/es/en/Learn-Spanish"},
-      {t:"Free live tutoring (Schoolhouse.world)",m:"Free · volunteer tutors",u:"https://schoolhouse.world/"}
-    ]},
-    {id:"french", name:"French", inst:"Duolingo + Coffee Break", icon:"🇫🇷", grad:"linear-gradient(135deg,#0055a4,#ef4135)", diff:"Beginner", hrs:"Flexible", desc:"Same proven stack, en français.", lectures:[
-      {t:"Duolingo French Unit 1",m:"~3 weeks",u:"https://www.duolingo.com/course/fr/en/Learn-French"},
-      {t:"Coffee Break French S1",m:"40 episodes",u:"https://coffeebreaklanguages.com/coffeebreakfrench/"},
-      {t:"Duolingo Unit 2-3",m:"~3 weeks",u:"https://www.duolingo.com/course/fr/en/Learn-French"},
-      {t:"Easy French street videos",m:"YouTube",u:"https://www.youtube.com/c/EasyFrench"},
-      {t:"Coffee Break S2",m:"40 episodes",u:"https://coffeebreaklanguages.com/coffeebreakfrench/"},
-      {t:"Duolingo Unit 4-5",m:"~3 weeks",u:"https://www.duolingo.com/course/fr/en/Learn-French"},
-      {t:"InnerFrench podcast",m:"Intermediate",u:"https://innerfrench.com/"},
-      {t:"Coffee Break S3",m:"40 episodes",u:"https://coffeebreaklanguages.com/coffeebreakfrench/"},
-      {t:"Français Authentique",m:"YouTube",u:"https://www.francaisauthentique.com/"},
-      {t:"News in Slow French",m:"Podcast",u:"https://www.newsinslowfrench.com/"},
-      {t:"Duolingo Unit 6+",m:"Ongoing",u:"https://www.duolingo.com/course/fr/en/Learn-French"},
-      {t:"Watch Le Petit Prince (2015) in French",m:"Film · PG · library",u:"https://www.friscolibrary.com/"}
-    ]},
-    {id:"hindi", name:"Hindi", inst:"Multiple sources", icon:"🇮🇳", grad:"linear-gradient(135deg,#ff9933,#138808)", diff:"Beginner", hrs:"Flexible", desc:"Read/write Devanagari, daily speak. Family-roots learning.", lectures:[
-      {t:"Devanagari alphabet (Drops)",m:"App · 2 weeks",u:"https://languagedrops.com/language/learn-hindi"},
-      {t:"HindiPod101 Absolute Beginner",m:"Free episodes",u:"https://www.hindipod101.com/"},
-      {t:"Learn Hindi w/Anil Mahato",m:"YouTube",u:"https://www.youtube.com/c/LearnHindiWithAnilMahato"},
-      {t:"Duolingo Hindi tree",m:"~3 weeks",u:"https://www.duolingo.com/course/hi/en/Learn-Hindi"},
-      {t:"Hindi 101 Series",m:"YouTube",u:"https://www.youtube.com/results?search_query=hindi+101+playlist"},
-      {t:"Hindi Pandit",m:"YouTube",u:"https://www.youtube.com/c/HindiPandit"},
-      {t:"Reading children's books",m:"e.g. Akbar-Birbal",u:"https://www.epustakalay.com/"},
-      {t:"Hindi family films w/subs (Taare Zameen Par, 3 Idiots)",m:"Film · library",u:"https://www.friscolibrary.com/"},
-      {t:"Coffee Break Hindi (if available)",m:"Podcast",u:"https://coffeebreaklanguages.com/"},
-      {t:"Daily speak w/family",m:"Practice",u:""},
-      {t:"News in slow Hindi",m:"Podcast",u:"https://www.youtube.com/results?search_query=slow+hindi+news"},
-      {t:"Write 1 paragraph daily",m:"Practice",u:""}
-    ]},
-    {id:"japanese", name:"Japanese", inst:"Tofugu + Duolingo", icon:"🇯🇵", grad:"linear-gradient(135deg,#bc002d,#ffffff)", diff:"Beginner", hrs:"Flexible", desc:"Hiragana → Katakana → Kanji → real reading. Slowest payoff, highest reward.", lectures:[
-      {t:"Hiragana in 1 day (Tofugu)",m:"3h",u:"https://www.tofugu.com/japanese/learn-hiragana/"},
-      {t:"Katakana in 1 day (Tofugu)",m:"3h",u:"https://www.tofugu.com/japanese/learn-katakana/"},
-      {t:"Duolingo JP Unit 1",m:"~3 weeks",u:"https://www.duolingo.com/course/ja/en/Learn-Japanese"},
-      {t:"Cure Dolly Organic Japanese",m:"YouTube",u:"https://www.youtube.com/c/OrganicJapanesewithCureDolly"},
-      {t:"WaniKani Level 1-3 (Kanji)",m:"6 weeks free",u:"https://www.wanikani.com/"},
-      {t:"Duolingo Unit 2-3",m:"~3 weeks",u:"https://www.duolingo.com/course/ja/en/Learn-Japanese"},
-      {t:"Tokini Andy Genki",m:"YouTube",u:"https://www.youtube.com/c/TokiniAndy"},
-      {t:"NHK News Web Easy",m:"Daily",u:"https://www3.nhk.or.jp/news/easy/"},
-      {t:"Japanese Pod 101",m:"Podcast",u:"https://www.japanesepod101.com/"},
-      {t:"Read 1 manga panel/day",m:"Practice",u:""},
-      {t:"Watch anime w/JP subs",m:"Practice",u:""},
-      {t:"JLPT N5 prep",m:"Goal",u:"https://www.jlpt.jp/e/"}
-    ]}
+    {id:"spanish", name:"Spanish", inst:"In-app lessons", icon:"🇪🇸", grad:"linear-gradient(135deg,#ff6b35,#ffd23f)", diff:"Beginner", hrs:"Flexible", desc:"Say it, read it, build a sentence.", lectures:[{t:"Greetings & Names",m:"Lesson 1 · about 3 min",u:""},{t:"Sounds & Accents",m:"Lesson 2 · about 3 min",u:""},{t:"El and La",m:"Lesson 3 · about 3 min",u:""},{t:"Numbers & Time",m:"Lesson 4 · about 3 min",u:""},{t:"Ser vs Estar",m:"Lesson 5 · about 3 min",u:""},{t:"Regular Verbs, Present",m:"Lesson 6 · about 3 min",u:""},{t:"Family & Describing People",m:"Lesson 7 · about 3 min",u:""},{t:"Food & Ordering",m:"Lesson 8 · about 3 min",u:""},{t:"Going Places: Ir a",m:"Lesson 9 · about 3 min",u:""},{t:"Past: What I Did",m:"Lesson 10 · about 3 min",u:""},{t:"Question Words",m:"Lesson 11 · about 3 min",u:""},{t:"Small Talk, All Together",m:"Lesson 12 · about 3 min",u:""}]},
+    {id:"french", name:"French", inst:"In-app lessons", icon:"🇫🇷", grad:"linear-gradient(135deg,#0055a4,#ef4135)", diff:"Beginner", hrs:"Flexible", desc:"Say it, read it, build a sentence.", lectures:[{t:"Greetings & Names",m:"Lesson 1 · about 3 min",u:""},{t:"Silent Letters & Sounds",m:"Lesson 2 · about 3 min",u:""},{t:"Le, La, Les",m:"Lesson 3 · about 3 min",u:""},{t:"Numbers & Time",m:"Lesson 4 · about 3 min",u:""},{t:"Être and Avoir",m:"Lesson 5 · about 3 min",u:""},{t:"Verbs in -er",m:"Lesson 6 · about 3 min",u:""},{t:"Family & Describing People",m:"Lesson 7 · about 3 min",u:""},{t:"At the Café",m:"Lesson 8 · about 3 min",u:""},{t:"Going Places: Aller",m:"Lesson 9 · about 3 min",u:""},{t:"Past: Passé Composé",m:"Lesson 10 · about 3 min",u:""},{t:"Question Words",m:"Lesson 11 · about 3 min",u:""},{t:"Small Talk, All Together",m:"Lesson 12 · about 3 min",u:""}]},
+    {id:"hindi", name:"Hindi", inst:"In-app lessons", icon:"🇮🇳", grad:"linear-gradient(135deg,#ff9933,#138808)", diff:"Beginner", hrs:"Flexible", desc:"Read Devanagari and speak a little every day.", lectures:[{t:"How Devanagari Works",m:"Lesson 1 · about 3 min",u:""},{t:"Vowels & Matras",m:"Lesson 2 · about 3 min",u:""},{t:"Consonant Groups",m:"Lesson 3 · about 3 min",u:""},{t:"Joining Letters",m:"Lesson 4 · about 3 min",u:""},{t:"Greetings & Respect: Aap, Tum",m:"Lesson 5 · about 3 min",u:""},{t:"Sentence Order",m:"Lesson 6 · about 3 min",u:""},{t:"Gender: ka, ki, ke",m:"Lesson 7 · about 3 min",u:""},{t:"Family Words",m:"Lesson 8 · about 3 min",u:""},{t:"Food & Market",m:"Lesson 9 · about 3 min",u:""},{t:"Present: raha, rahi",m:"Lesson 10 · about 3 min",u:""},{t:"Past with ne",m:"Lesson 11 · about 3 min",u:""},{t:"Small Talk, All Together",m:"Lesson 12 · about 3 min",u:""}]},
+    {id:"japanese", name:"Japanese", inst:"In-app lessons", icon:"🇯🇵", grad:"linear-gradient(135deg,#bc002d,#ffffff)", diff:"Beginner", hrs:"Flexible", desc:"Kana first, then short real sentences.", lectures:[{t:"Hiragana: How It Works",m:"Lesson 1 · about 3 min",u:""},{t:"Katakana: How It Works",m:"Lesson 2 · about 3 min",u:""},{t:"First Kanji",m:"Lesson 3 · about 3 min",u:""},{t:"Greetings",m:"Lesson 4 · about 3 min",u:""},{t:"X wa Y desu",m:"Lesson 5 · about 3 min",u:""},{t:"Particles: wa, ga, o",m:"Lesson 6 · about 3 min",u:""},{t:"Verbs at the End",m:"Lesson 7 · about 3 min",u:""},{t:"Polite: masu",m:"Lesson 8 · about 3 min",u:""},{t:"Numbers & Counters",m:"Lesson 9 · about 3 min",u:""},{t:"Past: mashita",m:"Lesson 10 · about 3 min",u:""},{t:"Question ka",m:"Lesson 11 · about 3 min",u:""},{t:"Small Talk, All Together",m:"Lesson 12 · about 3 min",u:""}]}
   ],
   "🔬 stem deep-dive": [
-    {id:"bio", name:"Intro to Biology", inst:"MIT (Eric Lander)", icon:"🧬", grad:"linear-gradient(135deg,#10b981,#34d399)", diff:"Intermediate", hrs:"36h", desc:"Lander led the Human Genome Project. Bio from the top.", lectures:[
-      {t:"Biochemistry 1: Water, pH",m:"Lec 1",u:"https://ocw.mit.edu/courses/7-01sc-fundamentals-of-biology-fall-2011/"},
-      {t:"Biochemistry 2: Proteins",m:"Lec 2",u:"https://ocw.mit.edu/courses/7-01sc-fundamentals-of-biology-fall-2011/"},
-      {t:"Enzymes & Metabolism",m:"Lec 4",u:"https://ocw.mit.edu/courses/7-01sc-fundamentals-of-biology-fall-2011/"},
-      {t:"DNA structure",m:"Lec 5",u:"https://ocw.mit.edu/courses/7-01sc-fundamentals-of-biology-fall-2011/"},
-      {t:"DNA replication",m:"Lec 6",u:"https://ocw.mit.edu/courses/7-01sc-fundamentals-of-biology-fall-2011/"},
-      {t:"Transcription",m:"Lec 7",u:"https://ocw.mit.edu/courses/7-01sc-fundamentals-of-biology-fall-2011/"},
-      {t:"Translation",m:"Lec 8",u:"https://ocw.mit.edu/courses/7-01sc-fundamentals-of-biology-fall-2011/"},
-      {t:"Mendelian genetics",m:"Lec 9",u:"https://ocw.mit.edu/courses/7-01sc-fundamentals-of-biology-fall-2011/"},
-      {t:"Gene Regulation",m:"Lec 11",u:"https://ocw.mit.edu/courses/7-01sc-fundamentals-of-biology-fall-2011/"},
-      {t:"Cell Cycle",m:"Lec 14",u:"https://ocw.mit.edu/courses/7-01sc-fundamentals-of-biology-fall-2011/"},
-      {t:"Cancer",m:"Lec 17",u:"https://ocw.mit.edu/courses/7-01sc-fundamentals-of-biology-fall-2011/"},
-      {t:"Immunology",m:"Lec 20",u:"https://ocw.mit.edu/courses/7-01sc-fundamentals-of-biology-fall-2011/"}
+    {id:"bio", name:"Intro to Biology", inst:"In-app lessons", icon:"🧬", grad:"linear-gradient(135deg,#10b981,#34d399)", diff:"Intermediate", hrs:"36h", desc:"Cells, DNA and how living things work.", lectures:[
+      {t:"Biochemistry 1: Water, pH",m:"about 3 min",u:""},
+      {t:"Biochemistry 2: Proteins",m:"about 3 min",u:""},
+      {t:"Enzymes & Metabolism",m:"about 3 min",u:""},
+      {t:"DNA structure",m:"about 3 min",u:""},
+      {t:"DNA replication",m:"about 3 min",u:""},
+      {t:"Transcription",m:"about 3 min",u:""},
+      {t:"Translation",m:"about 3 min",u:""},
+      {t:"Mendelian genetics",m:"about 3 min",u:""},
+      {t:"Gene Regulation",m:"about 3 min",u:""},
+      {t:"Cell Cycle",m:"about 3 min",u:""},
+      {t:"Cancer",m:"about 3 min",u:""},
+      {t:"Immunology",m:"about 3 min",u:""}
     ]},
-    {id:"chem", name:"Principles of Chemistry", inst:"MIT (Catherine Drennan)", icon:"⚗️", grad:"linear-gradient(135deg,#06b6d4,#3b82f6)", diff:"Intermediate", hrs:"30h", desc:"MIT 5.111 — clear, energetic, exam-grade.", lectures:[
-      {t:"The Atom",m:"Lec 1",u:"https://ocw.mit.edu/courses/5-111sc-principles-of-chemical-science-fall-2014/"},
-      {t:"Quantum Mechanics",m:"Lec 2",u:"https://ocw.mit.edu/courses/5-111sc-principles-of-chemical-science-fall-2014/"},
-      {t:"Wave-Particle Duality",m:"Lec 3",u:"https://ocw.mit.edu/courses/5-111sc-principles-of-chemical-science-fall-2014/"},
-      {t:"Hydrogen Atom",m:"Lec 4",u:"https://ocw.mit.edu/courses/5-111sc-principles-of-chemical-science-fall-2014/"},
-      {t:"Periodic Trends",m:"Lec 6",u:"https://ocw.mit.edu/courses/5-111sc-principles-of-chemical-science-fall-2014/"},
-      {t:"Covalent Bonds",m:"Lec 8",u:"https://ocw.mit.edu/courses/5-111sc-principles-of-chemical-science-fall-2014/"},
-      {t:"Lewis Structures",m:"Lec 10",u:"https://ocw.mit.edu/courses/5-111sc-principles-of-chemical-science-fall-2014/"},
-      {t:"VSEPR / Molecular Geometry",m:"Lec 13",u:"https://ocw.mit.edu/courses/5-111sc-principles-of-chemical-science-fall-2014/"},
-      {t:"Thermodynamics",m:"Lec 18",u:"https://ocw.mit.edu/courses/5-111sc-principles-of-chemical-science-fall-2014/"},
-      {t:"Chemical Equilibrium",m:"Lec 22",u:"https://ocw.mit.edu/courses/5-111sc-principles-of-chemical-science-fall-2014/"},
-      {t:"Acids & Bases",m:"Lec 25",u:"https://ocw.mit.edu/courses/5-111sc-principles-of-chemical-science-fall-2014/"},
-      {t:"Kinetics",m:"Lec 30",u:"https://ocw.mit.edu/courses/5-111sc-principles-of-chemical-science-fall-2014/"}
+    {id:"chem", name:"Principles of Chemistry", inst:"In-app lessons", icon:"⚗️", grad:"linear-gradient(135deg,#06b6d4,#3b82f6)", diff:"Intermediate", hrs:"30h", desc:"Atoms, bonds and reactions, step by step.", lectures:[
+      {t:"The Atom",m:"about 3 min",u:""},
+      {t:"Quantum Mechanics",m:"about 3 min",u:""},
+      {t:"Wave-Particle Duality",m:"about 3 min",u:""},
+      {t:"Hydrogen Atom",m:"about 3 min",u:""},
+      {t:"Periodic Trends",m:"about 3 min",u:""},
+      {t:"Covalent Bonds",m:"about 3 min",u:""},
+      {t:"Lewis Structures",m:"about 3 min",u:""},
+      {t:"VSEPR / Molecular Geometry",m:"about 3 min",u:""},
+      {t:"Thermodynamics",m:"about 3 min",u:""},
+      {t:"Chemical Equilibrium",m:"about 3 min",u:""},
+      {t:"Acids & Bases",m:"about 3 min",u:""},
+      {t:"Kinetics",m:"about 3 min",u:""}
     ]},
-    {id:"linalg", name:"Linear Algebra", inst:"MIT (Gilbert Strang)", icon:"📐", grad:"linear-gradient(135deg,#7c3aed,#a78bfa)", diff:"Intermediate", hrs:"24h", desc:"Strang is the gold standard. Used by every data scientist alive.", lectures:[
-      {t:"The Geometry of Linear Eqns",m:"Lec 1",u:"https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/"},
-      {t:"Elimination with Matrices",m:"Lec 2",u:"https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/"},
-      {t:"Matrix Multiplication",m:"Lec 3",u:"https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/"},
-      {t:"A = LU Factorization",m:"Lec 4",u:"https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/"},
-      {t:"Column Space, Nullspace",m:"Lec 6",u:"https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/"},
-      {t:"Four Subspaces",m:"Lec 10",u:"https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/"},
-      {t:"Orthogonality",m:"Lec 14",u:"https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/"},
-      {t:"Projections",m:"Lec 15",u:"https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/"},
-      {t:"Determinants",m:"Lec 18",u:"https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/"},
-      {t:"Eigenvalues & Eigenvectors",m:"Lec 21",u:"https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/"},
-      {t:"SVD",m:"Lec 29",u:"https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/"},
-      {t:"Final Review",m:"Lec 34",u:"https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/"}
+    {id:"linalg", name:"Linear Algebra", inst:"In-app lessons", icon:"📐", grad:"linear-gradient(135deg,#7c3aed,#a78bfa)", diff:"Intermediate", hrs:"24h", desc:"Vectors and matrices, drawn.", lectures:[
+      {t:"The Geometry of Linear Eqns",m:"about 3 min",u:""},
+      {t:"Elimination with Matrices",m:"about 3 min",u:""},
+      {t:"Matrix Multiplication",m:"about 3 min",u:""},
+      {t:"A = LU Factorization",m:"about 3 min",u:""},
+      {t:"Column Space, Nullspace",m:"about 3 min",u:""},
+      {t:"Four Subspaces",m:"about 3 min",u:""},
+      {t:"Orthogonality",m:"about 3 min",u:""},
+      {t:"Projections",m:"about 3 min",u:""},
+      {t:"Determinants",m:"about 3 min",u:""},
+      {t:"Eigenvalues & Eigenvectors",m:"about 3 min",u:""},
+      {t:"SVD",m:"about 3 min",u:""},
+      {t:"Final Review",m:"about 3 min",u:""}
     ]}
   ],
   "📚 humanities": [
-    {id:"hist-eu", name:"European Civilization 1648-1945", inst:"Yale (John Merriman)", icon:"🏛", grad:"linear-gradient(135deg,#92400e,#fbbf24)", diff:"Intermediate", hrs:"22h", desc:"Storyteller's history of modern Europe.", lectures:[
-      {t:"Introduction",m:"Lec 1",u:"https://oyc.yale.edu/history/hist-202/lecture-1"},
-      {t:"Absolutism & the State",m:"Lec 2",u:"https://oyc.yale.edu/history/hist-202/lecture-2"},
-      {t:"Dutch Republic",m:"Lec 3",u:"https://oyc.yale.edu/history/hist-202/lecture-3"},
-      {t:"Peter the Great",m:"Lec 4",u:"https://oyc.yale.edu/history/hist-202/lecture-4"},
-      {t:"Enlightenment",m:"Lec 5",u:"https://oyc.yale.edu/history/hist-202/lecture-5"},
-      {t:"French Revolution",m:"Lec 7",u:"https://oyc.yale.edu/history/hist-202/lecture-7"},
-      {t:"Napoleon",m:"Lec 8",u:"https://oyc.yale.edu/history/hist-202/lecture-8"},
-      {t:"Industrial Revolution",m:"Lec 9",u:"https://oyc.yale.edu/history/hist-202/lecture-9"},
-      {t:"Cities",m:"Lec 11",u:"https://oyc.yale.edu/history/hist-202/lecture-11"},
-      {t:"1848 Revolutions",m:"Lec 13",u:"https://oyc.yale.edu/history/hist-202/lecture-13"},
-      {t:"World War I",m:"Lec 18",u:"https://oyc.yale.edu/history/hist-202/lecture-18"},
-      {t:"World War II",m:"Lec 22",u:"https://oyc.yale.edu/history/hist-202/lecture-22"}
+    {id:"hist-eu", name:"European Civilization 1648-1945", inst:"In-app lessons", icon:"🏛", grad:"linear-gradient(135deg,#92400e,#fbbf24)", diff:"Intermediate", hrs:"22h", desc:"How modern Europe was made.", lectures:[
+      {t:"Introduction",m:"about 3 min",u:""},
+      {t:"Absolutism & the State",m:"about 3 min",u:""},
+      {t:"Dutch Republic",m:"about 3 min",u:""},
+      {t:"Peter the Great",m:"about 3 min",u:""},
+      {t:"Enlightenment",m:"about 3 min",u:""},
+      {t:"French Revolution",m:"about 3 min",u:""},
+      {t:"Napoleon",m:"about 3 min",u:""},
+      {t:"Industrial Revolution",m:"about 3 min",u:""},
+      {t:"Cities",m:"about 3 min",u:""},
+      {t:"1848 Revolutions",m:"about 3 min",u:""},
+      {t:"World War I",m:"about 3 min",u:""},
+      {t:"World War II",m:"about 3 min",u:""}
     ]},
-    {id:"music", name:"Music Theory", inst:"Coursera (Berklee)", icon:"🎵", grad:"linear-gradient(135deg,#ec4899,#a855f7)", diff:"Beginner", hrs:"15h", desc:"Read, write, hear music. Berklee fundamentals (audit free).", lectures:[
+    {id:"music", name:"Music Theory", inst:"In-app lessons", icon:"🎵", grad:"linear-gradient(135deg,#ec4899,#a855f7)", diff:"Beginner", hrs:"15h", desc:"Read, write and hear music.", lectures:[
       {t:"Pitch & Notes",m:"Wk 1",u:"https://www.coursera.org/learn/edinburgh-music-theory"},
       {t:"Major Scales",m:"Wk 1",u:"https://www.coursera.org/learn/edinburgh-music-theory"},
       {t:"Rhythm Basics",m:"Wk 2",u:"https://www.coursera.org/learn/edinburgh-music-theory"},
@@ -458,37 +367,37 @@ const CATALOG = {
       {t:"Form & Phrasing",m:"Wk 6",u:"https://www.coursera.org/learn/edinburgh-music-theory"},
       {t:"Composing a piece",m:"Wk 6 final",u:"https://www.coursera.org/learn/edinburgh-music-theory"}
     ]},
-    {id:"philo-justice", name:"Justice", inst:"Harvard (Michael Sandel)", icon:"⚖️", grad:"linear-gradient(135deg,#1e40af,#7c3aed)", diff:"Intermediate", hrs:"24h", desc:"Sandel's legendary Harvard course. Trolley problems live.", lectures:[
-      {t:"The Moral Side of Murder",m:"Lec 1 · 56min",u:"https://www.youtube.com/watch?v=kBdfcR-8hEY"},
-      {t:"Putting a Price Tag on Life",m:"Lec 2",u:"https://www.youtube.com/results?search_query=sandel+justice+lecture+2"},
-      {t:"Free to Choose? (Libertarianism)",m:"Lec 3",u:"https://www.youtube.com/results?search_query=sandel+justice+libertarianism"},
-      {t:"This Land is My Land (Locke)",m:"Lec 4",u:"https://www.youtube.com/results?search_query=sandel+justice+locke"},
-      {t:"Hired Guns? (Markets & Morals)",m:"Lec 5",u:"https://www.youtube.com/results?search_query=sandel+justice+markets"},
-      {t:"Mind Your Motive (Kant)",m:"Lec 6",u:"https://www.youtube.com/results?search_query=sandel+justice+kant"},
-      {t:"A Lesson in Lying",m:"Lec 7",u:"https://www.youtube.com/results?search_query=sandel+justice+lying"},
-      {t:"What's a Fair Start?",m:"Lec 8",u:"https://www.youtube.com/results?search_query=sandel+justice+fair+start"},
-      {t:"Affirmative Action",m:"Lec 9",u:"https://www.youtube.com/results?search_query=sandel+justice+affirmative+action"},
-      {t:"Good Citizen (Aristotle)",m:"Lec 10",u:"https://www.youtube.com/results?search_query=sandel+justice+aristotle"},
-      {t:"Community & Loyalty",m:"Lec 11",u:"https://www.youtube.com/results?search_query=sandel+justice+community"},
-      {t:"Debating Same-Sex Marriage",m:"Lec 12",u:"https://www.youtube.com/results?search_query=sandel+justice+marriage"}
+    {id:"philo-justice", name:"Justice", inst:"In-app lessons", icon:"⚖️", grad:"linear-gradient(135deg,#1e40af,#7c3aed)", diff:"Intermediate", hrs:"24h", desc:"What is fair? Famous cases, both sides.", lectures:[
+      {t:"The Trolley Problem",m:"about 3 min",u:""},
+      {t:"Putting a Price Tag on Life",m:"about 3 min",u:""},
+      {t:"Free to Choose? (Libertarianism)",m:"about 3 min",u:""},
+      {t:"This Land is My Land (Locke)",m:"about 3 min",u:""},
+      {t:"Markets & Morals",m:"about 3 min",u:""},
+      {t:"Mind Your Motive (Kant)",m:"about 3 min",u:""},
+      {t:"A Lesson in Lying",m:"about 3 min",u:""},
+      {t:"What's a Fair Start?",m:"about 3 min",u:""},
+      {t:"Affirmative Action",m:"about 3 min",u:""},
+      {t:"Good Citizen (Aristotle)",m:"about 3 min",u:""},
+      {t:"Community & Loyalty",m:"about 3 min",u:""},
+      {t:"Marriage & the Law",m:"about 3 min",u:""}
     ]}
   ],
   "💼 future skills": [
-    {id:"econ", name:"Microeconomics", inst:"MIT (Jonathan Gruber)", icon:"📊", grad:"linear-gradient(135deg,#059669,#0891b2)", diff:"Beginner", hrs:"24h", desc:"How markets, prices, and incentives really work.", lectures:[
-      {t:"Intro & Supply/Demand",m:"Lec 1",u:"https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/"},
-      {t:"Preferences & Utility",m:"Lec 2",u:"https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/"},
-      {t:"Demand Curves",m:"Lec 5",u:"https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/"},
-      {t:"Production",m:"Lec 7",u:"https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/"},
-      {t:"Costs",m:"Lec 8",u:"https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/"},
-      {t:"Competition",m:"Lec 10",u:"https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/"},
-      {t:"Monopoly",m:"Lec 14",u:"https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/"},
-      {t:"Game Theory",m:"Lec 17",u:"https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/"},
-      {t:"Externalities",m:"Lec 19",u:"https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/"},
-      {t:"Public Goods",m:"Lec 20",u:"https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/"},
-      {t:"Inequality",m:"Lec 22",u:"https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/"},
-      {t:"Health Care",m:"Lec 24",u:"https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/"}
+    {id:"econ", name:"Microeconomics", inst:"In-app lessons", icon:"📊", grad:"linear-gradient(135deg,#059669,#0891b2)", diff:"Beginner", hrs:"24h", desc:"How markets, prices and incentives really work.", lectures:[
+      {t:"Intro & Supply/Demand",m:"about 3 min",u:""},
+      {t:"Preferences & Utility",m:"about 3 min",u:""},
+      {t:"Demand Curves",m:"about 3 min",u:""},
+      {t:"Production",m:"about 3 min",u:""},
+      {t:"Costs",m:"about 3 min",u:""},
+      {t:"Competition",m:"about 3 min",u:""},
+      {t:"Monopoly",m:"about 3 min",u:""},
+      {t:"Game Theory",m:"about 3 min",u:""},
+      {t:"Externalities",m:"about 3 min",u:""},
+      {t:"Public Goods",m:"about 3 min",u:""},
+      {t:"Inequality",m:"about 3 min",u:""},
+      {t:"Health Care",m:"about 3 min",u:""}
     ]},
-    {id:"finlit", name:"Personal Finance", inst:"Khan Academy", icon:"💰", grad:"linear-gradient(135deg,#16a34a,#84cc16)", diff:"Beginner", hrs:"12h", desc:"Budgeting, taxes, credit, investing — what school doesn't teach.", lectures:[
+    {id:"finlit", name:"Personal Finance", inst:"In-app lessons", icon:"💰", grad:"linear-gradient(135deg,#16a34a,#84cc16)", diff:"Beginner", hrs:"12h", desc:"Budgets, taxes, credit and saving.", lectures:[
       {t:"Budgeting",m:"Unit 1",u:"https://www.khanacademy.org/college-careers-more/personal-finance"},
       {t:"Saving",m:"Unit 2",u:"https://www.khanacademy.org/college-careers-more/personal-finance"},
       {t:"Interest & Compounding",m:"Unit 3",u:"https://www.khanacademy.org/college-careers-more/personal-finance"},
@@ -502,51 +411,25 @@ const CATALOG = {
       {t:"Buying a Car",m:"Unit 11",u:"https://www.khanacademy.org/college-careers-more/personal-finance"},
       {t:"Buying a Home",m:"Unit 12",u:"https://www.khanacademy.org/college-careers-more/personal-finance"}
     ]},
-    {id:"datasci", name:"Data Science", inst:"Harvard (PH125)", icon:"📈", grad:"linear-gradient(135deg,#0ea5e9,#22d3ee)", diff:"Intermediate", hrs:"40h", desc:"R, statistics, real datasets. PH125 is the gold-standard data science path.", lectures:[
-      {t:"R Basics",m:"Wk 1",u:"https://pll.harvard.edu/course/data-science-r-basics"},
-      {t:"Visualization",m:"Wk 2",u:"https://pll.harvard.edu/course/data-science-visualization"},
-      {t:"Probability",m:"Wk 3",u:"https://pll.harvard.edu/course/data-science-probability"},
-      {t:"Inference & Modeling",m:"Wk 4",u:"https://pll.harvard.edu/course/data-science-inference-and-modeling"},
-      {t:"Productivity Tools",m:"Wk 5",u:"https://pll.harvard.edu/course/data-science-productivity-tools"},
-      {t:"Wrangling",m:"Wk 6",u:"https://pll.harvard.edu/course/data-science-wrangling"},
-      {t:"Linear Regression",m:"Wk 7",u:"https://pll.harvard.edu/course/data-science-linear-regression"},
-      {t:"Machine Learning",m:"Wk 8",u:"https://pll.harvard.edu/course/data-science-machine-learning"},
-      {t:"Capstone setup",m:"Wk 9",u:"https://pll.harvard.edu/course/data-science-capstone"},
-      {t:"Recommendation System",m:"Wk 10",u:"https://pll.harvard.edu/course/data-science-capstone"},
-      {t:"Capstone Project",m:"Wk 11",u:"https://pll.harvard.edu/course/data-science-capstone"},
-      {t:"Final Submission",m:"Wk 12",u:"https://pll.harvard.edu/course/data-science-capstone"}
-    ]},
-    {id:"ai", name:"Intro to AI", inst:"Harvard CS50 AI", icon:"🤖", grad:"linear-gradient(135deg,#7c3aed,#ec4899)", diff:"Intermediate", hrs:"30h", desc:"Build your own AI. Search, knowledge, neural nets, NLP.", lectures:[
-      {t:"Search",m:"Wk 0",u:"https://cs50.harvard.edu/ai/2024/weeks/0/"},
-      {t:"Knowledge",m:"Wk 1",u:"https://cs50.harvard.edu/ai/2024/weeks/1/"},
-      {t:"Uncertainty",m:"Wk 2",u:"https://cs50.harvard.edu/ai/2024/weeks/2/"},
-      {t:"Optimization",m:"Wk 3",u:"https://cs50.harvard.edu/ai/2024/weeks/3/"},
-      {t:"Learning",m:"Wk 4",u:"https://cs50.harvard.edu/ai/2024/weeks/4/"},
-      {t:"Neural Networks",m:"Wk 5",u:"https://cs50.harvard.edu/ai/2024/weeks/5/"},
-      {t:"Language",m:"Wk 6",u:"https://cs50.harvard.edu/ai/2024/weeks/6/"},
-      {t:"Project: Search agent",m:"Pset 0",u:"https://cs50.harvard.edu/ai/2024/projects/0/"},
-      {t:"Project: Knowledge",m:"Pset 1",u:"https://cs50.harvard.edu/ai/2024/projects/1/"},
-      {t:"Project: Uncertainty",m:"Pset 2",u:"https://cs50.harvard.edu/ai/2024/projects/2/"},
-      {t:"Project: Neural net",m:"Pset 4",u:"https://cs50.harvard.edu/ai/2024/projects/4/"},
-      {t:"Final Project",m:"Free choice",u:"https://cs50.harvard.edu/ai/"}
-    ]}
+    {id:"datasci", name:"Data Science", inst:"In-app lessons", icon:"📈", grad:"linear-gradient(135deg,#0ea5e9,#22d3ee)", diff:"Intermediate", hrs:"40h", desc:"From raw numbers to a clear answer.", lectures:[{t:"R Basics",m:"Lesson 1 · about 3 min",u:""},{t:"Visualization",m:"Lesson 2 · about 3 min",u:""},{t:"Probability",m:"Lesson 3 · about 3 min",u:""},{t:"Inference & Modeling",m:"Lesson 4 · about 3 min",u:""},{t:"Productivity Tools",m:"Lesson 5 · about 3 min",u:""},{t:"Wrangling",m:"Lesson 6 · about 3 min",u:""},{t:"Linear Regression",m:"Lesson 7 · about 3 min",u:""},{t:"Machine Learning",m:"Lesson 8 · about 3 min",u:""},{t:"Training and Test Data",m:"Lesson 9 · about 3 min",u:""},{t:"Recommendation Systems",m:"Lesson 10 · about 3 min",u:""},{t:"Planning a Data Project",m:"Lesson 11 · about 3 min",u:""},{t:"Explaining Results",m:"Lesson 12 · about 3 min",u:""}]},
+    {id:"ai", name:"Intro to AI", inst:"In-app lessons", icon:"🤖", grad:"linear-gradient(135deg,#7c3aed,#ec4899)", diff:"Intermediate", hrs:"30h", desc:"Search, knowledge and how a machine learns.", lectures:[{t:"Search",m:"Lesson 1 · about 3 min",u:""},{t:"Knowledge",m:"Lesson 2 · about 3 min",u:""},{t:"Uncertainty",m:"Lesson 3 · about 3 min",u:""},{t:"Optimization",m:"Lesson 4 · about 3 min",u:""},{t:"Learning",m:"Lesson 5 · about 3 min",u:""},{t:"Neural Networks",m:"Lesson 6 · about 3 min",u:""},{t:"Language",m:"Lesson 7 · about 3 min",u:""},{t:"How a Search Agent Plans",m:"Lesson 8 · about 3 min",u:""},{t:"Logic Puzzles by Computer",m:"Lesson 9 · about 3 min",u:""},{t:"Bayesian Networks",m:"Lesson 10 · about 3 min",u:""},{t:"Training a Neural Net",m:"Lesson 11 · about 3 min",u:""},{t:"Limits & Fairness of AI",m:"Lesson 12 · about 3 min",u:""}]}
   ],
   "🎨 creative": [
-    {id:"writing", name:"Modern Poetry", inst:"Yale (Langdon Hammer)", icon:"✍️", grad:"linear-gradient(135deg,#be185d,#f43f5e)", diff:"Beginner", hrs:"20h", desc:"Read poetry the way poets read it.", lectures:[
-      {t:"Introduction",m:"Lec 1",u:"https://oyc.yale.edu/english/engl-310/lecture-1"},
-      {t:"Robert Frost",m:"Lec 4",u:"https://oyc.yale.edu/english/engl-310/lecture-4"},
-      {t:"William Carlos Williams",m:"Lec 5",u:"https://oyc.yale.edu/english/engl-310/lecture-5"},
-      {t:"Ezra Pound",m:"Lec 7",u:"https://oyc.yale.edu/english/engl-310/lecture-7"},
-      {t:"T.S. Eliot",m:"Lec 8",u:"https://oyc.yale.edu/english/engl-310/lecture-8"},
-      {t:"Wallace Stevens",m:"Lec 13",u:"https://oyc.yale.edu/english/engl-310/lecture-13"},
-      {t:"Hart Crane",m:"Lec 16",u:"https://oyc.yale.edu/english/engl-310/lecture-16"},
-      {t:"Langston Hughes",m:"Lec 17",u:"https://oyc.yale.edu/english/engl-310/lecture-17"},
-      {t:"W. H. Auden",m:"Lec 19",u:"https://oyc.yale.edu/english/engl-310/lecture-19"},
-      {t:"Elizabeth Bishop",m:"Lec 20",u:"https://oyc.yale.edu/english/engl-310/lecture-20"},
-      {t:"Robert Lowell",m:"Lec 21",u:"https://oyc.yale.edu/english/engl-310/lecture-21"},
-      {t:"Allen Ginsberg",m:"Lec 23",u:"https://oyc.yale.edu/english/engl-310/lecture-23"}
+    {id:"writing", name:"Modern Poetry", inst:"In-app lessons", icon:"✍️", grad:"linear-gradient(135deg,#be185d,#f43f5e)", diff:"Beginner", hrs:"20h", desc:"Read poetry the way poets read it.", lectures:[
+      {t:"Introduction",m:"about 3 min",u:""},
+      {t:"Robert Frost",m:"about 3 min",u:""},
+      {t:"William Carlos Williams",m:"about 3 min",u:""},
+      {t:"Ezra Pound",m:"about 3 min",u:""},
+      {t:"T.S. Eliot",m:"about 3 min",u:""},
+      {t:"Wallace Stevens",m:"about 3 min",u:""},
+      {t:"Hart Crane",m:"about 3 min",u:""},
+      {t:"Langston Hughes",m:"about 3 min",u:""},
+      {t:"W. H. Auden",m:"about 3 min",u:""},
+      {t:"Elizabeth Bishop",m:"about 3 min",u:""},
+      {t:"Robert Lowell",m:"about 3 min",u:""},
+      {t:"Allen Ginsberg",m:"about 3 min",u:""}
     ]},
-    {id:"photo", name:"Photography Basics", inst:"YouTube curated", icon:"📷", grad:"linear-gradient(135deg,#475569,#94a3b8)", diff:"Beginner", hrs:"10h", desc:"Composition, light, story. Free, fast.", lectures:[
+    {id:"photo", name:"Photography Basics", inst:"In-app lessons", icon:"📷", grad:"linear-gradient(135deg,#475569,#94a3b8)", diff:"Beginner", hrs:"10h", desc:"Light, framing and story.", lectures:[
       {t:"Exposure Triangle",m:"~15min",u:"https://www.youtube.com/results?search_query=exposure+triangle+tutorial"},
       {t:"Rule of Thirds",m:"~10min",u:"https://www.youtube.com/results?search_query=rule+of+thirds+photography"},
       {t:"Leading Lines",m:"~10min",u:"https://www.youtube.com/results?search_query=leading+lines+photography"},
@@ -560,20 +443,7 @@ const CATALOG = {
       {t:"Building a Portfolio",m:"~20min",u:"https://www.youtube.com/results?search_query=photography+portfolio+tutorial"},
       {t:"Sharing on Instagram",m:"~15min",u:"https://www.youtube.com/results?search_query=instagram+photography+tips"}
     ]},
-    {id:"design", name:"Graphic Design", inst:"CalArts (Coursera)", icon:"🎨", grad:"linear-gradient(135deg,#f59e0b,#ec4899)", diff:"Beginner", hrs:"18h", desc:"Real design from a real art school. Audit free.", lectures:[
-      {t:"Fundamentals: Imagemaking",m:"Wk 1",u:"https://www.coursera.org/learn/fundamentals-of-graphic-design"},
-      {t:"Typography",m:"Wk 2",u:"https://www.coursera.org/learn/fundamentals-of-graphic-design"},
-      {t:"Shape & Icons",m:"Wk 3",u:"https://www.coursera.org/learn/fundamentals-of-graphic-design"},
-      {t:"Color & Composition",m:"Wk 4",u:"https://www.coursera.org/learn/fundamentals-of-graphic-design"},
-      {t:"Final: Series",m:"Wk 5",u:"https://www.coursera.org/learn/fundamentals-of-graphic-design"},
-      {t:"Intro to Typography",m:"Wk 1 of T",u:"https://www.coursera.org/learn/typography"},
-      {t:"Letterforms",m:"Wk 2 of T",u:"https://www.coursera.org/learn/typography"},
-      {t:"Pairing Type",m:"Wk 3 of T",u:"https://www.coursera.org/learn/typography"},
-      {t:"Image Layout",m:"Wk 1 of IM",u:"https://www.coursera.org/learn/image-making"},
-      {t:"Composition",m:"Wk 2 of IM",u:"https://www.coursera.org/learn/image-making"},
-      {t:"Ideation",m:"Wk 3 of IM",u:"https://www.coursera.org/learn/image-making"},
-      {t:"Portfolio Piece",m:"Capstone",u:"https://www.coursera.org/specializations/graphic-design"}
-    ]}
+    {id:"design", name:"Graphic Design", inst:"In-app lessons", icon:"🎨", grad:"linear-gradient(135deg,#f59e0b,#ec4899)", diff:"Beginner", hrs:"18h", desc:"Type, color and layout that work.", lectures:[{t:"Imagemaking",m:"Lesson 1 · about 3 min",u:""},{t:"Typography",m:"Lesson 2 · about 3 min",u:""},{t:"Shape & Icons",m:"Lesson 3 · about 3 min",u:""},{t:"Color & Composition",m:"Lesson 4 · about 3 min",u:""},{t:"Making a Series",m:"Lesson 5 · about 3 min",u:""},{t:"Choosing a Typeface",m:"Lesson 6 · about 3 min",u:""},{t:"Letterforms",m:"Lesson 7 · about 3 min",u:""},{t:"Pairing Type",m:"Lesson 8 · about 3 min",u:""},{t:"Image Layout",m:"Lesson 9 · about 3 min",u:""},{t:"Grids & White Space",m:"Lesson 10 · about 3 min",u:""},{t:"Ideation",m:"Lesson 11 · about 3 min",u:""},{t:"Portfolio Piece",m:"Lesson 12 · about 3 min",u:""}]}
   ]
 };
 
@@ -675,9 +545,26 @@ function getAllSubjects() {
 }
 function getLectures(k) {
   if (LECTURES[k]) return LECTURES[k];
+  for (const g in CATALOG) { const c = CATALOG[g].find(x => x.id === k); if (c) return c.lectures; }
   if (state.customSubjects && state.customSubjects[k]) return state.customSubjects[k].lectures;
   return null;
 }
+/* Lessons play here in the app: never a link to another site. */
+function nextLec(k) { const l = getLectures(k) || []; const i = l.findIndex((w, j) => !isLecDone(k, j) && lecKind(k, w) !== 'note'); return i < 0 ? 0 : i; }
+function lecKind(k, w) { return k === 'collin' || /TEST DAY|⚠/.test(w.t) ? 'note' : /Bluebook|Mock from|Error-Log/.test(w.t) ? 'test' : 'lesson'; }
+let lecMap = null;
+async function openLesson(k, i) {
+  const w = (getLectures(k) || [])[i]; if (!w) return; const kind = lecKind(k, w);
+  if (kind === 'note') return;
+  if (kind === 'test') { if (window.KK && KK.prep) KK.prep(); return; }
+  try { lecMap = lecMap || await fetch('https://vamshijogim.github.io/learn-hub/concepts/map.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw 0; return r.json(); }); } catch (e) { return toastMsg('No connection right now. Try again in a minute.'); }
+  const id = (lecMap[k] || {})[w.t], name = ((getAllSubjects()[k] || {}).name || '').replace(/^[^A-Za-z]+/, '');
+  if (id && window.CX) return CX.open(id, () => { if (!isLecDone(k, i)) toggleLec(k, i); });
+  const d = document.createElement('div'); d.className = 'nl-ov';
+  d.innerHTML = '<div class="nl-in" role="dialog" aria-modal="true"><b></b><p>This lesson is being made. New ones are added every night.</p><p class="nl-mu">Want it now? A quick version takes 1 to 2 minutes and uses your phone\'s own voice.</p><div class="nl-row"><button data-k="n">Make it now</button><button data-k="x" class="alt">Later</button></div></div>';
+  d.querySelector('b').textContent = w.t; d.onclick = e => { const b = e.target.closest('[data-k]'); if (b || e.target === d) d.remove(); if (b && b.dataset.k === 'n' && window.KK) KK.playTopic(name, 13, w.t, name); }; document.body.append(d); d.querySelector('button').focus();
+}
+function toastMsg(t) { const d = document.createElement('div'); d.className = 'mw-toast'; d.setAttribute('role', 'status'); d.textContent = t; document.body.append(d); setTimeout(() => d.remove(), 3500); }
 function subTotal(s) { const l = getLectures(s); return l ? l.length : 0; }
 function isLecDone(s, i) { return !!(state.progress[s] && state.progress[s][i]); }
 function toggleLec(s, i) {
@@ -784,14 +671,14 @@ function renderAllView() {
     <div class="card tutor-card" onclick="state.view='tutor';save();render();">
       <div class="card-label">✦ AI · 6 PROFESSORS</div>
       <div class="card-q">${NAME}, ask anything.</div>
-      <div class="tutor-card-sub">Stuck on a problem? Need an essay opener? Type → faculty answers.</div>
+      <div class="tutor-card-sub">Stuck on a problem? Need an essay opener? Type it and get an answer.</div>
       <div class="prof-row">
-        <span class="prof-chip">∫ Jerison</span>
-        <span class="prof-chip">Σ Blitzstein</span>
-        <span class="prof-chip">¶ Fry</span>
-        <span class="prof-chip">⊕ Smith</span>
-        <span class="prof-chip">◐ Mazzola</span>
-        <span class="prof-chip">▲ Khan</span>
+        <span class="prof-chip">∫ Calculus</span>
+        <span class="prof-chip">Σ Stats</span>
+        <span class="prof-chip">¶ Books</span>
+        <span class="prof-chip">⊕ Earth</span>
+        <span class="prof-chip">◐ Art</span>
+        <span class="prof-chip">▲ SAT</span>
       </div>
     </div>
   `;
@@ -931,14 +818,14 @@ function renderSubjectView(k) {
   const gradStyle = isCustom && state.customSubjects[k].grad ? `background:${state.customSubjects[k].grad};` : `background:var(${s.grad});`;
   
   let html = `
-    <div class="hero-card" onclick="window.open('${s.url||lectures[0].u||''}','_blank')">
+    <div class="hero-card" onclick="openLesson('${k}',nextLec('${k}'))" role="button" tabindex="0">
       <div class="bg" style="${gradStyle}"></div>
       <div class="hero-symbol">${s.icon}</div>
       <div class="hero-meta"><span>${pct}% · ${done}/${total}</span><span>${s.inst}</span></div>
       <div class="hero-content">
         <div class="hero-pill">${NAME}'s ${s.name.replace(/^[^\s]+\s/,'')}</div>
         <div class="hero-title">${s.prof}</div>
-        <div class="hero-prof">tap to open at ${s.inst}</div>
+        <div class="hero-prof">${pct===100?'Watch any lesson again':'▶ Start lesson '+(nextLec(k)+1)}</div>
       </div>
     </div>
   `;
@@ -964,10 +851,10 @@ function renderSubjectView(k) {
         <div class="lec-num"><span class="n">${String(i+1).padStart(2,'0')}</span></div>
         <div class="lec-info">
           <div class="lec-title">${w.t}</div>
-          <div class="lec-meta">${w.m}</div>
+          <div class="lec-meta">${lecKind(k,w)==='lesson' ? 'Picture, voice, quick check' : w.m}</div>
         </div>
         <div class="lec-actions">
-          ${w.u ? `<div class="ic-btn open" onclick="window.open('${w.u}','_blank')">▶</div>` : ''}
+          ${lecKind(k,w)!=='note' ? `<button type="button" class="ic-btn open" aria-label="Play lesson: ${w.t.replace(/"/g,'')}" onclick="openLesson('${k}',${i})">▶</button>` : ''}
           <div class="ic-btn check ${d?'done':''}" onclick="toggleLec('${k}',${i})">${d?'✓':'○'}</div>
         </div>
       </div>
@@ -1021,20 +908,20 @@ function renderAES() {
 function renderTutor() {
   const profs = [
     {id:"any",lb:"✦ Any"},
-    {id:"jerison",lb:"∫ Jerison"},
-    {id:"blitzstein",lb:"Σ Blitzstein"},
-    {id:"fry",lb:"¶ Fry"},
-    {id:"smith",lb:"⊕ Smith"},
-    {id:"mazzola",lb:"◐ Mazzola"},
-    {id:"khan",lb:"▲ Khan"}
+    {id:"jerison",lb:"∫ Calculus"},
+    {id:"blitzstein",lb:"Σ Stats"},
+    {id:"fry",lb:"¶ Books"},
+    {id:"smith",lb:"⊕ Earth"},
+    {id:"mazzola",lb:"◐ Art"},
+    {id:"khan",lb:"▲ SAT"}
   ];
   const chatHtml = state.chat.length ? state.chat.map(m => 
     `<div class="chat-msg ${m.r}">${m.r==='tutor'?`<div class="prof-lbl">${escapeH(m.p)}</div>`:''}${escapeH(m.t).replace(/\n/g,'<br>')}</div>`
-  ).join("") : `<div class="chat-msg tutor"><div class="prof-lbl">Faculty</div>Hi ${NAME} — your Ivy faculty here. Ask anything: an SAT trap, Bluebook Q, essay opener, Calc concept that didn't click. We're listening.</div>`;
+  ).join("") : `<div class="chat-msg tutor"><div class="prof-lbl">Tutor</div>Hi ${NAME}, your tutor here. Ask anything: an SAT trap, Bluebook Q, essay opener, Calc concept that didn't click. We're listening.</div>`;
   
   appEl.innerHTML = `
     <button class="back-btn" onclick="state.view='home';save();render();">‹ Back</button>
-    <div class="detail-h"><span class="em">${NAME}</span>, ask the faculty</div>
+    <div class="detail-h"><span class="em">${NAME}</span>, ask your tutor</div>
     <div class="detail-sub">Free · no signup · unlimited</div>
     <div class="tutor-shell">
       <div class="fac-row">
@@ -1088,7 +975,7 @@ function renderDiscover() {
   let html = `
     <button class="back-btn" onclick="state.view='home';save();render();">‹ Back</button>
     <div class="detail-h">discover <span class="em">anything</span></div>
-    <div class="detail-sub">free courses from MIT · Harvard · Yale · Khan · Coursera · curated for ${NAME}</div>
+    <div class="detail-sub">Short lessons with moving pictures and a voice, picked for ${NAME}</div>
     
     <div class="disc-search-wrap">
       <span class="disc-search-icon">🔎</span>
@@ -1330,17 +1217,17 @@ async function sendChat() {
   state.chat.push({r:"tutor",p:"Thinking...",t:"..."});
   save(); render();
   const profMap = {
-    jerison:"Prof. David Jerison (MIT, Calc)",
-    blitzstein:"Prof. Joe Blitzstein (Harvard, Stats)",
-    fry:"Prof. Paul H. Fry (Yale, Lit Theory)",
-    smith:"Prof. Ronald B. Smith (Yale, Climate)",
-    mazzola:"Lisa Mazzola (MoMA, Art)",
-    khan:"Sal Khan (SAT)",
-    any:"the right Ivy professor for the question"
+    jerison:"a calculus tutor",
+    blitzstein:"a statistics tutor",
+    fry:"a literature tutor",
+    smith:"an earth science tutor",
+    mazzola:"an art history tutor",
+    khan:"an SAT tutor",
+    any:"the right tutor for the question"
   };
   const sys = `You are ${profMap[state.prof]} mentoring a high school senior in Texas who is headed into mechanical engineering. PRIMARY: winning scholarships and starting college engineering strongly (already admitted to university). Secondary: master her APs (Calc via MIT/Jerison, Stats via Harvard/Blitzstein, Lit via Yale/Fry, Env Sci via Yale/Smith, Art via MoMA/Mazzola). Also enrolled in Collin College dual credit (transfers to many Texas universities). Tertiary: scholarship applications.
 
-Warm Ivy-professor tone. MAX 160 words. Reference specific lectures when relevant. No markdown headers. Flowing prose. Concrete & actionable. Do not ask for or use any personal details. She is a teenager: keep every answer age-appropriate. Refuse anything sexual, drugs, alcohol, vaping, gambling, weapons, violence, hacking or risky, and say "That one is a talk with Dad or Mom." Only point to well-known education sites. Never give visa, immigration, work-authorization or legal advice: for those say "check with a parent first". If asked about internships or jobs, describe what exists and say eligibility must be checked on the official page.
+Warm, clear tone. MAX 160 words. Reference specific lectures when relevant. No markdown headers. Flowing prose. Concrete & actionable. Do not ask for or use any personal details. She is a teenager: keep every answer age-appropriate. Refuse anything sexual, drugs, alcohol, vaping, gambling, weapons, violence, hacking or risky, and say "That one is a talk with Dad or Mom." Only point to well-known education sites. Never give visa, immigration, work-authorization or legal advice: for those say "check with a parent first". If asked about internships or jobs, describe what exists and say eligibility must be checked on the official page.
 
 Words in square brackets like [STUDENT] are placeholders: keep them exactly as they are.`;
   try {
