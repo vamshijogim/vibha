@@ -68,7 +68,7 @@ nav.tabs button[aria-current=page]{color:var(--tx)}nav.tabs button[aria-current=
 .ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;background:var(--acs);color:var(--ac)}
 .timer{font-size:40px;font-weight:750;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .toast{position:fixed;left:50%;top:calc(16px + env(safe-area-inset-top));transform:translateX(-50%);background:var(--s2);border:1px solid var(--ln);font-weight:600;padding:10px 16px;border-radius:12px;z-index:30;box-shadow:0 10px 30px rgba(0,0,0,.4)}
-.sw{width:30px;height:30px;border-radius:50%;border:2px solid var(--ln)}
+.sw{width:44px;height:44px;cursor:pointer;border-radius:50%;border:2px solid var(--ln)}
 dialog{border:1px solid var(--ln);border-radius:20px;background:var(--s1);color:var(--tx);padding:20px;width:min(94vw,480px)}dialog::backdrop{background:rgba(0,0,0,.6)}
 @media(min-width:900px){body{padding-bottom:20px;padding-left:88px}nav.tabs{top:0;right:auto;width:88px;flex-direction:column;border-top:0;border-right:1px solid var(--ln);padding:20px 8px;gap:6px}nav.tabs button{flex:none}}
 .opp-fit{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;background:rgba(127,127,127,.18)}.opp details{margin:6px 0}.opp summary{cursor:pointer;font-weight:600}.opp ol{margin:6px 0 0 18px;padding:0}
@@ -1382,7 +1382,7 @@ async function doUnlock(){
   const raw = document.getElementById("passIn").value.trim();
   const p = (/(?:[#&]|%23)k(?:=|%3D)([\w-]{20,80})/i.exec(raw) || [])[1] || raw;   // a pasted link works too
   const rem = document.getElementById("passRem").checked;
-  if (!p) return;
+  if (!p) { const i = document.getElementById("passIn"); i.placeholder = "Paste your Vibha link here first"; i.focus(); i.style.outline = "3px solid #d6493b"; return; }
   await tryUnlock(p, rem); render();
 }
 function forgetDevice(){ lsSet("vibha.pass", null); STATUS = null; STATUS_STATE = ENC_FILE ? "locked" : "none"; AES_MILESTONES = []; render(); }
@@ -1942,7 +1942,7 @@ mount();
 })();
 </script>
 
-<script>window.CX_V2=true;window.CX_SKIN="manga"</script><script src="/learn-hub/flow.js"></script><script src="/learn-hub/concepts.js?v=20261223h"></script><script src="/learn-hub/nolinks.js?v=3"></script><script src="/learn-hub/kidkit.js?v=9"></script><script>
+<script>window.CX_V2=true;window.CX_SKIN="manga"</script><script src="/learn-hub/flow.js"></script><script src="/learn-hub/concepts.js?v=20261223i"></script><script src="/learn-hub/nolinks.js?v=3"></script><script src="/learn-hub/kidkit.js?v=10"></script><script>
 KK.init({ app: "vibha", skin: "manga", name: "Vibha", grade: 12, subs: () => ["Mechanical Engineering (her college major)"].concat(typeof SUBJECTS === "object" ? Object.values(SUBJECTS).filter(s => !s.hide && !/All/.test(s.name)).map(s => s.name.replace(/^[^A-Za-z]+/, "")) : []), ladder: [
  { n: "Equation Engineer", t: [["g9-solving-two-step-equations", "Two-step equations"], ["g9-variables-on-both-sides", "x on both sides"], ["g9-inequalities-on-a-number-line", "Inequalities"]] },
  { n: "Line Runner", t: [["g9-slope-rise-over-run", "Slope"], ["g9-slope-intercept-form", "y = mx + b"], ["g9-systems-two-lines-cross", "Systems"]] },
@@ -1950,7 +1950,7 @@ KK.init({ app: "vibha", skin: "manga", name: "Vibha", grade: 12, subs: () => ["M
  { n: "Curve Hunter", t: [["g9-graphing-parabolas", "Parabolas"], ["g9-quadratic-formula", "Quadratic formula"], ["g9-the-pythagorean-theorem", "Pythagorean theorem"], ["g9-similar-triangles", "Similar triangles"]] },
  { n: "Calculus Pilot", t: [["eng-derivative-slope-at-a-point", "Derivative"], ["eng-the-chain-rule", "Chain rule"], ["eng-integral-adding-up-tiny-pieces", "Integral"], ["eng-newton-s-three-laws", "Newton's laws"]] }
 ] }).fab("⚡ POWER-UPS");
-</script><script src="/learn-hub/kkplus.js"></script><script src="/learn-hub/classpath.js?v=20261223h"></script><script src="/learn-hub/kidstudy.js?v=5"></script>
+</script><script src="/learn-hub/kkplus.js"></script><script src="/learn-hub/classpath.js?v=20261223i"></script><script src="/learn-hub/kidstudy.js?v=6"></script>
 <script src="manga.js?v=2"></script>
 <script src="launch.js?v=2"></script>
 <script src="feel.js?v=4"></script><script src="college.js?v=1"></script>
