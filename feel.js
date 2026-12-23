@@ -63,6 +63,25 @@ function draw(el, m, t, n) {
 }
 const ease = x => (1 - Math.cos(x * Math.PI * 2)) / 2, still = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
 
+/* a human voice for the coach and the food ideas (recorded clips in voice/, the device voice only if a clip is missing) */
+const vkey = t => { let a = 0x811c9dc5, b = 0x1000193; for (let i = 0; i < t.length; i++) { const c = t.charCodeAt(i); a = Math.imul(a ^ c, 16777619) >>> 0; b = Math.imul(b ^ c, 2246822519) >>> 0; } return ("0000000" + a.toString(16)).slice(-8) + ("0000000" + b.toString(16)).slice(-8); };
+const VBASE = new URL("voice/", (document.currentScript || {}).src || location.href).href, LNG = { ready: "Get ready.", rest: "Rest. Next up.", end: "Done. That counts. Nice work. Drink some water." };
+let VS = null, VA = null, vt = 0;
+try { fetch(VBASE + "index.json").then(r => r.json()).then(j => { VS = new Set(j.k); }).catch(() => {}); } catch (e) {}
+function hush() { vt++; try { if (VA) VA.pause(); speechSynthesis.cancel(); } catch (e) {} }
+function sayAll(L, end) {
+  hush(); const my = vt; let i = 0; VA = VA || new Audio();
+  (function step() { if (my !== vt) return; if (i >= L.length) return end && end(); const t = L[i++], k = vkey(t);
+    if (VS && VS.has(k)) { VA.onended = step; VA.onerror = step; VA.src = VBASE + k + ".mp3"; VA.play().catch(() => {}); }
+    else try { const u = new SpeechSynthesisUtterance(t); u.rate = .95; u.onend = step; speechSynthesis.speak(u); } catch (e) {} })();
+}
+const cue = m => `${m[0]}. ${m[1]}`, swapLine = s => `${s[1]}. ${s[2]}`;
+const vlines = () => [...Object.values(LNG), ...Object.values(MOVES).map(cue), ...SWAPS.flatMap(s => [swapLine(s), s[3]])];
+function listen(b, n) { if (b.dataset.on) { hush(); delete b.dataset.on; b.textContent = "▶ Listen"; return; } b.dataset.on = 1; b.textContent = "■ Stop"; const s = SWAPS[n]; sayAll([swapLine(s), s[3]], () => { delete b.dataset.on; b.textContent = "▶ Listen"; }); }
+/* dishes that have cooking steps with moving pictures */
+const COOK = [[/egg bhurji/i, "eggb"], [/chilla|dosa/i, "dosa"], [/upma/i, "upma"], [/^idli/i, "idli"], [/rajma/i, "rajma"], [/wrap|rice bowl|grilled/i, "tikka"], [/chole/i, "chana"], [/^dal|sambar rice|palak dal/i, "dal"], [/sprouts/i, "salad"], [/khichdi/i, "khichdi"], [/fish/i, "fishg"], [/egg curry/i, "egg"], [/pulao/i, "paneerrice"]];
+const cookBtn = d => { const k = window.VFCOOK && COOK.find(x => x[0].test(d)); return k ? `<button class="chip fl-ck" aria-label="How to make ${d}" ${VFCOOK.attr({ name: d, kind: k[1], kid: 1 })}>▶ How to make it</button>` : ""; };
+
 /* guided workout */
 let P = null, AC = null;
 const mute = () => !!F().mute;
@@ -72,12 +91,12 @@ function start(k) {
   const d = document.createElement("dialog"); d.className = "fl-dlg"; d.setAttribute("aria-label", w.n);
   d.innerHTML = `<div class="fl-top"><b>${w.n}</b><button class="fl-snd" id="flSnd"></button><button class="fl-x" aria-label="Close workout">×</button></div><div class="fl-seg">${w.m.map(() => "<i></i>").join("")}</div>${svg("flFig")}<div class="fl-lab" id="flLab" aria-live="polite"></div><div class="fl-name" id="flName"></div><div class="fl-cue" id="flCue"></div><div class="fl-time" id="flTime"></div><div class="fl-btns"><button class="m-btn" id="flPause">Pause</button><button class="m-btn alt" id="flSkip">Skip</button></div><div class="fl-safe">Pain or dizzy? Stop, sit and drink water.</div>`;
   document.body.append(d); d.showModal();
-  const snd = () => { $("flSnd").textContent = mute() ? "Sound off" : "Sound on"; $("flSnd").setAttribute("aria-pressed", String(!mute())); }; snd(); $("flSnd").onclick = () => { F().mute = mute() ? 0 : 1; save(); snd(); };
+  const snd = () => { $("flSnd").textContent = mute() ? "Sound off" : "Sound on"; $("flSnd").setAttribute("aria-pressed", String(!mute())); }; snd(); $("flSnd").onclick = () => { F().mute = mute() ? 0 : 1; if (mute()) hush(); save(); snd(); };
   P = { k, w, d, i: 0, moved: 0, rest: true, left: 5, run: true, last: performance.now(), t0: performance.now(), first: true };
   d.querySelector(".fl-x").onclick = () => d.close();
-  d.addEventListener("close", () => { const p = P; P = null; d.remove(); try { if (p.wl) p.wl.release(); } catch (e) {} if (p && p.moved >= 60) tick("move", true); redo("start"); });
+  d.addEventListener("close", () => { const p = P; P = null; hush(); d.remove(); try { if (p.wl) p.wl.release(); } catch (e) {} if (p && p.moved >= 60) tick("move", true); redo("start"); });
   awake();
-  $("flPause").onclick = () => { P.run = !P.run; P.last = performance.now(); $("flPause").textContent = P.run ? "Pause" : "Keep going"; };
+  $("flPause").onclick = () => { P.run = !P.run; if (!P.run) hush(); P.last = performance.now(); $("flPause").textContent = P.run ? "Pause" : "Keep going"; };
   $("flSkip").onclick = () => { if (P.rest) { P.rest = false; P.left = P.w.w; paint(); } else next(); };
   paint(); requestAnimationFrame(loop); beep(520);
 }
@@ -88,12 +107,13 @@ function paint() {
   P.d.classList.toggle("rest", P.rest);
   P.d.querySelectorAll(".fl-seg i").forEach((e, n) => e.className = n < P.i ? "on" : n === P.i && !P.rest ? "now" : "");
   draw($("flFig"), m, 0, 0);
+  if (P.rest && !mute()) sayAll([P.first ? LNG.ready : LNG.rest, cue(m)]);
 }
 function next() { P.i++; if (P.i >= P.w.m.length) return done(); P.rest = true; P.first = false; P.left = P.w.r; paint(); beep(520); }
 function done() {
   const ok = P.moved >= 60; P.fin = ok; P.end = true; P.run = false; const d = P.d;
   d.innerHTML = `<div class="fl-done">${ok ? `<div class="fl-tick">✓</div>` : ""}<div class="fl-name">${ok ? "Done. That counts." : "That was a preview."}</div><div class="fl-cue">${ok ? "Nice work. Drink some water." : "Come back and try it when you have a few minutes."}</div><div class="fl-btns"><button class="m-btn" id="flOk">Finish</button></div></div>`;
-  $("flOk").onclick = () => d.close(); $("flOk").focus(); beep(780);
+  $("flOk").onclick = () => d.close(); $("flOk").focus(); beep(780); if (ok && !mute()) sayAll([LNG.end]); else hush();
 }
 function loop(now) {
   if (!P || P.end) return;
@@ -128,8 +148,8 @@ function view() {
   let h = `<button class="back-btn" onclick="go('today')">‹ Today</button>` + topBar("Feel good");
   h += `<p class="m-sub" style="margin-top:-8px">Small things that give you energy. No perfect days needed.</p>`;
   h += `<div class="card"><div class="fl-week">${w.map(x => `<span class="${x.k === day() ? "t" : ""}"><i class="c${x.c}">${x.c === 3 ? "✓" : ""}</i>${x.n}</span>`).join("")}</div><div class="m-sub">${good ? `${good} day${good > 1 ? "s" : ""} this week with something good in ${good > 1 ? "them" : "it"}.` : box("sleep").sleep ? "Last night counts. Pick one more for today." : "Pick one thing below to start the week."}</div>${rows()}</div>`;
-  h += `<h2>What are you craving?</h2><div class="card"><div class="fl-chips">${SWAPS.map((s, n) => `<button class="chip" data-fk="s${n}" aria-pressed="${ui.s === n}" onclick="FEEL.swap(${n})">${s[0]}</button>`).join("")}</div>${ui.s < 0 ? `<div class="m-sub" style="margin-top:10px">Tap one. You get something close that keeps you going longer.</div>` : (s => `<div class="fl-swap"><div class="m-sub">Instead of ${s[0].toLowerCase()}</div><div class="fl-big">${s[1]}</div><p>${s[2]}</p><p><b>How:</b> ${s[3]}</p><button class="m-btn" onclick="FEEL.tick('eat',true);FEEL.redo('reat')" ${t.eat ? "disabled" : ""}>${t.eat ? "Done for today" : "I'll have this"}</button></div>`)(SWAPS[ui.s])}</div>`;
-  h += `<h2>Easy plates for today</h2><div class="card">${Object.entries(PLATE).map(([k, a]) => `<div class="fl-meal"><span class="m-sub">${k}</span><b>${a[i]}</b></div>`).join("")}<div class="fl-plate"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" class="p0"/><path d="M32 32V2a30 30 0 0 0 0 60z" class="p1"/><path d="M32 32V2a30 30 0 0 1 30 30z" class="p2"/><path d="M32 32h30a30 30 0 0 1-30 30z" class="p3"/></svg><div class="m-sub"><b class="k1">Half</b> vegetables and fruit, <b class="k2">a quarter</b> protein (dal, egg, paneer, chicken), <b class="k3">a quarter</b> rice or roti. Any food fits. Don't skip meals. Swap anything you can't eat.</div></div></div>`;
+  h += `<h2>What are you craving?</h2><div class="card"><div class="fl-chips">${SWAPS.map((s, n) => `<button class="chip" data-fk="s${n}" aria-pressed="${ui.s === n}" onclick="FEEL.swap(${n})">${s[0]}</button>`).join("")}</div>${ui.s < 0 ? `<div class="m-sub" style="margin-top:10px">Tap one. You get something close that keeps you going longer.</div>` : (s => `<div class="fl-swap"><div class="m-sub">Instead of ${s[0].toLowerCase()}</div><div class="fl-big">${s[1]}</div><p>${s[2]}</p><p><b>How:</b> ${s[3]}</p><button class="m-btn alt" onclick="FEEL.listen(this,${ui.s})">▶ Listen</button> <button class="m-btn" onclick="FEEL.tick('eat',true);FEEL.redo('reat')" ${t.eat ? "disabled" : ""}>${t.eat ? "Done for today" : "I'll have this"}</button></div>`)(SWAPS[ui.s])}</div>`;
+  h += `<h2>Easy plates for today</h2><div class="card">${Object.entries(PLATE).map(([k, a]) => `<div class="fl-meal"><span class="m-sub">${k}</span><b>${a[i]}</b>${cookBtn(a[i])}</div>`).join("")}<div class="fl-plate"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" class="p0"/><path d="M32 32V2a30 30 0 0 0 0 60z" class="p1"/><path d="M32 32V2a30 30 0 0 1 30 30z" class="p2"/><path d="M32 32h30a30 30 0 0 1-30 30z" class="p3"/></svg><div class="m-sub"><b class="k1">Half</b> vegetables and fruit, <b class="k2">a quarter</b> protein (dal, egg, paneer, chicken), <b class="k3">a quarter</b> rice or roti. Any food fits. Don't skip meals. Swap anything you can't eat.</div></div></div>`;
   h += `<h2>Move</h2><div class="card"><div class="fl-chips">${Object.keys(WORK).map(k => `<button class="chip" data-fk="w${k}" aria-pressed="${ui.w === k}" onclick="FEEL.work('${k}')">${WORK[k].n}</button>`).join("")}</div><div class="fl-mv">${svg("flMini")}<div><div class="fl-big">${WORK[ui.w].n}</div><div class="m-sub">${WORK[ui.w].d} ${mins(ui.w)} minutes, no equipment.</div><div class="m-row"><button class="m-btn" data-fk="start" onclick="FEEL.start('${ui.w}')">Start</button><button class="m-btn alt" onclick="FEEL.tick('move',true);FEEL.redo('rmove')" ${t.move ? "disabled" : ""}>${t.move ? "Moved today" : "I walked or danced"}</button></div></div></div><div class="m-sub" style="margin-top:12px">Aim to be active about an hour most days, all added together, with strength moves 3 days a week. Starting at 8 minutes is fine.</div></div>`;
   const b = bed(ui.wake);
   h += `<h2>Sleep</h2><div class="card"><label class="fl-wake"><span><b>I wake up at</b></span><input type="time" data-fk="wake" value="${ui.wake}" onchange="FEEL.wake(this.value)"></label><div class="fl-bed"><div><div class="m-sub">Phone away</div><div class="fl-big">${b[1]}</div></div><div><div class="m-sub">Lights out</div><div class="fl-big">${b[0]}</div></div></div><div class="m-sub">That gives you 9 hours. Teens do best with 8 to 10.</div></div>`;
@@ -165,14 +185,14 @@ function sent(id) {
   b.querySelector("button").onclick = () => { clearTimeout(tm); b.remove(); if (was) state.sch[id] = was; else delete state.sch[id]; if (td) delete state.td[td.id]; state.xp -= 50; save(); redo("ap"); };
 }
 window.FEEL = { tick, start, card, view, apply,
-  redo, applyKeys, swap: n => { ui.s = ui.s === n ? -1 : n; redo("s" + n); }, work: k => { ui.w = k; redo("w" + k); },
+  redo, applyKeys, swap: n => { hush(); ui.s = ui.s === n ? -1 : n; redo("s" + n); }, work: k => { ui.w = k; redo("w" + k); },
   wake: v => { if (/^\d\d:\d\d$/.test(v)) { ui.wake = v; F().wake = v; save(); redo("wake"); } },
-  sent };
+  sent, listen, lines: vlines };
 const c = document.createElement("style"); c.textContent = `
 .fl-row{display:flex;gap:12px;align-items:flex-start;padding:11px 0;min-height:44px;cursor:pointer;border-bottom:1px solid var(--ln)}.fl-row:last-of-type{border-bottom:0}.fl-row input{width:24px;height:24px;flex:none;margin:1px 0 0;accent-color:var(--ac)}.fl-row span{min-width:0}.fl-row b,.fl-row .m-sub{display:block}
 .fl-big{font-size:20px;font-weight:700;letter-spacing:-.02em;line-height:1.25}.fl-chips{display:flex;flex-wrap:wrap;gap:8px}.fl-chips .chip{min-height:44px;font:inherit;font-size:15px;cursor:pointer}.fl-chips .chip[aria-pressed=true]{background:var(--acs);border-color:var(--ac);color:var(--tx)}
 .fl-swap{margin-top:14px;padding:16px;border-radius:14px;background:var(--s2)}.fl-swap p{margin:8px 0;line-height:1.5}.fl-swap .m-btn{margin-top:6px}
-.fl-meal{display:grid;grid-template-columns:92px 1fr;gap:10px;padding:11px 0;border-bottom:1px solid var(--ln)}.fl-plate{display:flex;gap:14px;align-items:center;margin-top:14px}.fl-plate svg{width:64px;flex:none}.fl-plate .p0{fill:var(--s3)}.fl-plate .p1{fill:#34c759}.fl-plate .p2{fill:#ff9f0a}.fl-plate .p3{fill:#64d2ff}.k1{color:#34c759}.k2{color:#ff9f0a}.k3{color:#64d2ff}
+.fl-ck{grid-column:2;justify-self:start;min-height:44px;font:inherit;font-size:15px;font-weight:600;cursor:pointer}.ck-d{background:var(--s1)!important;color:var(--tx)!important}.ck-d h2{text-transform:none!important;letter-spacing:-.01em!important;color:var(--tx)!important;font-size:21px!important}.ck-d button.go{background:var(--ac)!important}.ck-d .ck-dots .on{background:var(--ac)!important}.fl-meal{display:grid;grid-template-columns:92px 1fr;gap:10px;padding:11px 0;border-bottom:1px solid var(--ln)}.fl-plate{display:flex;gap:14px;align-items:center;margin-top:14px}.fl-plate svg{width:64px;flex:none}.fl-plate .p0{fill:var(--s3)}.fl-plate .p1{fill:#34c759}.fl-plate .p2{fill:#ff9f0a}.fl-plate .p3{fill:#64d2ff}.k1{color:#34c759}.k2{color:#ff9f0a}.k3{color:#64d2ff}
 .fl-mv{display:flex;gap:16px;align-items:center;margin-top:14px}.fl-mv .fl-fig{width:132px;flex:none}.fl-mv>div{min-width:0;flex:1}
 .fl-fig{display:block;background:var(--s2);border-radius:16px}.fl-fig path{fill:none;stroke-width:8;stroke-linecap:round;stroke-linejoin:round}.fl-a{stroke:var(--ac)}.fl-b{stroke:var(--ac);opacity:.45}.fl-h{fill:var(--ac)}.fl-floor,.fl-wall{stroke:var(--mu);stroke-width:2;opacity:.5}
 .fl-wake{display:flex;justify-content:space-between;align-items:center;gap:12px}.fl-wake input{background:var(--s2);color:var(--tx);border:1px solid var(--ln);border-radius:12px;font:inherit;font-size:17px;padding:10px 12px;min-height:44px;color-scheme:dark}.fl-bed{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.fl-bed>div{background:var(--s2);border-radius:14px;padding:12px 14px}
