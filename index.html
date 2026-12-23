@@ -2,9 +2,6 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<!-- This site is hosted on Netlify. Anyone can build and deploy a site
-     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=70a6c336-2ef8-4f52-abc0-1d737ea63c80
-     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#fef3eb">
@@ -705,6 +702,7 @@ function render() {
   else if (state.view === "learn") renderLearn();
   else if (state.view === "plan") renderPlan();
   else if (state.view === "me") renderMe();
+  else if (state.view === "feel") { if (window.FEEL) FEEL.view(); }
   else if (state.view === "detail-aes") renderAES();
   else if (state.view === "tutor") renderTutor();
   else if (state.view === "errlog") renderErrLog();
@@ -1813,16 +1811,15 @@ function renderToday(){
   const sz = season(), open = seasonOpen(), done = sz.items.filter(it=>state.col[it[0]]).length;
   const big = TODAY() < GRAD ? [dTo(GRAD), "days to graduation"] : TODAY() < MOVEIN ? [dTo(MOVEIN), "days to move-in"] : [done+"/"+sz.items.length, "habits on track"];
   let h = topBar("Hey " + NAME);
-  h += `<div class="aes-banner" onclick="go('college')"><div class="aes-pill">${E(sz.n)}</div><div class="aes-big">${big[0]}<span class="small"> ${big[1]}</span></div>
-    <div class="bar"><i style="width:${Math.round(done/sz.items.length*100)}%"></i></div><div class="aes-traj" style="margin-top:6px">${done} of ${sz.items.length} season goals done</div>
-    ${mentorLines().map(l=>`<p class="m-p" style="color:var(--tx)">${l}</p>`).join("")}</div>`;
-  h += `<div id="mw"></div>`;
-  const mv = nextMoves();
+  h += `<div class="bn1" id="fl-top" role="button" tabindex="0" onclick="go('college')" onkeydown="if(event.key==='Enter')go('college')"><b>${big[0]} ${big[1]}</b><div class="bar"><i style="width:${Math.round(done/sz.items.length*100)}%"></i></div><div class="m-sub">${E(sz.n)} · ${done ? done + " of " + sz.items.length + " goals done" : sz.items.length + " goals"}</div></div>`;
+  const mv = nextMoves().filter(x => x.d && dTo(x.d) < 0); // only what slipped: everything ahead is in Apply and Next up
   if (STATUS_STATE !== "ok") h += `<h2>Your real deadlines</h2>` + lockCard();
-  h += `<h2>Next moves</h2><div class="card">${mv.length ? mv.map(x=>`<div class="item tap" onclick="${x.act}" style="cursor:pointer"><div style="flex:1;min-width:0"><b>${E(x.t)}</b><div class="m-sub">${E(x.sub)}</div></div>${dueTag(x.d)}${ic("arrow")}</div>`).join("") : `<p class="m-sub" style="margin:0">All clear. Add homework or a test in Plan.</p>`}</div>`;
+  if (window.FEEL) h += `<div id="fl-now">${FEEL.apply()}${FEEL.card()}</div>`;
+  if (mv.length) h += `<h2>Catch up</h2><div class="card">${mv.map(x=>`<div class="item tap" role="button" tabindex="0" onclick="${x.act}" onkeydown="if(event.key==='Enter')this.click()" style="cursor:pointer"><div style="flex:1;min-width:0"><b>${E(x.t)}</b><div class="m-sub">${E(x.sub)}</div></div>${dueTag(x.d)}${ic("arrow")}</div>`).join("")}</div>`;
+  h += `<div id="mw"></div>`;
   h += `<h2>Focus</h2><div class="card"><div class="m-top"><div><div class="m-title">25-minute focus block</div><div class="m-sub">Phone face down · ${state.focus} done</div></div><div class="timer" id="ft">${ftText()}</div></div><div class="m-row"><button class="m-btn" onclick="ftToggle()">${FT?"Stop":"Start focus"}</button></div></div>`;
   if (STATUS_STATE === "ok") h += `<h2>College</h2>` + statusCard();
-  h += `<h2>Check-in</h2><div class="card"><div class="m-sub">How's today? The plan adjusts.</div><div class="m-row">${[["great","Great"],["ok","Okay"],["tired","Tired"],["stressed","Stressed"]].map(([k,t])=>`<span class="chip" aria-pressed="${state.mood===k}" onclick="state.mood='${k}';save();render()">${t}</span>`).join("")}<button class="m-btn alt" onclick="go('mentor')">Weekly check-in</button></div></div>`;
+  h += `<h2>Check-in</h2><div class="card"><div class="m-sub">How's today? The plan adjusts.</div><div class="m-row">${[["great","Great"],["ok","Okay"],["tired","Tired"],["stressed","Stressed"]].map(([k,t])=>`<button class="chip" style="min-height:44px" aria-pressed="${state.mood===k}" onclick="state.mood='${k}';save();render()">${t}</button>`).join("")}<button class="m-btn alt" onclick="go('mentor')">Weekly check-in</button></div></div>`;
   appEl.innerHTML = h; if (window.MW) MW.mount();
 }
 const CP_CARD = `<div class="card" style="margin-top:14px"><b style="font-size:18px">My classes: UTD Mechanical</b><div class="m-sub" style="margin:4px 0 12px">Every semester, what it teaches, lessons to watch now, clubs, internships and jobs.</div><button class="m-btn" data-cpo="utdme">Open my classes</button></div>`;
@@ -1880,7 +1877,7 @@ function renderMe(){
   appEl.innerHTML = h;
 }
 const NAVV = [["today","today","Today"],["learn","learn","Learn"],["plan","plan","Plan"],["college","college","College"],["me","me","Me"]];
-const NAVOF = { today:"today", learn:"learn", discover:"learn", tutor:"learn", live:"learn", errlog:"learn", plan:"plan", college:"college", status:"college", aid:"college", collegeplan:"college", mentor:"college", me:"me" };
+const NAVOF = { today:"today", feel:"today", learn:"learn", discover:"learn", tutor:"learn", live:"learn", errlog:"learn", plan:"plan", college:"college", status:"college", aid:"college", collegeplan:"college", mentor:"college", me:"me" };
 function paintNav(){ const n=document.getElementById("nav"); if(!n.children.length) n.innerHTML = NAVV.map(([v,i,t])=>`<button data-v="${v}" onclick="go('${v}')">${ic(i)}${t}</button>`).join(""); n.querySelectorAll("button").forEach(b=>{ if(b.dataset.v===NAVOF[state.view]) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current"); }); }
 document.getElementById("dlg").addEventListener("click", e => { if (e.target === e.currentTarget) e.currentTarget.close(); });
 const _render = render;
@@ -2057,7 +2054,8 @@ KK.init({ app: "vibha", skin: "manga", name: "Vibha", grade: 12, subs: () => ["M
  { n: "Calculus Pilot", t: [["eng-derivative-slope-at-a-point", "Derivative"], ["eng-the-chain-rule", "Chain rule"], ["eng-integral-adding-up-tiny-pieces", "Integral"], ["eng-newton-s-three-laws", "Newton's laws"]] }
 ] }).fab("⚡ POWER-UPS");
 </script><script src="/learn-hub/kkplus.js"></script><script src="/learn-hub/classpath.js"></script>
-<script src="manga.js"></script>
-<script src="launch.js"></script>
+<script src="manga.js?v=2"></script>
+<script src="launch.js?v=2"></script>
+<script src="feel.js?v=2"></script>
 </body>
 </html>

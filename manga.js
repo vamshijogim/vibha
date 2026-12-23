@@ -16,7 +16,8 @@ function streak() { let n = 0; const d = new Date(); while (Q.days.includes(day(
 function pickTodo() {
   if (typeof STATUS === "undefined" || !STATUS || !STATUS.todos) return null;
   const td = (typeof state !== "undefined" && state.td) || {};
-  const open = STATUS.todos.filter(t => !td[t.id] && t.due).sort((a, b) => a.due.localeCompare(b.due));
+  const ap = window.FEEL ? FEEL.applyKeys().id : null; // that one has its own card above
+  const open = STATUS.todos.filter(t => !td[t.id] && t.due && t.id !== ap && t.who !== "Parents").sort((a, b) => a.due.localeCompare(b.due));
   if (!open.length) return null;
   if (Q.skipDay !== day()) { Q.skip = []; Q.skipDay = day(); }
   return open.find(t => !Q.skip.includes(t.id)) || open[0];

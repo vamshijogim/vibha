@@ -41,7 +41,8 @@
     }
     safe(function () { return G("seasonOpen")(); }, []).forEach(function (o) { add(o.t, o.why || "Season goal", o.d, "college"); });
     var t0 = today();
-    return out.filter(function (x) { return x.d >= t0; }).sort(function (a, b) { return a.d.localeCompare(b.d) || a.t.localeCompare(b.t); });
+    var ap = safe(function () { return window.FEEL.applyKeys().names; }, []);
+    return out.filter(function (x) { return x.d >= t0 && (G("state").view !== "today" || ap.indexOf(x.t) < 0); }).sort(function (a, b) { return a.d.localeCompare(b.d) || a.t.localeCompare(b.t); });
   }
 
   function money(str) {
@@ -89,7 +90,7 @@
     var old = app.querySelector(".lz-wrap"); if (old) old.remove();
     var list = items(), w = document.createElement("div");
     w.className = "lz-wrap"; w.innerHTML = flipHtml(list.slice(0, 8)) + stripHtml(list);
-    var after = app.querySelector(".aes-banner");
+    var after = (app.querySelector(".bn1") || app.querySelector(".aes-banner"));
     if (after && after.parentNode) after.parentNode.insertBefore(w, after.nextSibling); else app.insertBefore(w, app.firstChild);
     var fl = list.slice(0, 8);
     w.addEventListener("click", function (e) {
