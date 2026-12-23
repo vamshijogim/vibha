@@ -698,6 +698,7 @@ const modalEl = document.getElementById("modal");
 function render() {
   document.body.setAttribute("data-theme", state.theme);
   appEl.innerHTML = "";
+  document.body.toggleAttribute("data-nofab", state.view==="aid"||state.view==="status");
   if (state.view === "home" || state.view === "today") { state.view = "today"; renderToday(); }
   else if (state.view === "learn") renderLearn();
   else if (state.view === "plan") renderPlan();
@@ -1508,7 +1509,7 @@ function lockCard(){
 // ---- data helpers ----
 function allSch(){ return ((STATUS && STATUS.scholarships) || []).concat(state.customSch).slice().sort((a,b)=>a.d.localeCompare(b.d)); }
 function sget(id){ return state.sch[id] || {st:"todo", elig:false}; }
-function dleft(d){ const e = new Date(d+"T23:59:00"); return Math.ceil((e - new Date())/86400000); }
+function dleft(d){ return dTo(d); } // calendar days: 0 today, 1 tomorrow, below 0 late
 function weekStart(){ const n=new Date(); const dow=(n.getDay()+6)%7; return new Date(n.getFullYear(),n.getMonth(),n.getDate()-dow); }
 function subsThisWeek(){
   const ws = weekStart();
@@ -1792,11 +1793,11 @@ function mentorLines(){
 }
 function nextMoves(late){
   const m = []; testsOver();
-  state.tasks.filter(t=>!t.done && dTo(t.d)<=3 && dTo(t.d)>=-7).sort((a,b)=>a.d.localeCompare(b.d)).forEach(t=>m.push({t:t.t, sub:t.type+" · "+t.s, d:t.d, act:`go('plan')`}));
-  if (STATUS_STATE==="ok") (STATUS.todos||[]).filter(t=>!state.td[t.id] && t.due && dleft(t.due)<=21 && dleft(t.due)>=-7).sort((a,b)=>a.due.localeCompare(b.due)).slice(0,late?9:3).forEach(t=>m.push({t:t.t, sub:(t.who==="Parents"?"Parents · ":"")+(((t.how||[])[0])||"Tap for the steps"), d:t.due, act:`go('status')`}));
-  if (STATUS_STATE==="ok") openItems().filter(s=>dleft(s.d)<=14).slice(0,2).forEach(s=>m.push({t:s.t, sub:"Scholarship or college to-do", d:s.d, act:`go('aid')`}));
+  state.tasks.filter(t=>!t.done && dTo(t.d)<=3).sort((a,b)=>a.d.localeCompare(b.d)).forEach(t=>m.push({t:t.t, sub:t.type+" · "+t.s, d:t.d, act:`go('plan')`}));
+  if (STATUS_STATE==="ok") (STATUS.todos||[]).filter(t=>!state.td[t.id] && t.due && dleft(t.due)<=21).sort((a,b)=>a.due.localeCompare(b.due)).slice(0,late?99:3).forEach(t=>m.push({t:t.t, sub:(t.who==="Parents"?"Parents · ":"")+(((t.how||[])[0])||"Tap for the steps"), d:t.due, act:`go('status')`}));
+  if (STATUS_STATE==="ok") openItems().filter(s=>dleft(s.d)<=14).slice(0,late?9:2).forEach(s=>m.push({t:s.t, sub:"Scholarship or college to-do", d:s.d, act:`go('aid')`}));
   seasonOpen().forEach(o=>m.push({t:o.t, sub:o.why || season().n, d:o.d, act:`go('college')`}));
-  return late ? m.filter(x=>x.d && dTo(x.d)<0).slice(0,4) : m.slice(0,4);
+  return late ? m.filter(x=>x.d && dTo(x.d)<0).sort((a,b)=>a.d.localeCompare(b.d)) : m.slice(0,4);
 }
 function streakN(){ let n=0; const d=new Date(); for(let g=0;g<1000;g++){ const k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); if(state.days.includes(k)) n++; else if(k!==TODAY()) break; d.setDate(d.getDate()-1);} return Math.max(n, state.streak||0); }
 function topBar(title){ return `<div class="hdr"><div class="hdr-name">${title}</div><div class="hdr-stats"><span class="stat-chip" title="Day streak">${ic("fire")}${streakN()}</span><span class="stat-chip">${state.xp} XP</span></div></div>`; }
@@ -1814,8 +1815,9 @@ function renderToday(){
   h += `<div class="bn1" id="fl-top" role="button" tabindex="0" onclick="go('college')" onkeydown="if(event.key==='Enter')go('college')"><b>${big[0]} ${big[1]}</b><div class="bar"><i style="width:${Math.round(done/sz.items.length*100)}%"></i></div><div class="m-sub">${E(sz.n)} · ${done ? done + " of " + sz.items.length + " goals done" : sz.items.length + " goals"}</div></div>`;
   const mv = nextMoves(true); // only what slipped: everything ahead is in Apply and Next up
   if (STATUS_STATE !== "ok") h += `<h2>Your real deadlines</h2>` + lockCard();
-  if (window.FEEL) h += `<div id="fl-now">${FEEL.apply()}${FEEL.card()}</div>`;
-  if (mv.length) h += `<h2>Catch up</h2><div class="card">${mv.map(x=>`<div class="item tap" role="button" tabindex="0" onclick="${x.act}" onkeydown="if(event.key==='Enter')this.click()" style="cursor:pointer"><div style="flex:1;min-width:0"><b>${E(x.t)}</b><div class="m-sub">${E(x.sub)}</div></div>${dueTag(x.d)}${ic("arrow")}</div>`).join("")}</div>`;
+  const row = x=>`<div class="item tap" role="button" tabindex="0" onclick="${x.act}" onkeydown="if(event.key==='Enter')this.click()" style="cursor:pointer"><div style="flex:1;min-width:0"><b>${E(x.t)}</b><div class="m-sub">${E(x.sub)}</div></div>${dueTag(x.d)}${ic("arrow")}</div>`;
+  const cu = mv.length ? `<h2>Catch up</h2><div class="card">${mv.slice(0,3).map(row).join("")}${mv.length>3?`<details class="cu-all"><summary>See all ${mv.length} overdue ›</summary>${mv.slice(3).map(row).join("")}</details>`:""}</div>` : "";
+  h += window.FEEL ? `<div id="fl-now">${FEEL.apply()}${cu}${FEEL.card()}</div>` : cu;
   h += `<div id="mw"></div>`;
   h += `<h2>Focus</h2><div class="card"><div class="m-top"><div><div class="m-title">25-minute focus block</div><div class="m-sub">Phone face down · ${state.focus} done</div></div><div class="timer" id="ft">${ftText()}</div></div><div class="m-row"><button class="m-btn" onclick="ftToggle()">${FT?"Stop":"Start focus"}</button></div></div>`;
   if (STATUS_STATE === "ok") h += `<h2>College</h2>` + statusCard();
@@ -2056,6 +2058,6 @@ KK.init({ app: "vibha", skin: "manga", name: "Vibha", grade: 12, subs: () => ["M
 </script><script src="/learn-hub/kkplus.js"></script><script src="/learn-hub/classpath.js"></script>
 <script src="manga.js?v=2"></script>
 <script src="launch.js?v=2"></script>
-<script src="feel.js?v=3"></script>
+<script src="feel.js?v=4"></script>
 </body>
 </html>

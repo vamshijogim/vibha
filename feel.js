@@ -185,7 +185,7 @@ const c = document.createElement("style"); c.textContent = `
 .app .mw-chip,.app .mg-more button,.app .back-btn,.app .nl-a{min-height:44px!important}
 @media(max-width:899px){#mw .cx-chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none}#mw .cx-chip{flex:none}}
 @media(max-height:560px) and (min-width:560px){.fl-dlg[open]{display:grid;grid-template-columns:42% 1fr;column-gap:24px;align-content:center;justify-content:normal}.fl-dlg>*{max-width:none}.fl-top,.fl-seg,.fl-done{grid-column:1/-1}.fl-dlg .fl-fig{grid-row:3/9;max-height:64dvh;align-self:center}.fl-time{font-size:36px}.fl-lab,.fl-safe{margin-top:4px}.fl-cue{min-height:0}}
-body:has(#fl-top) .kk-fab,body:has(.fl-week) .kk-fab{display:none}.bn1{padding:14px 16px;border-radius:18px;background:var(--grad-hero);margin-bottom:10px;cursor:pointer}.bn1 b{font-size:20px;letter-spacing:-.02em}.bn1 .bar{margin:8px 0 6px}@media(min-width:900px){nav.tabs button,nav#nav button{min-height:44px!important}}
+body:has(#fl-top) .kk-fab,body[data-nofab] .kk-fab{display:none!important}.cu-all>summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700}body:has(#fl-top) .kk-fab,body:has(.fl-week) .kk-fab{display:none}.bn1{padding:14px 16px;border-radius:18px;background:var(--grad-hero);margin-bottom:10px;cursor:pointer}.bn1 b{font-size:20px;letter-spacing:-.02em}.bn1 .bar{margin:8px 0 6px}@media(min-width:900px){nav.tabs button,nav#nav button{min-height:44px!important}}
 @media(max-height:560px) and (max-width:559px){.fl-dlg[open]{justify-content:flex-start}.fl-time{font-size:40px}}
 `; document.head.append(c);
 /* Today: what to do now comes straight after the banner */
