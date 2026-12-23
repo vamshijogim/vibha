@@ -13,7 +13,7 @@ r('(() => {\nconst $ =', '''globalThis.FEEL_S = S; globalThis.FEEL_V = () => vie
 const state = globalThis.FEEL_S, TODAY = today, STATUS_STATE = "", E = esc, mark = () => { if (!state.days.includes(today())) state.days.push(today()); };
 const render = () => go(FEEL_V(), 1), topBar = t => ``;
 const $ =''')
-r('$("app").innerHTML = h; mini();', '''{ const w = document.createElement("div"); w.className = "fl-page"; w.innerHTML = h; show("Feel good", [w]); mini(); }''')
+r('$("app").innerHTML = h;', '''{ const w = document.createElement("div"); w.className = "fl-page"; w.innerHTML = h; show("Feel good", [w]); }''')
 r('window.FEEL = {', '''V.feel = view;
 { const t0 = V.today; V.today = function () { t0(); const m = document.getElementById("main"); if (!m || !state.name) return; const w = document.createElement("div"); w.className = "fl-home"; w.innerHTML = card(); const h = [...m.children].find(x => x.classList.contains("sp-coach")); if (h) h.after(w); else m.append(w); }; }
 if (state.name && FEEL_V() === "today") V.today();
