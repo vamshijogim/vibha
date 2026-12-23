@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#fef3eb">
+<meta name="theme-color" content="#f5f5f7">
 <title>Vibha</title><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Vibha">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
 <style>
-:root{--bg:#0b0c10;--s1:#14161c;--s2:#1c1f27;--s3:#252935;--ln:#2a2e39;--tx:#eef0f5;--mu:#9aa1b2;--ac:#7dd3fc;--acs:rgba(125,211,252,.14);--ok:#34d399;--oks:rgba(52,211,153,.14);--bad:#f87171;--bads:rgba(248,113,113,.14);--warn:#fbbf24;
+:root{color-scheme:light;--bg:#f5f5f7;--s1:#14161c;--s2:#1c1f27;--s3:#252935;--ln:#2a2e39;--tx:#eef0f5;--mu:#9aa1b2;--ac:#7dd3fc;--acs:rgba(125,211,252,.14);--ok:#34d399;--oks:rgba(52,211,153,.14);--bad:#f87171;--bads:rgba(248,113,113,.14);--warn:#fbbf24;
 --text:var(--tx);--text-soft:var(--mu);--text-mute:#6b7280;--accent:var(--ac);--accent-2:var(--ac);--surface:var(--s1);--surface-2:var(--s2);--border:var(--ln);--shadow:none;
 --grad-hero:linear-gradient(140deg,#13324a,#14161c 75%);--grad-sat:linear-gradient(140deg,#3a2a14,#14161c);--grad-calc:linear-gradient(140deg,#14304a,#14161c);--grad-stats:linear-gradient(140deg,#3a3314,#14161c);--grad-lit:linear-gradient(140deg,#3a1430,#14161c);--grad-env:linear-gradient(140deg,#123a2a,#14161c);--grad-art:linear-gradient(140deg,#2a1a3a,#14161c);--grad-collin:linear-gradient(140deg,#1c2a44,#14161c);--grad-algebra:linear-gradient(140deg,#2a2a3a,#14161c);--grad-am:linear-gradient(140deg,#3a1c14,#14161c);--grad-ap:linear-gradient(140deg,#14303a,#14161c)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{-webkit-text-size-adjust:100%}
@@ -78,6 +78,11 @@ dialog{border:1px solid var(--ln);border-radius:20px;background:var(--s1);color:
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bangers&display=swap" rel="stylesheet">
 </head>
 <body data-theme="peach">
+<script>/* Parent view only: this appears when the page was opened from the family hub on a parent's device (the hub adds #hub). Never shown otherwise. */
+(function () { try { if (location.hash === '#hub') { sessionStorage.setItem('hub', '1'); history.replaceState(null, '', location.pathname + location.search); } if (!sessionStorage.getItem('hub')) return; } catch (e) { return; }
+  var a = document.createElement('a'); a.className = 'hubb'; a.href = '../mana-illu/'; a.textContent = '\u2039 Mana Illu'; document.body.prepend(a);
+  a.addEventListener('click', function (e) { e.preventDefault(); e.stopImmediatePropagation(); location.href = '../mana-illu/'; }, true); })();</script>
+
 
 <div class="app" id="app"></div>
 <div class="sheet" id="sheet"></div>
@@ -269,7 +274,7 @@ let AES_MILESTONES = [];
 // ============== DISCOVERY CATALOG ==============
 // Curated by category. Each course has 12 real free lectures from MIT/Harvard/Yale/Khan/Coursera/edX/YouTube.
 const CATALOG = {
-  "🔥 trending for class of 2027": [
+  "🔥 Popular for class of 2027": [
     {id:"physics", name:"AP Physics 1", inst:"In-app lessons", icon:"⚡", grad:"linear-gradient(135deg,#4a90e2,#7b68ee)", diff:"Intermediate", hrs:"22h", desc:"Motion, forces, energy. Each idea moves on the screen.", lectures:[
       {t:"Powers of 10, Units, Dimensions",m:"about 3 min",u:""},
       {t:"1D Kinematics",m:"about 3 min",u:""},
@@ -288,7 +293,7 @@ const CATALOG = {
     {id:"psych", name:"Intro to Psychology", inst:"In-app lessons", icon:"🧠", grad:"linear-gradient(135deg,#8e44ad,#f39c12)", diff:"Beginner", hrs:"20h", desc:"Why people think, feel and act the way they do.", lectures:[{t:"What is Psychology?",m:"about 3 min",u:""},{t:"Foundations: Freud",m:"about 3 min",u:""},{t:"Foundations: Skinner",m:"about 3 min",u:""},{t:"Brain & Neurons",m:"about 3 min",u:""},{t:"Cognitive Development",m:"about 3 min",u:""},{t:"Language",m:"about 3 min",u:""},{t:"Memory",m:"about 3 min",u:""},{t:"Evolution & Rationality",m:"about 3 min",u:""},{t:"Emotion",m:"about 3 min",u:""},{t:"Morality",m:"about 3 min",u:""},{t:"Sleep & Dreams",m:"about 3 min",u:""},{t:"Happiness",m:"about 3 min",u:""}]},
     {id:"philo-death", name:"Philosophy: Death", inst:"In-app lessons", icon:"💭", grad:"linear-gradient(135deg,#2c3e50,#bdc3c7)", diff:"Intermediate", hrs:"22h", desc:"Big questions about persons, meaning and living well.", lectures:[{t:"What Philosophy Asks",m:"about 3 min",u:""},{t:"The Nature of Persons",m:"about 3 min",u:""},{t:"Dualism vs Physicalism",m:"about 3 min",u:""},{t:"Body Theory",m:"about 3 min",u:""},{t:"Personality View",m:"about 3 min",u:""},{t:"What Matters?",m:"about 3 min",u:""},{t:"Why Life Has Value",m:"about 3 min",u:""},{t:"Deprivation Account",m:"about 3 min",u:""},{t:"Immortality",m:"about 3 min",u:""},{t:"Facing Fear",m:"about 3 min",u:""},{t:"Living Well",m:"about 3 min",u:""},{t:"Final Reflection",m:"about 3 min",u:""}]}
   ],
-  "🌍 languages": [
+  "🌍 Languages": [
     {id:"spanish", name:"Spanish", inst:"In-app lessons", icon:"🇪🇸", grad:"linear-gradient(135deg,#ff6b35,#ffd23f)", diff:"Beginner", hrs:"Flexible", desc:"Say it, read it, build a sentence.", lectures:[{t:"Greetings & Names",m:"about 3 min",u:""},{t:"Sounds & Accents",m:"about 3 min",u:""},{t:"El and La",m:"about 3 min",u:""},{t:"Numbers & Time",m:"about 3 min",u:""},{t:"Ser vs Estar",m:"about 3 min",u:""},{t:"Regular Verbs, Present",m:"about 3 min",u:""},{t:"Family & Describing People",m:"about 3 min",u:""},{t:"Food & Ordering",m:"about 3 min",u:""},{t:"Going Places: Ir a",m:"about 3 min",u:""},{t:"Past: What I Did",m:"about 3 min",u:""},{t:"Question Words",m:"about 3 min",u:""},{t:"Small Talk, All Together",m:"about 3 min",u:""}]},
     {id:"french", name:"French", inst:"In-app lessons", icon:"🇫🇷", grad:"linear-gradient(135deg,#0055a4,#ef4135)", diff:"Beginner", hrs:"Flexible", desc:"Say it, read it, build a sentence.", lectures:[{t:"Greetings & Names",m:"about 3 min",u:""},{t:"Silent Letters & Sounds",m:"about 3 min",u:""},{t:"Le, La, Les",m:"about 3 min",u:""},{t:"Numbers & Time",m:"about 3 min",u:""},{t:"Être and Avoir",m:"about 3 min",u:""},{t:"Verbs in -er",m:"about 3 min",u:""},{t:"Family & Describing People",m:"about 3 min",u:""},{t:"At the Café",m:"about 3 min",u:""},{t:"Going Places: Aller",m:"about 3 min",u:""},{t:"Past: Passé Composé",m:"about 3 min",u:""},{t:"Question Words",m:"about 3 min",u:""},{t:"Small Talk, All Together",m:"about 3 min",u:""}]},
     {id:"hindi", name:"Hindi", inst:"In-app lessons", icon:"🇮🇳", grad:"linear-gradient(135deg,#ff9933,#138808)", diff:"Beginner", hrs:"Flexible", desc:"Read Devanagari and speak a little every day.", lectures:[{t:"How Devanagari Works",m:"about 3 min",u:""},{t:"Vowels & Matras",m:"about 3 min",u:""},{t:"Consonant Groups",m:"about 3 min",u:""},{t:"Joining Letters",m:"about 3 min",u:""},{t:"Greetings & Respect: Aap, Tum",m:"about 3 min",u:""},{t:"Sentence Order",m:"about 3 min",u:""},{t:"Gender: ka, ki, ke",m:"about 3 min",u:""},{t:"Family Words",m:"about 3 min",u:""},{t:"Food & Market",m:"about 3 min",u:""},{t:"Present: raha, rahi",m:"about 3 min",u:""},{t:"Past with ne",m:"about 3 min",u:""},{t:"Small Talk, All Together",m:"about 3 min",u:""}]},
@@ -937,7 +942,7 @@ function renderTutor() {
         <span class="quick-chip" onclick="qp('Draft a 650-word Common App essay opening — I want to write about changing my mind.')">Essay opener</span>
         <span class="quick-chip" onclick="qp('Explain limits like I just finished APs.')">Limits 101</span>
       </div>
-      <div class="m-sub" style="font-size:11px;margin-bottom:6px;">Questions about your own deadlines, schools and visa are answered from your private status and never leave this device. Other questions go through Mana Shield: your name, school and city are swapped for stand-ins before anything leaves, and anything with ID numbers, addresses, passwords or visa words is not sent at all.</div>${shieldLogHtml()}<div class="chat-input-row">
+      <div class="m-sub" style="font-size:11px;margin-bottom:6px;">Questions about your own deadlines, schools and visa are answered from your private status and never leave this device. Other questions go through a privacy filter: your name, school and city are swapped for stand-ins before anything leaves, and anything with ID numbers, addresses, passwords or visa words is not sent at all.</div>${shieldLogHtml()}<div class="chat-input-row">
         <input class="chat-in" id="chatIn" placeholder="${NAME}, ask anything..." onkeypress="if(event.key==='Enter')sendChat()" />
         <button class="send-btn" onclick="sendChat()">Send</button>
       </div>
@@ -1028,10 +1033,10 @@ function renderDiscCard(c) {
     <div class="disc-card">
       <div class="disc-cover" style="background:${c.grad};">
         <div class="disc-icon">${c.icon}</div>
-        <div class="disc-name">${c.name}</div>
       </div>
       <div class="disc-body">
-        <div class="disc-inst">${c.inst.toUpperCase()}</div>
+        <div class="disc-name">${c.name}</div>
+        <div class="disc-inst">${c.inst}</div>
         <div class="disc-desc">${c.desc}</div>
         <div class="disc-meta">
           <span class="disc-tag">${c.diff}</span>
@@ -1211,7 +1216,7 @@ async function sendChat() {
   const mwc = window.MW ? MW.check(q) : "";
   if (mwc) { state.chat.push({r:"tutor",p:"Mentor",t: mwc === "hurt" ? "You matter, and you don't have to handle this alone. Please talk to Dad or Mom right now, or call or text 988 any time." : "That one is a talk with Dad or Mom. Ask me about school, college or anything you're curious to learn."}); save(); render(); return; }
   if (/\d{6,}/.test(q) || /\S+@\S+\.\S+/.test(q)) {
-    state.chat.push({r:"tutor",p:"Mana Shield",t:"That looks like it has a personal number or email in it, so I did not send it anywhere. Ask again without it, or ask Dad."});
+    state.chat.push({r:"tutor",p:"the privacy filter",t:"That looks like it has a personal number or email in it, so I did not send it anywhere. Ask again without it, or ask Dad."});
     save(); render(); return;
   }
   const la = localAnswer(q);
@@ -1239,7 +1244,7 @@ Words in square brackets like [STUDENT] are placeholders: keep them exactly as t
     const r = await Shield.ask("text.pollinations.ai", {sys, q}, (a, b) => "https://text.pollinations.ai/" + encodeURIComponent(a + "\n\nQuestion: " + b) + "?model=openai&private=true");
     if (!r.ok) {
       state.chat.pop();
-      state.chat.push({r:"tutor",p:"Mana Shield",t:"I did not send that anywhere because it has " + r.why + " in it. Ask again without it, or ask Dad."});
+      state.chat.push({r:"tutor",p:"the privacy filter",t:"I did not send that anywhere because it has " + r.why + " in it. Ask again without it, or ask Dad."});
       save(); render(); return;
     }
     let txt = r.text;
@@ -1263,7 +1268,7 @@ function shieldPrivate(){
 function shieldLogHtml(){
   const L = window.Shield ? Shield.log().slice(0, 15) : [];
   if (!L.length) return "";
-  return `<details class="shield-log"><summary>What left this phone (Mana Shield)</summary>${L.map(x => `<div><b>${escapeH(fmtD(x.at.slice(0,10)))} · ${escapeH(x.result)}</b><br>${escapeH(x.sent)}</div>`).join("")}</details>`;
+  return `<details class="shield-log"><summary>What left this phone (Privacy filter)</summary>${L.map(x => `<div><b>${escapeH(fmtD(x.at.slice(0,10)))} · ${escapeH(x.result)}</b><br>${escapeH(x.sent)}</div>`).join("")}</details>`;
 }
 function localAnswer(q){
   if (STATUS_STATE !== "ok" || !STATUS) return null;
@@ -1630,7 +1635,8 @@ const TODAY = () => { const d = new Date(); return d.getFullYear()+"-"+String(d.
 const dTo = d => Math.round((Date.parse(d+"T12:00") - Date.parse(TODAY()+"T12:00"))/864e5);
 function toast(m){ const t=document.createElement("div"); t.className="toast"; t.textContent=m; document.body.append(t); setTimeout(()=>t.remove(),2200); }
 function mark(){ if(!state.days.includes(TODAY())) state.days.push(TODAY()); }
-function applyAccent(){ document.documentElement.style.setProperty("--ac", state.accent); document.documentElement.style.setProperty("--acs", state.accent+"24"); }
+const DEEP={"#7dd3fc":"#0064cc","#8b7bff":"#6d4aff","#f472b6":"#d61f74","#34d399":"#0a7d4f","#fbbf24":"#8f5200","#f97316":"#c2410c","#22d3ee":"#0b7a93"},deep=c=>DEEP[c]||c;
+function applyAccent(){ const c=deep(state.accent); document.documentElement.style.setProperty("--ac", c); document.documentElement.style.setProperty("--acs", c+"17"); }
 
 /* ---- seasons: the app changes with where she is in the year ---- */
 const GRAD = "2027-05-28", MOVEIN = "2027-08-16";
@@ -1681,7 +1687,7 @@ function mentorLines(){
 function nextMoves(late){
   const m = []; testsOver();
   state.tasks.filter(t=>!t.done && dTo(t.d)<=3).sort((a,b)=>a.d.localeCompare(b.d)).forEach(t=>m.push({t:t.t, sub:t.type+" · "+t.s, d:t.d, act:`go('plan')`}));
-  if (STATUS_STATE==="ok") (STATUS.todos||[]).filter(t=>!state.td[t.id] && t.due && dleft(t.due)<=21).sort((a,b)=>a.due.localeCompare(b.due)).slice(0,late?99:3).forEach(t=>m.push({t:t.t, sub:(t.who==="Parents"?"Parents · ":"")+(((t.how||[])[0])||"Tap for the steps"), d:t.due, act:`go('status')`}));
+  if (STATUS_STATE==="ok") (STATUS.todos||[]).filter(t=>!state.td[t.id] && t.due && dleft(t.due)<=21).sort((a,b)=>a.due.localeCompare(b.due)).slice(0,late?99:3).forEach(t=>m.push({t:t.t, sub:(t.who==="Parents"?"Parents · ":"")+(((t.how||[])[0])||"Tap for the steps"), d:t.due, act:`CG.openTodo('${t.id}')`}));
   if (STATUS_STATE==="ok") openItems().filter(s=>dleft(s.d)<=14).slice(0,late?9:2).forEach(s=>m.push({t:s.t, sub:"Scholarship or college to-do", d:s.d, act:`go('aid')`}));
   seasonOpen().forEach(o=>m.push({t:o.t, sub:o.why || season().n, d:o.d, act:`go('college')`}));
   return late ? m.filter(x=>x.d && dTo(x.d)<0).sort((a,b)=>a.d.localeCompare(b.d)) : m.slice(0,4);
@@ -1761,7 +1767,7 @@ function renderMe(){
   h += `<div class="card"><div class="card-label">What feels hard</div><div class="m-sub">These move to the front of Learn and the mentor watches them.</div>${chipSet("hard",["Calculus","Statistics","English","Algebra","Dual credit","Time management","Essays","Motivation"])}</div>`;
   h += `<div class="card"><div class="card-label">How I learn best</div>${chipSet("styles",["Videos","Practice problems","Reading","Study with friends","Short sessions"])}</div>`;
   h += `<div class="card"><div class="card-label">My goal this semester</div><input class="chat-in" value="${E(state.goal)}" placeholder="e.g. A in Calc, 3 scholarships" onchange="state.goal=this.value;save()"></div>`;
-  h += `<div class="card"><div class="card-label">Accent</div><div class="m-row">${["#7dd3fc","#8b7bff","#f472b6","#34d399","#fbbf24","#f97316"].map(c=>`<button class="sw" style="background:${c};outline:${state.accent===c?"2px solid #fff":"0"}" onclick="state.accent='${c}';applyAccent();save();render()"></button>`).join("")}</div></div>`;
+  h += `<div class="card"><div class="card-label">Accent</div><div class="m-row">${["#7dd3fc","#8b7bff","#f472b6","#34d399","#fbbf24","#f97316"].map(c=>`<button class="sw" aria-label="Accent colour" aria-pressed="${state.accent===c}" style="background:${deep(c)};outline:${state.accent===c?"3px solid "+deep(c):"0"}" onclick="state.accent='${c}';applyAccent();save();render()"></button>`).join("")}</div></div>`;
   h += `<div class="card"><div class="m-row" style="margin-top:0"><button class="m-btn alt" onclick="shareProgress()">Share with Mom or Dad</button><button class="m-btn alt" onclick="exportData()">Back up my data</button><button class="m-btn alt" onclick="go('tutor')">AI tutor</button>${STATUS_STATE==="ok"?`<button class="m-btn alt" onclick="forgetDevice()">Lock college status</button>`:""}</div></div>`;
   appEl.innerHTML = h;
 }
@@ -1795,7 +1801,8 @@ render();
 .mw-ask{border-top:1px solid var(--ln);margin-top:12px;padding-top:12px}
 .mw-note{background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:12px;margin-top:10px;font-size:14px;line-height:1.45}
 .mw-toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--s3);color:var(--tx);border:1px solid var(--ln);border-radius:12px;padding:12px 16px;z-index:99;max-width:90vw;font-size:14px}
-/* APPLE-LAYER v1 */:root{--bg:#000;--s1:#1c1c1e;--s2:#2c2c2e;--s3:#3a3a3c;--ln:rgba(255,255,255,.09);--tx:#f5f5f7;--mu:#a1a1a6;--ac:#2997ff;--acs:rgba(41,151,255,.16);--r:18px}body{background:#000;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;letter-spacing:-.01em}h1,h2,h3{letter-spacing:-.02em}#app>h2{font-size:22px;font-weight:700;margin:26px 2px 10px;text-transform:none;letter-spacing:-.02em;color:var(--tx)}.card{background:var(--s1);border:0;border-radius:18px;box-shadow:none}.btn{border-radius:980px}input,textarea,select{border-radius:12px}nav#nav{background:rgba(22,22,23,.78);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-color:rgba(255,255,255,.08)}nav#nav button[aria-current=page],nav#nav button[aria-current]{color:var(--tx)}nav#nav button[aria-current=page] svg.i{color:var(--ac)}@media(min-width:900px){body{padding:64px 0 40px!important}nav#nav{top:0!important;bottom:auto!important;left:0!important;right:0!important;width:auto!important;height:52px;flex-direction:row!important;justify-content:center;align-items:center;gap:6px!important;padding:0 24px!important;border:0!important;border-bottom:1px solid rgba(255,255,255,.08)!important}nav#nav button{flex:none!important;flex-direction:row!important;min-height:44px!important;padding:0 16px!important;border-radius:980px!important;font-size:14px!important;gap:7px!important}nav#nav button:hover{background:rgba(255,255,255,.07)}nav#nav button[aria-current=page],nav#nav button[aria-current]{background:rgba(255,255,255,.12)}nav#nav button svg.i{width:17px;height:17px}#app{max-width:1440px!important;padding:8px 40px 24px!important}}@media(min-width:1200px){#app{column-count:2;column-gap:28px}#app>*{break-inside:avoid}#app>h2{break-after:avoid}#app>.card,#app>.list,#app>section,#app>div{margin-bottom:14px}}@media(min-width:1700px){#app{column-count:3}}@media(min-width:1200px){#app>.hdr,#app>.aes-banner{column-span:all}}/* /APPLE-LAYER */</style>
+/* APPLE-LAYER v1 */:root{--bg:#000;--s1:#1c1c1e;--s2:#2c2c2e;--s3:#3a3a3c;--ln:rgba(255,255,255,.09);--tx:#f5f5f7;--mu:#a1a1a6;--ac:#2997ff;--acs:rgba(41,151,255,.16);--r:18px}body{background:#f5f5f7;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;letter-spacing:-.01em}h1,h2,h3{letter-spacing:-.02em}#app>h2{font-size:22px;font-weight:700;margin:26px 2px 10px;text-transform:none;letter-spacing:-.02em;color:var(--tx)}.card{background:var(--s1);border:0;border-radius:18px;box-shadow:none}.btn{border-radius:980px}input,textarea,select{border-radius:12px}nav#nav{background:rgba(22,22,23,.78);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-color:rgba(255,255,255,.08)}nav#nav button[aria-current=page],nav#nav button[aria-current]{color:var(--tx)}nav#nav button[aria-current=page] svg.i{color:var(--ac)}@media(min-width:900px){body{padding:64px 0 40px!important}nav#nav{top:0!important;bottom:auto!important;left:0!important;right:0!important;width:auto!important;height:52px;flex-direction:row!important;justify-content:center;align-items:center;gap:6px!important;padding:0 24px!important;border:0!important;border-bottom:1px solid rgba(255,255,255,.08)!important}nav#nav button{flex:none!important;flex-direction:row!important;min-height:44px!important;padding:0 16px!important;border-radius:980px!important;font-size:14px!important;gap:7px!important}nav#nav button:hover{background:rgba(255,255,255,.07)}nav#nav button[aria-current=page],nav#nav button[aria-current]{background:rgba(255,255,255,.12)}nav#nav button svg.i{width:17px;height:17px}#app{max-width:1440px!important;padding:8px 40px 24px!important}}@media(min-width:1200px){#app{column-count:2;column-gap:28px}#app>*{break-inside:avoid}#app>h2{break-after:avoid}#app>.card,#app>.list,#app>section,#app>div{margin-bottom:14px}}@media(min-width:1700px){#app{column-count:3}}@media(min-width:1200px){#app>.hdr,#app>.aes-banner{column-span:all}}/* /APPLE-LAYER */</style>
+<link rel="stylesheet" href="look.css?v=1">
 <script>
 /* Mentor card, Ask your mentor, and parent rules (safe sites only). Same code in Vibha and Arc. */
 (() => {
@@ -1847,7 +1854,7 @@ function safeUrl(u) {
   const h = x.hostname.replace(/^www\./, "");
   if (h === "youtube.com" && x.pathname === "/results") return safeSearch(x.searchParams.get("search_query") || "", "youtube.com");
   if (h === "google.com" && x.pathname === "/search") { x.searchParams.set("safe", "active"); return x.href; }
-  return okHost(h) ? x.href : null;
+  return okHost(h) || (window.NOLINKS && NOLINKS.official && NOLINKS.official(x.href)) ? x.href : null;
 }
 function safeSearch(q, only) {
   const sites = only ? "site:" + only : "(" + SAFE_SITES.map(s => "site:" + s).join(" OR ") + ")";
@@ -1859,6 +1866,7 @@ window.open = (u, t, f) => { const s = safeUrl(u); if (!s) { blocked(); return n
 document.addEventListener("click", e => {
   const a = e.target.closest && e.target.closest("a[href]"); if (!a) return;
   const raw = a.getAttribute("href") || ""; if (!raw || raw[0] === "#" || /^javascript:/i.test(raw)) return;
+  if (/^https?:/i.test(raw) && !/github\.(io|com)/i.test(raw) && window.NOLINKS && !NOLINKS.official(a.href)) return; /* study links: nolinks.js opens the lesson in the app */
   const s = safeUrl(a.href); if (s === a.href) return;
   e.preventDefault(); if (s) rawOpen(s, "_blank", "noopener"); else blocked();
 }, true);
@@ -1934,7 +1942,7 @@ mount();
 })();
 </script>
 
-<script>window.CX_V2=true;window.CX_SKIN="manga"</script><script src="/learn-hub/flow.js"></script><script src="/learn-hub/concepts.js"></script><script src="/learn-hub/nolinks.js"></script><script src="/learn-hub/kidkit.js"></script><script>
+<script>window.CX_V2=true;window.CX_SKIN="manga"</script><script src="/learn-hub/flow.js"></script><script src="/learn-hub/concepts.js"></script><script src="/learn-hub/nolinks.js?v=3"></script><script src="/learn-hub/kidkit.js?v=9"></script><script>
 KK.init({ app: "vibha", skin: "manga", name: "Vibha", grade: 12, subs: () => ["Mechanical Engineering (her college major)"].concat(typeof SUBJECTS === "object" ? Object.values(SUBJECTS).filter(s => !s.hide && !/All/.test(s.name)).map(s => s.name.replace(/^[^A-Za-z]+/, "")) : []), ladder: [
  { n: "Equation Engineer", t: [["g9-solving-two-step-equations", "Two-step equations"], ["g9-variables-on-both-sides", "x on both sides"], ["g9-inequalities-on-a-number-line", "Inequalities"]] },
  { n: "Line Runner", t: [["g9-slope-rise-over-run", "Slope"], ["g9-slope-intercept-form", "y = mx + b"], ["g9-systems-two-lines-cross", "Systems"]] },
@@ -1942,9 +1950,9 @@ KK.init({ app: "vibha", skin: "manga", name: "Vibha", grade: 12, subs: () => ["M
  { n: "Curve Hunter", t: [["g9-graphing-parabolas", "Parabolas"], ["g9-quadratic-formula", "Quadratic formula"], ["g9-the-pythagorean-theorem", "Pythagorean theorem"], ["g9-similar-triangles", "Similar triangles"]] },
  { n: "Calculus Pilot", t: [["eng-derivative-slope-at-a-point", "Derivative"], ["eng-the-chain-rule", "Chain rule"], ["eng-integral-adding-up-tiny-pieces", "Integral"], ["eng-newton-s-three-laws", "Newton's laws"]] }
 ] }).fab("⚡ POWER-UPS");
-</script><script src="/learn-hub/kkplus.js"></script><script src="/learn-hub/classpath.js"></script><script src="/learn-hub/kidstudy.js?v=3"></script>
+</script><script src="/learn-hub/kkplus.js"></script><script src="/learn-hub/classpath.js"></script><script src="/learn-hub/kidstudy.js?v=4"></script>
 <script src="manga.js?v=2"></script>
 <script src="launch.js?v=2"></script>
-<script src="feel.js?v=4"></script>
+<script src="feel.js?v=4"></script><script src="college.js?v=1"></script>
 </body>
 </html>
