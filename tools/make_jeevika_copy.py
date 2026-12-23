@@ -22,9 +22,9 @@ r('c.textContent = `', '''c.textContent = `
 .fl-page,.fl-home{grid-column:1/-1;min-width:0}.fl-page h2,.fl-home h2{margin:22px 2px 10px}.fl-page .card,.fl-home .card{margin:0 0 10px;text-align:left}.fl-page .m-sub,.fl-home .m-sub,.fl-dlg .m-sub{color:var(--mu);font-size:14px;line-height:1.45}
 .fl-page .m-btn,.fl-home .m-btn,.fl-dlg .m-btn{border:0;border-radius:980px;background:var(--ac);color:#fff;font:inherit;font-size:16px;font-weight:650;padding:0 18px;min-height:44px;cursor:pointer}.fl-page .m-btn.alt,.fl-home .m-btn.alt,.fl-dlg .m-btn.alt{background:var(--s3);color:var(--tx)}.m-btn:disabled{opacity:.6}
 .m-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.fl-page .back-btn{border:0;background:none;color:var(--mu);font:inherit;font-weight:600;min-height:44px;padding:0;cursor:pointer}.fl-page .chip{flex:none;padding:8px 14px}.fl-page .m-sub,.fl-home .m-sub{font-weight:400}.fl-page label b,.fl-home label b{font-size:17px;color:var(--tx);font-weight:650}
-#main:has(>.fl-page){display:block!important;columns:auto!important}@media(min-width:900px){.fl-page{columns:2;column-gap:24px}.fl-page>.back-btn,.fl-page>.back-btn+.m-sub{column-span:all;display:block;margin:0 0 6px!important}.fl-page .card{break-inside:avoid}.fl-page h2{break-after:avoid}.fl-page h2:first-of-type{margin-top:10px}}''')
+#main:has(>.fl-page){display:block!important;columns:auto!important}.fl-page>.back-btn{display:block;margin:0 0 6px!important}''')
 i = s.rindex('`;')
-s = s[:i] + '.fl-dlg{background:#fff!important}.fl-plate .p0,.fl-seg i{fill:var(--s3)}.fl-undo{background:#1d1d1f!important;color:#fff!important}.fl-wake input{color-scheme:light!important}.k1{color:#1b7f3b!important}.k2{color:#8f5200!important}.k3{color:#0b6b87!important}' + s[i:]
+s = s[:i] + '.fl-dlg{background:#fff!important}.fl-plate .p0,.fl-seg i{fill:var(--s3)}.fl-undo{background:#1d1d1f!important;color:#fff!important}.fl-week i{color:#fff!important}.fl-wake input{color-scheme:light!important}.k1{color:#1b7f3b!important}.k2{color:#8f5200!important}.k3{color:#0b6b87!important}' + s[i:]
 open(os.path.join(J, 'feel.js'), 'w').write(s)
 d = os.path.join(J, 'voice'); os.makedirs(d, exist_ok=True)
 for f in os.listdir(os.path.join(V, 'voice')): shutil.copy2(os.path.join(V, 'voice', f), d)
