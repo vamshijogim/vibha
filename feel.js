@@ -87,6 +87,7 @@ function paint() {
   $("flName").textContent = m[0]; $("flCue").textContent = m[1];
   P.d.classList.toggle("rest", P.rest);
   P.d.querySelectorAll(".fl-seg i").forEach((e, n) => e.className = n < P.i ? "on" : n === P.i && !P.rest ? "now" : "");
+  draw($("flFig"), m, 0, 0);
 }
 function next() { P.i++; if (P.i >= P.w.m.length) return done(); P.rest = true; P.first = false; P.left = P.w.r; paint(); beep(520); }
 function done() {
@@ -113,7 +114,7 @@ const ui = { s: -1, w: pick(), wake: "" };
 /* sleep: until 6 PM the row is about last night, and it counts for yesterday */
 const lastNight = () => new Date().getHours() < 18, yday = () => { const d = new Date(); d.setDate(d.getDate() - 1); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
 const box = k => { if (k !== "sleep" || !lastNight()) return T(); const f = F(), y = yday(); if (!f[y]) f[y] = {}; return f[y]; };
-function tick(k, on) { const t = box(k), v = on === undefined ? !t[k] : on; if (v && !t[k] && !t["x" + k]) { state.xp += 10; t["x" + k] = 1; mark(); toast({ eat: "Nice pick", move: "You moved today", sleep: "Sleep well" }[k] + " · +10 XP"); } t[k] = v ? 1 : 0; save(); }
+function tick(k, on) { const t = box(k), v = on === undefined ? !t[k] : on; if (v && !t[k] && !t["x" + k]) { state.xp += 10; t["x" + k] = 1; mark(); toast({ eat: "Nice pick", move: "You moved today", sleep: lastNight() ? "Nice, phone away" : "Sleep well" }[k] + " · +10 XP"); } t[k] = v ? 1 : 0; save(); }
 const GOAL = { eat: "One good swap", move: "Move your body", get sleep() { return lastNight() ? "Phone away last night?" : "Phone away, lights out"; } };
 function week() { const o = [], d = new Date(); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); for (let i = 0; i < 7; i++) { const k = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"), v = F()[k] || {}; o.push({ k, n: "MTWTFSS"[i], c: (v.eat ? 1 : 0) + (v.move ? 1 : 0) + (v.sleep ? 1 : 0) }); d.setDate(d.getDate() + 1); } return o; }
 function rows() { const s = SWAPS[doy() % SWAPS.length], w = WORK[pick()];
@@ -126,17 +127,17 @@ function view() {
   const w = week(), good = w.filter(x => x.c).length, t = T(), i = doy() % 7; ui.wake = ui.wake || F().wake || "06:45";
   let h = `<button class="back-btn" onclick="go('today')">‹ Today</button>` + topBar("Feel good");
   h += `<p class="m-sub" style="margin-top:-8px">Small things that give you energy. No perfect days needed.</p>`;
-  h += `<div class="card"><div class="fl-week">${w.map(x => `<span class="${x.k === day() ? "t" : ""}"><i class="c${x.c}">${x.c === 3 ? "✓" : ""}</i>${x.n}</span>`).join("")}</div><div class="m-sub">${good ? `${good} day${good > 1 ? "s" : ""} this week with something good in ${good > 1 ? "them" : "it"}.` : "Pick one thing below to start the week."}</div>${rows()}</div>`;
-  h += `<h2>What are you craving?</h2><div class="card"><div class="fl-chips">${SWAPS.map((s, n) => `<button class="chip" data-fk="s${n}" aria-pressed="${ui.s === n}" onclick="FEEL.swap(${n})">${s[0]}</button>`).join("")}</div>${ui.s < 0 ? `<div class="m-sub" style="margin-top:10px">Tap one. You get something close that keeps you going longer.</div>` : (s => `<div class="fl-swap"><div class="m-sub">Instead of ${s[0].toLowerCase()}</div><div class="fl-big">${s[1]}</div><p>${s[2]}</p><p><b>How:</b> ${s[3]}</p><button class="m-btn" onclick="FEEL.tick('eat',true);render()" ${t.eat ? "disabled" : ""}>${t.eat ? "Done for today" : "I'll have this"}</button></div>`)(SWAPS[ui.s])}</div>`;
+  h += `<div class="card"><div class="fl-week">${w.map(x => `<span class="${x.k === day() ? "t" : ""}"><i class="c${x.c}">${x.c === 3 ? "✓" : ""}</i>${x.n}</span>`).join("")}</div><div class="m-sub">${good ? `${good} day${good > 1 ? "s" : ""} this week with something good in ${good > 1 ? "them" : "it"}.` : box("sleep").sleep ? "Last night counts. Pick one more for today." : "Pick one thing below to start the week."}</div>${rows()}</div>`;
+  h += `<h2>What are you craving?</h2><div class="card"><div class="fl-chips">${SWAPS.map((s, n) => `<button class="chip" data-fk="s${n}" aria-pressed="${ui.s === n}" onclick="FEEL.swap(${n})">${s[0]}</button>`).join("")}</div>${ui.s < 0 ? `<div class="m-sub" style="margin-top:10px">Tap one. You get something close that keeps you going longer.</div>` : (s => `<div class="fl-swap"><div class="m-sub">Instead of ${s[0].toLowerCase()}</div><div class="fl-big">${s[1]}</div><p>${s[2]}</p><p><b>How:</b> ${s[3]}</p><button class="m-btn" onclick="FEEL.tick('eat',true);FEEL.redo('reat')" ${t.eat ? "disabled" : ""}>${t.eat ? "Done for today" : "I'll have this"}</button></div>`)(SWAPS[ui.s])}</div>`;
   h += `<h2>Easy plates for today</h2><div class="card">${Object.entries(PLATE).map(([k, a]) => `<div class="fl-meal"><span class="m-sub">${k}</span><b>${a[i]}</b></div>`).join("")}<div class="fl-plate"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" class="p0"/><path d="M32 32V2a30 30 0 0 0 0 60z" class="p1"/><path d="M32 32V2a30 30 0 0 1 30 30z" class="p2"/><path d="M32 32h30a30 30 0 0 1-30 30z" class="p3"/></svg><div class="m-sub"><b class="k1">Half</b> vegetables and fruit, <b class="k2">a quarter</b> protein (dal, egg, paneer, chicken), <b class="k3">a quarter</b> rice or roti. Any food fits. Don't skip meals. Swap anything you can't eat.</div></div></div>`;
-  h += `<h2>Move</h2><div class="card"><div class="fl-chips">${Object.keys(WORK).map(k => `<button class="chip" data-fk="w${k}" aria-pressed="${ui.w === k}" onclick="FEEL.work('${k}')">${WORK[k].n}</button>`).join("")}</div><div class="fl-mv">${svg("flMini")}<div><div class="fl-big">${WORK[ui.w].n}</div><div class="m-sub">${WORK[ui.w].d} ${mins(ui.w)} minutes, no equipment.</div><div class="m-row"><button class="m-btn" data-fk="start" onclick="FEEL.start('${ui.w}')">Start</button><button class="m-btn alt" onclick="FEEL.tick('move',true);render()" ${t.move ? "disabled" : ""}>${t.move ? "Moved today" : "I walked or danced"}</button></div></div></div><div class="m-sub" style="margin-top:12px">Aim to be active about an hour most days, all added together, with strength moves 3 days a week. Starting at 8 minutes is fine.</div></div>`;
+  h += `<h2>Move</h2><div class="card"><div class="fl-chips">${Object.keys(WORK).map(k => `<button class="chip" data-fk="w${k}" aria-pressed="${ui.w === k}" onclick="FEEL.work('${k}')">${WORK[k].n}</button>`).join("")}</div><div class="fl-mv">${svg("flMini")}<div><div class="fl-big">${WORK[ui.w].n}</div><div class="m-sub">${WORK[ui.w].d} ${mins(ui.w)} minutes, no equipment.</div><div class="m-row"><button class="m-btn" data-fk="start" onclick="FEEL.start('${ui.w}')">Start</button><button class="m-btn alt" onclick="FEEL.tick('move',true);FEEL.redo('rmove')" ${t.move ? "disabled" : ""}>${t.move ? "Moved today" : "I walked or danced"}</button></div></div></div><div class="m-sub" style="margin-top:12px">Aim to be active about an hour most days, all added together, with strength moves 3 days a week. Starting at 8 minutes is fine.</div></div>`;
   const b = bed(ui.wake);
   h += `<h2>Sleep</h2><div class="card"><label class="fl-wake"><span><b>I wake up at</b></span><input type="time" data-fk="wake" value="${ui.wake}" onchange="FEEL.wake(this.value)"></label><div class="fl-bed"><div><div class="m-sub">Phone away</div><div class="fl-big">${b[1]}</div></div><div><div class="m-sub">Lights out</div><div class="fl-big">${b[0]}</div></div></div><div class="m-sub">That gives you 9 hours. Teens do best with 8 to 10.</div></div>`;
   h += `<div class="card"><b>Not feeling right?</b><div class="m-sub" style="margin-top:4px">If you're tired all the time, something in your body feels off, or food starts to stress you out, tell Mom or Dad. A doctor can really help, and it's not a bother.</div></div>`;
   $("app").innerHTML = h; mini();
 }
 /* the one application that matters most this week, with its next small step */
-const same = (a, b) => { a = String(a || "").toLowerCase(); b = String(b || "").toLowerCase(); return a && b && (a.includes(b.slice(0, 12)) || b.includes(a.slice(0, 12))); };
+const same = (a, b) => { a = String(a || "").toLowerCase(); b = String(b || "").toLowerCase(); return a.length > 5 && b.length > 5 && (a.includes(b.slice(0, 12)) || b.includes(a.slice(0, 12))); };
 function target() {
   if (typeof STATUS_STATE === "undefined" || STATUS_STATE !== "ok") return null;
   const L = openItems().filter(s => dleft(s.d) >= 0), s = L.find(x => x.kind !== "aid") || L[0]; if (!s) return null;
@@ -158,7 +159,7 @@ function apply() {
 function sent(id) {
   const x = target(), td = x && String(x.s.id) === String(id) ? x.td : null, was = state.sch[id];
   state.sch[id] = Object.assign({}, sget(id), { st: "sub" }); if (td) state.td[td.id] = true; state.xp += 50; mark(); save(); redo("ap");
-  const old = document.querySelector(".fl-undo"); if (old) old.remove();
+  document.querySelectorAll(".fl-undo,.mw-toast").forEach(x => x.remove());
   const b = document.createElement("div"); b.className = "fl-undo"; b.setAttribute("role", "status"); b.innerHTML = `<span>Marked as sent. +50 XP</span><button>Undo</button>`; document.body.append(b);
   const tm = setTimeout(() => b.remove(), 9000);
   b.querySelector("button").onclick = () => { clearTimeout(tm); b.remove(); if (was) state.sch[id] = was; else delete state.sch[id]; if (td) delete state.td[td.id]; state.xp -= 50; save(); redo("ap"); };

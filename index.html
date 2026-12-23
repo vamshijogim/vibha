@@ -1790,13 +1790,13 @@ function mentorLines(){
   if (!L.length) L.push(sz.focus);
   return L.slice(0,3);
 }
-function nextMoves(){
+function nextMoves(late){
   const m = []; testsOver();
   state.tasks.filter(t=>!t.done && dTo(t.d)<=3 && dTo(t.d)>=-7).sort((a,b)=>a.d.localeCompare(b.d)).forEach(t=>m.push({t:t.t, sub:t.type+" · "+t.s, d:t.d, act:`go('plan')`}));
-  if (STATUS_STATE==="ok") (STATUS.todos||[]).filter(t=>!state.td[t.id] && t.due && dleft(t.due)<=21 && dleft(t.due)>=-7).sort((a,b)=>a.due.localeCompare(b.due)).slice(0,3).forEach(t=>m.push({t:t.t, sub:(t.who==="Parents"?"Parents · ":"")+(((t.how||[])[0])||"Tap for the steps"), d:t.due, act:`go('status')`}));
+  if (STATUS_STATE==="ok") (STATUS.todos||[]).filter(t=>!state.td[t.id] && t.due && dleft(t.due)<=21 && dleft(t.due)>=-7).sort((a,b)=>a.due.localeCompare(b.due)).slice(0,late?9:3).forEach(t=>m.push({t:t.t, sub:(t.who==="Parents"?"Parents · ":"")+(((t.how||[])[0])||"Tap for the steps"), d:t.due, act:`go('status')`}));
   if (STATUS_STATE==="ok") openItems().filter(s=>dleft(s.d)<=14).slice(0,2).forEach(s=>m.push({t:s.t, sub:"Scholarship or college to-do", d:s.d, act:`go('aid')`}));
   seasonOpen().forEach(o=>m.push({t:o.t, sub:o.why || season().n, d:o.d, act:`go('college')`}));
-  return m.slice(0,4);
+  return late ? m.filter(x=>x.d && dTo(x.d)<0).slice(0,4) : m.slice(0,4);
 }
 function streakN(){ let n=0; const d=new Date(); for(let g=0;g<1000;g++){ const k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); if(state.days.includes(k)) n++; else if(k!==TODAY()) break; d.setDate(d.getDate()-1);} return Math.max(n, state.streak||0); }
 function topBar(title){ return `<div class="hdr"><div class="hdr-name">${title}</div><div class="hdr-stats"><span class="stat-chip" title="Day streak">${ic("fire")}${streakN()}</span><span class="stat-chip">${state.xp} XP</span></div></div>`; }
@@ -1812,7 +1812,7 @@ function renderToday(){
   const big = TODAY() < GRAD ? [dTo(GRAD), "days to graduation"] : TODAY() < MOVEIN ? [dTo(MOVEIN), "days to move-in"] : [done+"/"+sz.items.length, "habits on track"];
   let h = topBar("Hey " + NAME);
   h += `<div class="bn1" id="fl-top" role="button" tabindex="0" onclick="go('college')" onkeydown="if(event.key==='Enter')go('college')"><b>${big[0]} ${big[1]}</b><div class="bar"><i style="width:${Math.round(done/sz.items.length*100)}%"></i></div><div class="m-sub">${E(sz.n)} · ${done ? done + " of " + sz.items.length + " goals done" : sz.items.length + " goals"}</div></div>`;
-  const mv = nextMoves().filter(x => x.d && dTo(x.d) < 0); // only what slipped: everything ahead is in Apply and Next up
+  const mv = nextMoves(true); // only what slipped: everything ahead is in Apply and Next up
   if (STATUS_STATE !== "ok") h += `<h2>Your real deadlines</h2>` + lockCard();
   if (window.FEEL) h += `<div id="fl-now">${FEEL.apply()}${FEEL.card()}</div>`;
   if (mv.length) h += `<h2>Catch up</h2><div class="card">${mv.map(x=>`<div class="item tap" role="button" tabindex="0" onclick="${x.act}" onkeydown="if(event.key==='Enter')this.click()" style="cursor:pointer"><div style="flex:1;min-width:0"><b>${E(x.t)}</b><div class="m-sub">${E(x.sub)}</div></div>${dueTag(x.d)}${ic("arrow")}</div>`).join("")}</div>`;
@@ -1906,7 +1906,7 @@ render();
 .mw-ask{border-top:1px solid var(--ln);margin-top:12px;padding-top:12px}
 .mw-note{background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:12px;margin-top:10px;font-size:14px;line-height:1.45}
 .mw-toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--s3);color:var(--tx);border:1px solid var(--ln);border-radius:12px;padding:12px 16px;z-index:99;max-width:90vw;font-size:14px}
-/* APPLE-LAYER v1 */:root{--bg:#000;--s1:#1c1c1e;--s2:#2c2c2e;--s3:#3a3a3c;--ln:rgba(255,255,255,.09);--tx:#f5f5f7;--mu:#a1a1a6;--ac:#2997ff;--acs:rgba(41,151,255,.16);--r:18px}body{background:#000;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;letter-spacing:-.01em}h1,h2,h3{letter-spacing:-.02em}#app>h2{font-size:22px;font-weight:700;margin:26px 2px 10px;text-transform:none;letter-spacing:-.02em;color:var(--tx)}.card{background:var(--s1);border:0;border-radius:18px;box-shadow:none}.btn{border-radius:980px}input,textarea,select{border-radius:12px}nav#nav{background:rgba(22,22,23,.78);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-color:rgba(255,255,255,.08)}nav#nav button[aria-current=page],nav#nav button[aria-current]{color:var(--tx)}nav#nav button[aria-current=page] svg.i{color:var(--ac)}@media(min-width:900px){body{padding:64px 0 40px!important}nav#nav{top:0!important;bottom:auto!important;left:0!important;right:0!important;width:auto!important;height:52px;flex-direction:row!important;justify-content:center;align-items:center;gap:6px!important;padding:0 24px!important;border:0!important;border-bottom:1px solid rgba(255,255,255,.08)!important}nav#nav button{flex:none!important;flex-direction:row!important;min-height:36px!important;padding:0 16px!important;border-radius:980px!important;font-size:14px!important;gap:7px!important}nav#nav button:hover{background:rgba(255,255,255,.07)}nav#nav button[aria-current=page],nav#nav button[aria-current]{background:rgba(255,255,255,.12)}nav#nav button svg.i{width:17px;height:17px}#app{max-width:1440px!important;padding:8px 40px 24px!important}}@media(min-width:1200px){#app{column-count:2;column-gap:28px}#app>*{break-inside:avoid}#app>h2{break-after:avoid}#app>.card,#app>.list,#app>section,#app>div{margin-bottom:14px}}@media(min-width:1700px){#app{column-count:3}}@media(min-width:1200px){#app>.hdr,#app>.aes-banner{column-span:all}}/* /APPLE-LAYER */</style>
+/* APPLE-LAYER v1 */:root{--bg:#000;--s1:#1c1c1e;--s2:#2c2c2e;--s3:#3a3a3c;--ln:rgba(255,255,255,.09);--tx:#f5f5f7;--mu:#a1a1a6;--ac:#2997ff;--acs:rgba(41,151,255,.16);--r:18px}body{background:#000;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;letter-spacing:-.01em}h1,h2,h3{letter-spacing:-.02em}#app>h2{font-size:22px;font-weight:700;margin:26px 2px 10px;text-transform:none;letter-spacing:-.02em;color:var(--tx)}.card{background:var(--s1);border:0;border-radius:18px;box-shadow:none}.btn{border-radius:980px}input,textarea,select{border-radius:12px}nav#nav{background:rgba(22,22,23,.78);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-color:rgba(255,255,255,.08)}nav#nav button[aria-current=page],nav#nav button[aria-current]{color:var(--tx)}nav#nav button[aria-current=page] svg.i{color:var(--ac)}@media(min-width:900px){body{padding:64px 0 40px!important}nav#nav{top:0!important;bottom:auto!important;left:0!important;right:0!important;width:auto!important;height:52px;flex-direction:row!important;justify-content:center;align-items:center;gap:6px!important;padding:0 24px!important;border:0!important;border-bottom:1px solid rgba(255,255,255,.08)!important}nav#nav button{flex:none!important;flex-direction:row!important;min-height:44px!important;padding:0 16px!important;border-radius:980px!important;font-size:14px!important;gap:7px!important}nav#nav button:hover{background:rgba(255,255,255,.07)}nav#nav button[aria-current=page],nav#nav button[aria-current]{background:rgba(255,255,255,.12)}nav#nav button svg.i{width:17px;height:17px}#app{max-width:1440px!important;padding:8px 40px 24px!important}}@media(min-width:1200px){#app{column-count:2;column-gap:28px}#app>*{break-inside:avoid}#app>h2{break-after:avoid}#app>.card,#app>.list,#app>section,#app>div{margin-bottom:14px}}@media(min-width:1700px){#app{column-count:3}}@media(min-width:1200px){#app>.hdr,#app>.aes-banner{column-span:all}}/* /APPLE-LAYER */</style>
 <script>
 /* Mentor card, Ask your mentor, and parent rules (safe sites only). Same code in Vibha and Arc. */
 (() => {
@@ -2056,6 +2056,6 @@ KK.init({ app: "vibha", skin: "manga", name: "Vibha", grade: 12, subs: () => ["M
 </script><script src="/learn-hub/kkplus.js"></script><script src="/learn-hub/classpath.js"></script>
 <script src="manga.js?v=2"></script>
 <script src="launch.js?v=2"></script>
-<script src="feel.js?v=2"></script>
+<script src="feel.js?v=3"></script>
 </body>
 </html>
