@@ -94,7 +94,8 @@ dialog{border:1px solid var(--ln);border-radius:20px;background:var(--s1);color:
   <div class="modal" id="modal"></div>
 </div>
 
-<script src="shield.js"></script>
+<script src="/learn-hub/keep.js?v=1"></script><script src="shield.js"></script>
+<script src="/learn-hub/path.js?v=1"></script>
 <script>
 // ===================== DATA =====================
 const NAME = "Vibha";
@@ -1235,7 +1236,7 @@ async function sendChat() {
     khan:"an SAT tutor",
     any:"the right tutor for the question"
   };
-  const sys = `You are ${profMap[state.prof]} mentoring a high school senior in Texas who is headed into mechanical engineering. PRIMARY: winning scholarships and starting college engineering strongly (already admitted to university). Secondary: master her APs (Calc via MIT/Jerison, Stats via Harvard/Blitzstein, Lit via Yale/Fry, Env Sci via Yale/Smith, Art via MoMA/Mazzola). Also enrolled in Collin College dual credit (transfers to many Texas universities). Tertiary: scholarship applications.
+  const sys = `You are ${profMap[state.prof]} mentoring a student in Texas whose goal is ${window.MYPATH ? MYPATH.goal() : 'mechanical engineering'} (now: ${window.MYPATH ? MYPATH.stage().name : 'Grade 12'}). PRIMARY: winning scholarships and starting college engineering strongly (already admitted to university). Secondary: master her APs (Calc via MIT/Jerison, Stats via Harvard/Blitzstein, Lit via Yale/Fry, Env Sci via Yale/Smith, Art via MoMA/Mazzola). Also enrolled in Collin College dual credit (transfers to many Texas universities). Tertiary: scholarship applications.
 
 Start with one line that repeats what she wants to know. End with two short checks she can answer yes or no, to see if she understood. Warm, clear tone. MAX 180 words. Reference specific lectures when relevant. No markdown headers. Flowing prose. Concrete & actionable. Do not ask for or use any personal details. She is a teenager: keep every answer age-appropriate. Refuse anything sexual, drugs, alcohol, vaping, gambling, weapons, violence, hacking or risky, and say "That one is a talk with Dad or Mom." Only point to well-known education sites. Never give visa, immigration, work-authorization or legal advice: for those say "check with a parent first". If asked about internships or jobs, describe what exists and say eligibility must be checked on the official page.
 
@@ -1577,7 +1578,7 @@ function renderAid(){
       <input class="chat-in" id="schAmt" placeholder="Amount (optional)"><div style="height:8px"></div>
       <button class="m-btn" onclick="addSch()">Add</button></div>
     <div class="card"><div class="card-label">Where to find more (opens a search)</div><div class="quick-row">
-      ${["engineering scholarships for women Texas","scholarships for international students in Texas","mechanical engineering scholarships ASME","scholarships incoming engineering freshmen","local Frisco Plano scholarships seniors"].map(q=>`<span class="quick-chip" onclick="window.open('https://www.google.com/search?q='+encodeURIComponent(${JSON.stringify(q).replace(/"/g,'&quot;')}),'_blank')">${q}</span>`).join("")}</div></div>`;
+      ${[(isEng()?"engineering":MYPATH.goal())+" scholarships for women Texas","scholarships for international students in Texas",(isMech()?"mechanical engineering scholarships ASME":MYPATH.goal()+" scholarships"),"scholarships incoming freshmen "+(isEng()?"engineering":MYPATH.goal()),"local Frisco Plano scholarships seniors"].map(q=>`<span class="quick-chip" onclick="window.open('https://www.google.com/search?q='+encodeURIComponent(${JSON.stringify(q).replace(/"/g,'&quot;')}),'_blank')">${q}</span>`).join("")}</div></div>`;
   appEl.innerHTML = html;
 }
 
@@ -1599,7 +1600,7 @@ const COL_YEAR1 = [
   ["y6","Meet your engineering advisor each semester and map the 4-year plan"],
   ["y7","Re-apply for scholarships every year: many renew only with a GPA minimum"]
 ];
-function colCheck(id){ state.col[id]=!state.col[id]; save(); render(); }
+function colCheck(id){ state.col[id]=!state.col[id]; if (window.MYPATH && /^mp-/.test(id)) MYPATH.tick(id, state.col[id]); save(); render(); }
 function colList(arr){ return arr.map(([id,t])=>`<label class="m-chk"><input type="checkbox" ${state.col[id]?"checked":""} onchange="colCheck('${id}')"><span>${escapeH(t)}</span></label>`).join(""); }
 function renderCollege(){
   let html = `<button class="back-btn" onclick="go('home')">‹ Back</button>
@@ -1609,7 +1610,7 @@ function renderCollege(){
     html += `<div class="card"><div class="card-label">Your options</div>` + STATUS.schools.map(s=>`<div class="m-hist"><b>${escapeH(s.n)}</b> · ${escapeH(s.s)}<br>${escapeH(s.note||"")}</div>`).join("") +
       `<p class="m-p" style="margin-top:8px">Decision tip: compare <b>net cost per year</b> (tuition + housing − aid), and ask each school about its 4-year graduation rate and engineering internship support.</p></div>`;
   } else html += lockCard();
-  html += `<div class="card"><div class="card-label">Get ready for mechanical engineering</div>${colList(COL_READY)}</div>
+  html += pathCard() + `${isEng() ? `<div class="card"><div class="card-label">Get ready for engineering</div>${colList(COL_READY)}</div>` : ""}
     <div class="card"><div class="card-label">First-year playbook</div>${colList(COL_YEAR1)}</div>
     <div class="card"><div class="card-label">Ask the mentor (AI)</div><div class="quick-row">
       <span class="quick-chip" onclick="askMentor('Explain what a first-year mechanical engineering course load looks like and how to prepare this summer.')">First-year load</span>
@@ -1659,7 +1660,12 @@ const SEASONS = [
   { id:"fresh", n:"Freshman year", until:"2031-05-31", focus:"Build habits, find your people, aim for an internship.",
     items: COL_YEAR1.map(([id,t])=>[id,t,"",""]) }
 ];
-function season(){ return SEASONS.find(x => TODAY() <= x.until) || SEASONS[SEASONS.length-1]; }
+/* From the summer after 12th grade on, the year and the steps come from My direction (learn-hub/path.js): it follows her goal and moves on every August, for good. */
+if (window.MYPATH) { MYPATH.init({ app:"vibha", goal:"Mechanical engineering", base:{ id:"g12", on:"2026-08-15" } });
+  document.addEventListener("mypath", () => { try { render(); } catch(e){} }); document.addEventListener("mypath-step", e => { state.col[e.detail.id] = e.detail.on; save(); }); }
+const isEng = () => !window.MYPATH || ["mech","aero","robot","civil"].includes(MYPATH.field().id), isMech = () => !window.MYPATH || MYPATH.field().id === "mech";
+function season(){ const s = SEASONS.find(x => TODAY() <= x.until), up = s && (s.id === "summer" || s.id === "fresh"); return window.MYPATH && (!s || (up && !isEng()) || (s.id === "fresh" && TODAY() > "2028-07-31")) ? MYPATH.season() : s || SEASONS[SEASONS.length-1]; }
+function pathCard(){ return window.MYPATH ? MYPATH.card() : ""; }
 function itemDate(it, sz){ if(!it[3]) return ""; const y = sz.until.slice(0,4), d = y+"-"+it[3]; return d > sz.until ? (+y-1)+"-"+it[3] : d; }
 function seasonOpen(){ const sz = season(); return sz.items.filter(it=>!state.col[it[0]]).map(it=>({id:it[0], t:it[1], why:it[2], d:itemDate(it,sz)})).filter(o=>!o.d || dTo(o.d)>=-5).sort((a,b)=>(a.d||"9").localeCompare(b.d||"9")); }
 /* a test cannot be overdue: once its day has passed it moves to done */
@@ -1716,10 +1722,10 @@ function renderToday(){
 const CP_CARD = `<div class="card" style="margin-top:14px"><b style="font-size:18px">My classes: UTD Mechanical</b><div class="m-sub" style="margin:4px 0 12px">Every semester, what it teaches, lessons to watch now, clubs, internships and jobs.</div><button class="m-btn" data-cpo="utdme">Open my classes</button></div>`;
 function renderLearn(){
   const subs = getAllSubjects(), sz = season();
-  const pick = { sfall:["calc","collin","stats"], sspring:["calc","collin","stats"], summer:["calc","algebra","stats"], fresh:["calc","stats"] }[sz.id];
+  const pick = { sfall:["calc","collin","stats"], sspring:["calc","collin","stats"], summer:["calc","algebra","stats"], fresh:["calc","stats"] }[sz.id] || ["calc","stats"];
   state.hard.forEach(x=>{ const k = SUBJ[x]; if (k && !pick.includes(k)) pick.unshift(k); });
   if (!subs[state.filter]) state.filter = pick[0];
-  let h = topBar("Learn") + (window.CLASSPATH ? CP_CARD : "");
+  let h = topBar("Learn") + pathCard() + (window.CLASSPATH && isMech() ? CP_CARD : "");
   h += `<p class="m-sub" style="margin-top:-8px">Picked for ${E(sz.n.toLowerCase())}${state.hard.length?" and what you said feels hard":""}. Tick a lesson when you finish it.</p>`;
   h += `<div class="chips-wrap"><div class="chips">${Object.entries(subs).filter(([k,s])=>k!=="all"&&k!=="sat"&&(!s.hide||pick.includes(k)||state.more||state.filter===k)).sort(([a],[b])=>(pick.indexOf(a)+1||99)-(pick.indexOf(b)+1||99)).map(([k,s])=>`<span class="chip ${state.filter===k?"active":""}" onclick="setFilter('${k}')">${E(s.name.replace(/^[^A-Za-z]+\s/,""))}</span>`).join("")}<span class="chip" onclick="toggleMore()">${state.more?"Less":"More"}</span><span class="chip" onclick="go('discover')">+ Find a course</span></div></div>`;
   h += renderSubjectView(state.filter);
@@ -1746,7 +1752,7 @@ function saveGrade(){ const v=document.getElementById("gV").value, s=document.ge
 function renderCollegeTab(){
   renderStatus();
   const sz = season();
-  let h = (window.CLASSPATH ? CP_CARD : "") + `<h2>${E(sz.n)} goals</h2><div class="card"><div class="m-sub">${E(sz.focus)}</div>${sz.items.map(it=>`<label class="m-chk"><input type="checkbox" ${state.col[it[0]]?"checked":""} onchange="colCheck('${it[0]}')"><span><b>${E(it[1])}</b> ${dTo(itemDate(it,sz)||TODAY())<-5?"":dueTag(itemDate(it,sz))}${it[2]?`<br><span class="m-sub">${E(it[2])}</span>`:""}</span></label>`).join("")}</div>
+  let h = pathCard() + (window.CLASSPATH && isMech() ? CP_CARD : "") + `<h2>${E(sz.n)} goals</h2><div class="card"><div class="m-sub">${E(sz.focus)}</div>${sz.items.map(it=>`<label class="m-chk"><input type="checkbox" ${state.col[it[0]]?"checked":""} onchange="colCheck('${it[0]}')"><span><b>${E(it[1])}</b> ${dTo(itemDate(it,sz)||TODAY())<-5?"":dueTag(itemDate(it,sz))}${it[2]?`<br><span class="m-sub">${E(it[2])}</span>`:""}</span></label>`).join("")}</div>
     <div class="m-row"><button class="m-btn alt" onclick="go('aid')">Scholarship tracker</button><button class="m-btn alt" onclick="go('collegeplan')">Engineering prep</button><button class="m-btn alt" onclick="go('mentor')">Weekly check-in</button></div>`;
   appEl.innerHTML = appEl.innerHTML.replace(/<button class="back-btn"[^>]*>[^<]*<\/button>/, "") + h;
 }
@@ -1759,7 +1765,7 @@ function shareProgress(){
 }
 function renderMe(){
   let h = topBar("Me");
-  h += `<div class="card"><div class="card-label">Interests</div><div class="m-sub">Shapes the courses and tips you see.</div>${chipSet("interests",["Mechanical engineering","Robotics","Cars","Aerospace","Design","Coding","Business","Art","Music","Sports"])}</div>`;
+  h += pathCard() + `<div class="card"><div class="card-label">Interests</div><div class="m-sub">Shapes the courses and tips you see.</div>${chipSet("interests",["Mechanical engineering","Robotics","Cars","Aerospace","Design","Coding","Business","Art","Music","Sports"])}</div>`;
   h += `<div class="card"><div class="card-label">What feels hard</div><div class="m-sub">These move to the front of Learn and the mentor watches them.</div>${chipSet("hard",["Calculus","Statistics","English","Algebra","Dual credit","Time management","Essays","Motivation"])}</div>`;
   h += `<div class="card"><div class="card-label">How I learn best</div>${chipSet("styles",["Videos","Practice problems","Reading","Study with friends","Short sessions"])}</div>`;
   h += `<div class="card"><div class="card-label">My goal this semester</div><input class="chat-in" value="${E(state.goal)}" placeholder="e.g. A in Calc, 3 scholarships" onchange="state.goal=this.value;save()"></div>`;
@@ -1939,16 +1945,16 @@ mount();
 </script>
 
 <script>window.CX_V2=true;window.CX_SKIN="manga"</script><script src="/learn-hub/flow.js"></script><script src="/learn-hub/concepts.js?v=20261224b"></script><script src="/learn-hub/nolinks.js?v=4"></script><script src="/learn-hub/kidkit.js?v=11"></script><script>
-KK.init({ app: "vibha", skin: "manga", name: "Vibha", grade: 12, subs: () => ["Mechanical Engineering (her college major)"].concat(typeof SUBJECTS === "object" ? Object.values(SUBJECTS).filter(s => !s.hide && !/All/.test(s.name)).map(s => s.name.replace(/^[^A-Za-z]+/, "")) : []), ladder: [
+KK.init({ app: "vibha", skin: "manga", name: "Vibha", grade: 12, subs: () => [(window.MYPATH ? MYPATH.goal() : "Mechanical engineering") + " (my goal)"].concat(typeof SUBJECTS === "object" ? Object.values(SUBJECTS).filter(s => !s.hide && !/All/.test(s.name)).map(s => s.name.replace(/^[^A-Za-z]+/, "")) : []), ladder: [
  { n: "Equation Engineer", t: [["g9-solving-two-step-equations", "Two-step equations"], ["g9-variables-on-both-sides", "x on both sides"], ["g9-inequalities-on-a-number-line", "Inequalities"]] },
  { n: "Line Runner", t: [["g9-slope-rise-over-run", "Slope"], ["g9-slope-intercept-form", "y = mx + b"], ["g9-systems-two-lines-cross", "Systems"]] },
  { n: "Power Up", t: [["g9-exponent-rules", "Exponent rules"], ["g9-multiplying-polynomials", "Polynomials"], ["g9-factoring-quadratics", "Factoring"]] },
  { n: "Curve Hunter", t: [["g9-graphing-parabolas", "Parabolas"], ["g9-quadratic-formula", "Quadratic formula"], ["g9-the-pythagorean-theorem", "Pythagorean theorem"], ["g9-similar-triangles", "Similar triangles"]] },
  { n: "Calculus Pilot", t: [["eng-derivative-slope-at-a-point", "Derivative"], ["eng-the-chain-rule", "Chain rule"], ["eng-integral-adding-up-tiny-pieces", "Integral"], ["eng-newton-s-three-laws", "Newton's laws"]] }
 ] }).fab("⚡ POWER-UPS");
-</script><script src="/learn-hub/kkplus.js"></script><script src="/learn-hub/classpath.js?v=20261223k"></script><script src="/learn-hub/kidstudy.js?v=8"></script>
+</script><script src="/learn-hub/kkplus.js?v=2"></script><script src="/learn-hub/classpath.js?v=20261223k"></script><script src="/learn-hub/kidstudy.js?v=9"></script>
 <script src="manga.js?v=2"></script>
 <script src="launch.js?v=2"></script>
-<script src="/vamfit/cook.js?v=4"></script><script src="feel.js?v=8"></script><script src="college.js?v=1"></script>
+<script src="/vamfit/cook.js?v=4"></script><script src="feel.js?v=8"></script><script src="college.js?v=2"></script>
 </body>
 </html>
