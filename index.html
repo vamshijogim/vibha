@@ -1714,10 +1714,11 @@ function renderToday(){
   const cu = mv.length ? `<h2>Catch up</h2><div class="card">${mv.slice(0,3).map(row).join("")}${mv.length>3?`<details class="cu-all"><summary>See all ${mv.length} overdue ›</summary>${mv.slice(3).map(row).join("")}</details>`:""}</div>` : "";
   h += window.FEEL ? `<div id="fl-now">${FEEL.apply()}${cu}${FEEL.card()}</div>` : cu;
   h += `<div id="mw"></div>`;
+  h += `<div class="card" id="nt-box"></div>`;
   h += `<h2>Focus</h2><div class="card"><div class="m-top"><div><div class="m-title">25-minute focus block</div><div class="m-sub">Phone face down · ${state.focus} done</div></div><div class="timer" id="ft">${ftText()}</div></div><div class="m-row"><button class="m-btn" onclick="ftToggle()">${FT?"Stop":"Start focus"}</button></div></div>`;
   if (STATUS_STATE === "ok") h += `<h2>College</h2>` + statusCard();
   h += `<h2>Check-in</h2><div class="card"><div class="m-sub">How's today? The plan adjusts.</div><div class="m-row">${[["great","Great"],["ok","Okay"],["tired","Tired"],["stressed","Stressed"]].map(([k,t])=>`<button class="chip" style="min-height:44px" aria-pressed="${state.mood===k}" onclick="state.mood='${k}';save();render()">${t}</button>`).join("")}<button class="m-btn alt" onclick="go('mentor')">Weekly check-in</button></div></div>`;
-  appEl.innerHTML = h; if (window.MW) MW.mount();
+  appEl.innerHTML = h; if (window.MW) MW.mount(); if (window.NOTES) NOTES.kid("nt-box", "vibha");
 }
 const CP_CARD = `<div class="card" style="margin-top:14px"><b style="font-size:18px">My classes: UTD Mechanical</b><div class="m-sub" style="margin:4px 0 12px">Every semester, what it teaches, lessons to watch now, clubs, internships and jobs.</div><button class="m-btn" data-cpo="utdme">Open my classes</button></div>`;
 function renderLearn(){
@@ -1952,7 +1953,7 @@ KK.init({ app: "vibha", skin: "manga", name: "Vibha", grade: 12, subs: () => [(w
  { n: "Curve Hunter", t: [["g9-graphing-parabolas", "Parabolas"], ["g9-quadratic-formula", "Quadratic formula"], ["g9-the-pythagorean-theorem", "Pythagorean theorem"], ["g9-similar-triangles", "Similar triangles"]] },
  { n: "Calculus Pilot", t: [["eng-derivative-slope-at-a-point", "Derivative"], ["eng-the-chain-rule", "Chain rule"], ["eng-integral-adding-up-tiny-pieces", "Integral"], ["eng-newton-s-three-laws", "Newton's laws"]] }
 ] }).fab("⚡ POWER-UPS");
-</script><script src="/learn-hub/kkplus.js?v=2"></script><script src="/learn-hub/classpath.js?v=20261223k"></script><script src="/learn-hub/plaincheck.js?v=1"></script><script src="/learn-hub/backplan.js?v=1"></script><script src="/learn-hub/kidstudy.js?v=11"></script>
+</script><script src="/learn-hub/kkplus.js?v=2"></script><script src="/learn-hub/classpath.js?v=20261223k"></script><script src="/learn-hub/plaincheck.js?v=1"></script><script src="/learn-hub/backplan.js?v=1"></script><script src="/learn-hub/notes.js?v=1"></script><script src="/learn-hub/kidstudy.js?v=11"></script>
 <script src="manga.js?v=2"></script>
 <script src="launch.js?v=2"></script>
 <script src="/vamfit/cook.js?v=4"></script><script src="feel.js?v=8"></script><script src="college.js?v=2"></script>
