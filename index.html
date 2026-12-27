@@ -1392,7 +1392,7 @@ function lockCard(){
   return `<div class="card m-card"><div class="card-label"><span>My college status</span></div>
     <div class="m-sub">Your schools, real deadlines and to-dos open only on a device Dad has approved. Do it once, together with Dad.</div>
     ${STATUS_MSG ? `<div class="m-sub" style="color:var(--accent)">${escapeH(STATUS_MSG)}</div>` : ""}
-    <button class="m-btn" onclick="GATE.show()">Add this device</button></div>`;
+    <button class="m-btn" style="margin-top:12px" onclick="GATE.show()">Add this device</button></div>`;
 }
 
 // ---- data helpers ----
@@ -1831,7 +1831,7 @@ const CFG = {
  }
 };
 const LS = "mw.v1." + CFG.name;
-let M; try { M = JSON.parse(localStorage.getItem(LS)) || {}; } catch (e) { M = {}; }
+let M; try { M = JSON.parse(localStorage.getItem(LS)); } catch (e) {} if (!M || typeof M !== 'object' || Array.isArray(M)) M = {};
 M.done = M.done || {}; M.asks = M.asks || []; M.kind = M.kind || "learn";
 const saveM = () => { try { localStorage.setItem(LS, JSON.stringify(M)); } catch (e) {} };
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -1953,7 +1953,7 @@ KK.init({ app: "vibha", skin: "manga", name: "Vibha", grade: 12, subs: () => [(w
  { n: "Curve Hunter", t: [["g9-graphing-parabolas", "Parabolas"], ["g9-quadratic-formula", "Quadratic formula"], ["g9-the-pythagorean-theorem", "Pythagorean theorem"], ["g9-similar-triangles", "Similar triangles"]] },
  { n: "Calculus Pilot", t: [["eng-derivative-slope-at-a-point", "Derivative"], ["eng-the-chain-rule", "Chain rule"], ["eng-integral-adding-up-tiny-pieces", "Integral"], ["eng-newton-s-three-laws", "Newton's laws"]] }
 ] }).fab("⚡ POWER-UPS");
-</script><script src="/learn-hub/kkplus.js?v=2"></script><script src="/learn-hub/classpath.js?v=20261223k"></script><script src="/learn-hub/plaincheck.js?v=1"></script><script src="/learn-hub/backplan.js?v=1"></script><script src="/learn-hub/notes.js?v=1"></script><script src="/learn-hub/kidstudy.js?v=20"></script><script src="/learn-hub/send.js?v=2"></script><script src="/learn-hub/textsize.js?v=1"></script>
+</script><script src="/learn-hub/kkplus.js?v=2"></script><script src="/learn-hub/classpath.js?v=20261223k"></script><script src="/learn-hub/plaincheck.js?v=1"></script><script src="/learn-hub/backplan.js?v=1"></script><script src="/learn-hub/notes.js?v=2"></script><script src="/learn-hub/kidstudy.js?v=21"></script><script src="/learn-hub/send.js?v=2"></script><script src="/learn-hub/textsize.js?v=1"></script>
 <script src="manga.js?v=2"></script>
 <script src="launch.js?v=2"></script>
 <script src="/vamfit/cook.js?v=4"></script><script src="feel.js?v=8"></script><script src="college.js?v=2"></script>
