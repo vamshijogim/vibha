@@ -1728,7 +1728,7 @@ function renderLearn(){
   const pick = { sfall:["calc","collin","stats"], sspring:["calc","collin","stats"], summer:["calc","algebra","stats"], fresh:["calc","stats"] }[sz.id] || ["calc","stats"];
   state.hard.forEach(x=>{ const k = SUBJ[x]; if (k && !pick.includes(k)) pick.unshift(k); });
   if (!subs[state.filter]) state.filter = pick[0];
-  let h = topBar("Learn") + pathCard() + (window.CLASSPATH && isMech() ? CP_CARD : "");
+  let h = topBar(TODAY() < "2027-06-01" ? "School" : "Learn") + pathCard() + (window.CLASSPATH && isMech() ? CP_CARD : "");
   h += `<p class="m-sub" style="margin-top:-8px">Picked for ${E(sz.n.toLowerCase())}${state.hard.length?" and what you said feels hard":""}. Tick a lesson when you finish it.</p>`;
   h += `<div class="chips-wrap"><div class="chips">${Object.entries(subs).filter(([k,s])=>k!=="all"&&k!=="sat"&&(!s.hide||pick.includes(k)||state.more||state.filter===k)).sort(([a],[b])=>(pick.indexOf(a)+1||99)-(pick.indexOf(b)+1||99)).map(([k,s])=>`<span class="chip ${state.filter===k?"active":""}" onclick="setFilter('${k}')">${E(s.name.replace(/^[^A-Za-z]+\s/,""))}</span>`).join("")}<span class="chip" onclick="toggleMore()">${state.more?"Less":"More"}</span><span class="chip" onclick="go('discover')">+ Find a course</span></div></div>`;
   h += renderSubjectView(state.filter);
@@ -1776,7 +1776,7 @@ function renderMe(){
   h += `<div class="card"><div class="m-row" style="margin-top:0"><button class="m-btn alt" onclick="shareProgress()">Share with Mom or Dad</button><button class="m-btn alt" onclick="exportData()">Back up my data</button><button class="m-btn alt" onclick="go('tutor')">AI tutor</button>${STATUS_STATE==="ok"?`<button class="m-btn alt" onclick="forgetDevice()">Lock college status</button>`:""}</div></div>`;
   appEl.innerHTML = h;
 }
-const NAVV = [["today","today","Today"],["learn","learn","Learn"],["plan","plan","Plan"],["college","college","College"],["me","me","Me"]];
+const NAVV = [["today","today","Today"],["learn","learn",TODAY() < "2027-06-01" ? "School" : "Learn"],["plan","plan","Plan"],["college","college","College"],["me","me","Me"]];
 const NAVOF = { today:"today", feel:"today", learn:"learn", discover:"learn", tutor:"learn", live:"learn", errlog:"learn", plan:"plan", college:"college", status:"college", aid:"college", collegeplan:"college", mentor:"college", me:"me" };
 function paintNav(){ const n=document.getElementById("nav"); if(!n.children.length) n.innerHTML = NAVV.map(([v,i,t])=>`<button data-v="${v}" onclick="go('${v}')">${ic(i)}${t}</button>`).join(""); n.querySelectorAll("button").forEach(b=>{ if(b.dataset.v===NAVOF[state.view]) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current"); }); }
 document.getElementById("dlg").addEventListener("click", e => { if (e.target === e.currentTarget) e.currentTarget.close(); });
@@ -1947,7 +1947,7 @@ mount();
 })();
 </script>
 
-<script>window.CX_V2=true;window.CX_SKIN="studio"</script><script src="/learn-hub/flow.js"></script><script src="/learn-hub/concepts.js?v=20261228a"></script><script src="/learn-hub/nolinks.js?v=4"></script><script src="/learn-hub/kidkit.js?v=12"></script><script>
+<script>window.CX_V2=true;window.CX_SKIN="studio"</script><script src="/learn-hub/flow.js"></script><script src="/learn-hub/concepts.js?v=20261228a"></script><script src="/learn-hub/nolinks.js?v=20261228"></script><script src="/learn-hub/kidkit.js?v=12"></script><script>
 KK.init({ app: "vibha", skin: "clean", name: "Vibha", grade: 12, subs: () => [(window.MYPATH ? MYPATH.goal() : "Mechanical engineering") + " (my goal)"].concat(typeof SUBJECTS === "object" ? Object.values(SUBJECTS).filter(s => !s.hide && !/All/.test(s.name)).map(s => s.name.replace(/^[^A-Za-z]+/, "")) : []), ladder: [
  { n: "Equation Engineer", t: [["g9-solving-two-step-equations", "Two-step equations"], ["g9-variables-on-both-sides", "x on both sides"], ["g9-inequalities-on-a-number-line", "Inequalities"]] },
  { n: "Line Runner", t: [["g9-slope-rise-over-run", "Slope"], ["g9-slope-intercept-form", "y = mx + b"], ["g9-systems-two-lines-cross", "Systems"]] },
@@ -1958,9 +1958,9 @@ KK.init({ app: "vibha", skin: "clean", name: "Vibha", grade: 12, subs: () => [(w
 </script><script src="/learn-hub/kkplus.js?v=3"></script><script src="/learn-hub/classpath.js?v=20261223k"></script><script src="/learn-hub/plaincheck.js?v=1"></script><script src="/learn-hub/backplan.js?v=1"></script><script src="/learn-hub/notes.js?v=2"></script><script src="/learn-hub/kidstudy.js?v=22"></script><script src="/learn-hub/send.js?v=4"></script><script src="/learn-hub/textsize.js?v=1"></script>
 <script src="manga.js?v=2"></script>
 <script src="launch.js?v=2"></script>
-<script src="/vamfit/cook.js?v=4"></script><script src="feel.js?v=9"></script><script src="college.js?v=2"></script><script src="/learn-hub/maths/tutor.js?v=5"></script><script src="/learn-hub/teen/teen.js?v=4"></script><script>
+<script src="/vamfit/cook.js?v=4"></script><script src="feel.js?v=9"></script><script src="college.js?v=2"></script><script src="/learn-hub/maths/tutor.js?v=5"></script><script src="/learn-hub/teen/teen.js?v=5"></script><script>
 if (window.MTUTOR) MTUTOR.init({ app: "vibha", up: 1, name: NAME });
-if (window.TEEN) { const col = TODAY() >= "2027-06-01"; TEEN.init({ app: "vibha", root: "#app", learn: "learn", grade: col ? 13 : 12, maths: col ? "Calculus and maths" : "Maths up to calculus", eg: col ? "statics" : "normal distribution", choices: 1, courses: col ? ["eng", "stat"] : ["apes", "stat", "eng"], view: () => state.view === "home" ? "today" : state.view, go: v => go(v),
+if (window.TEEN) { const col = TODAY() >= "2027-06-01"; TEEN.init({ app: "vibha", root: "#app", learn: "learn", grade: col ? 13 : 12, maths: col ? "Calculus and maths" : "Maths up to calculus", eg: col ? "statics" : "normal distribution", choices: 1, school: col ? "" : " ", courses: col ? ["eng", "stat"] : ["apes", "stat", "eng"], view: () => state.view === "home" ? "today" : state.view, go: v => go(v),
   steps: (d, m) => [{ act: "go", t: "Five questions", s: col ? "Engineering and statistics. How sure are you?" : "Your AP classes and engineering. How sure are you?", done: !!d.q }, { act: "talk", t: m && m.checked ? m.next || "Next maths lesson" : "Find my place on the maths path", s: m && m.checked ? (m.of ? `Maths lesson ${m.n} of ${m.of}. ` : "") + "About 10 minutes" : "A few questions, about 6 minutes", done: TEEN.talked() }, { act: "choices", t: "Pick a path", s: "What each choice leads to, and what it pays", done: !!d.o }],
   rows: {
     today: [[/^Next up/, "Next up", "Dates and the next 14 days"], [/^Feel good/, "Feel good today", "Food, a short workout, sleep"], [/^My progress/, "Progress and mentor", "What is done, and ask anything"], [/^Your real deadlines|^College/, "My college status", "Schools and real deadlines"], [/Engineering Files/, "Engineering manga", "One short episode"], [/^Notes and reminders/, "Notes and reminders", "Write it down once"], [/^Focus/, "Focus timer", "25 minutes, phone face down"], [/^Check-in/, "Check-in", "How is today?"]],
@@ -1969,6 +1969,6 @@ if (window.TEEN) { const col = TODAY() >= "2027-06-01"; TEEN.init({ app: "vibha"
   },
   hide: {} }); }
 </script>
-<script src="/learn-hub/sync.js?v=1"></script><script>if(window.SYNC)SYNC.start("V")</script>
+<script src="/learn-hub/sync.js?v=2"></script><script>if(window.SYNC)SYNC.start("V")</script>
 </body>
 </html>
