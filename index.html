@@ -94,6 +94,8 @@ dialog{border:1px solid var(--ln);border-radius:20px;background:var(--s1);color:
   <div class="modal" id="modal"></div>
 </div>
 
+<script>/* the back button first closes what is open on top (tutor, class page, one card), then the app gets it */
+window.BACKFIRST = 1; addEventListener("popstate", e => { for (const k of ["MTUTOR", "TEEN"]) if (window[k] && !e.cancelBubble) window[k]._.pop(e); }, true);</script>
 <script src="/learn-hub/keep.js?v=1"></script><script src="shield.js"></script>
 <script src="/learn-hub/path.js?v=1"></script>
 <script>
@@ -1945,17 +1947,27 @@ mount();
 })();
 </script>
 
-<script>window.CX_V2=true;window.CX_SKIN="manga"</script><script src="/learn-hub/flow.js"></script><script src="/learn-hub/concepts.js?v=20261224b"></script><script src="/learn-hub/nolinks.js?v=4"></script><script src="/learn-hub/kidkit.js?v=11"></script><script>
-KK.init({ app: "vibha", skin: "manga", name: "Vibha", grade: 12, subs: () => [(window.MYPATH ? MYPATH.goal() : "Mechanical engineering") + " (my goal)"].concat(typeof SUBJECTS === "object" ? Object.values(SUBJECTS).filter(s => !s.hide && !/All/.test(s.name)).map(s => s.name.replace(/^[^A-Za-z]+/, "")) : []), ladder: [
+<script>window.CX_V2=true;window.CX_SKIN="studio"</script><script src="/learn-hub/flow.js"></script><script src="/learn-hub/concepts.js?v=20261224b"></script><script src="/learn-hub/nolinks.js?v=4"></script><script src="/learn-hub/kidkit.js?v=12"></script><script>
+KK.init({ app: "vibha", skin: "clean", name: "Vibha", grade: 12, subs: () => [(window.MYPATH ? MYPATH.goal() : "Mechanical engineering") + " (my goal)"].concat(typeof SUBJECTS === "object" ? Object.values(SUBJECTS).filter(s => !s.hide && !/All/.test(s.name)).map(s => s.name.replace(/^[^A-Za-z]+/, "")) : []), ladder: [
  { n: "Equation Engineer", t: [["g9-solving-two-step-equations", "Two-step equations"], ["g9-variables-on-both-sides", "x on both sides"], ["g9-inequalities-on-a-number-line", "Inequalities"]] },
  { n: "Line Runner", t: [["g9-slope-rise-over-run", "Slope"], ["g9-slope-intercept-form", "y = mx + b"], ["g9-systems-two-lines-cross", "Systems"]] },
  { n: "Power Up", t: [["g9-exponent-rules", "Exponent rules"], ["g9-multiplying-polynomials", "Polynomials"], ["g9-factoring-quadratics", "Factoring"]] },
  { n: "Curve Hunter", t: [["g9-graphing-parabolas", "Parabolas"], ["g9-quadratic-formula", "Quadratic formula"], ["g9-the-pythagorean-theorem", "Pythagorean theorem"], ["g9-similar-triangles", "Similar triangles"]] },
  { n: "Calculus Pilot", t: [["eng-derivative-slope-at-a-point", "Derivative"], ["eng-the-chain-rule", "Chain rule"], ["eng-integral-adding-up-tiny-pieces", "Integral"], ["eng-newton-s-three-laws", "Newton's laws"]] }
 ] }).fab("⚡ POWER-UPS");
-</script><script src="/learn-hub/kkplus.js?v=2"></script><script src="/learn-hub/classpath.js?v=20261223k"></script><script src="/learn-hub/plaincheck.js?v=1"></script><script src="/learn-hub/backplan.js?v=1"></script><script src="/learn-hub/notes.js?v=2"></script><script src="/learn-hub/kidstudy.js?v=21"></script><script src="/learn-hub/send.js?v=3"></script><script src="/learn-hub/textsize.js?v=1"></script>
+</script><script src="/learn-hub/kkplus.js?v=2"></script><script src="/learn-hub/classpath.js?v=20261223k"></script><script src="/learn-hub/plaincheck.js?v=1"></script><script src="/learn-hub/backplan.js?v=1"></script><script src="/learn-hub/notes.js?v=2"></script><script src="/learn-hub/kidstudy.js?v=21"></script><script src="/learn-hub/send.js?v=4"></script><script src="/learn-hub/textsize.js?v=1"></script>
 <script src="manga.js?v=2"></script>
 <script src="launch.js?v=2"></script>
-<script src="/vamfit/cook.js?v=4"></script><script src="feel.js?v=8"></script><script src="college.js?v=2"></script>
+<script src="/vamfit/cook.js?v=4"></script><script src="feel.js?v=8"></script><script src="college.js?v=2"></script><script src="/learn-hub/maths/tutor.js?v=2"></script><script src="/learn-hub/teen/teen.js?v=1"></script><script>
+if (window.MTUTOR) MTUTOR.init({ app: "vibha", up: 1, name: NAME });
+if (window.TEEN) { const col = TODAY() >= "2027-06-01"; TEEN.init({ app: "vibha", root: "#app", learn: "learn", grade: col ? 13 : 12, maths: col ? "Calculus and maths" : "Maths up to calculus", eg: col ? "statics" : "normal distribution", choices: 1, courses: col ? ["eng", "stat"] : ["apes", "stat", "eng"], view: () => state.view === "home" ? "today" : state.view, go: v => go(v),
+  steps: (d, m) => [{ act: "go", t: "Five questions", s: col ? "Engineering and statistics. How sure are you?" : "Your AP classes and engineering. How sure are you?", done: !!d.q }, { act: "talk", t: m && m.checked ? m.next || "One maths idea" : "Find my maths starting point", s: m && m.checked ? "Talk it through. About 10 minutes" : "A few questions, about 6 minutes", done: TEEN.talked() }, { act: "choices", t: "Pick a path", s: "What each choice leads to, and what it pays", done: !!d.o }],
+  rows: {
+    today: [[/^Next up/, "Next up", "Dates and the next 14 days"], [/^Feel good/, "Feel good today", "Food, a short workout, sleep"], [/^My progress/, "Progress and mentor", "What is done, and ask anything"], [/^Your real deadlines|^College/, "My college status", "Schools and real deadlines"], [/Engineering Files/, "Engineering manga", "One short episode"], [/^Notes and reminders/, "Notes and reminders", "Write it down once"], [/^Focus/, "Focus timer", "25 minutes, phone face down"], [/^Check-in/, "Check-in", "How is today?"]],
+    learn: [[/^Study room/, "Study room", "Mentor, question bank, notes"], [/^My direction/, "My direction", "Change your goal any time"], [/^My classes/, "My classes at UTD", "Every semester"], [/^(Picked for|Math for Eng|Ask the AI tutor|\W*\d+% ·|\d\d\b)|In-app lessons|Picture, voice|^Calc|Live help/, "Lessons with pictures", "Calculus, statistics, college classes"]],
+    me: [[/^Wins/, "Wins", "What you finished"], [/^My progress/, "My progress", "The whole picture"], [/^My direction/, "My direction", "Change your goal any time"], [/^Interests/, "Interests", "Shapes your courses"], [/^What feels hard/, "What feels hard", "More practice there"], [/^How I learn/, "How I learn best", "Videos, practice, reading"], [/^My goal/, "My goal this semester", "One line"], [/^Accent/, "Accent color", "Make it yours"], [/^Share with/, "Share, backup, AI tutor", "Send or save"]]
+  },
+  hide: {} }); }
+</script>
 </body>
 </html>
