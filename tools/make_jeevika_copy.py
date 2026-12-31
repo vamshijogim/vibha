@@ -23,8 +23,12 @@ r('c.textContent = `', '''c.textContent = `
 .fl-page .m-btn,.fl-home .m-btn,.fl-dlg .m-btn{border:0;border-radius:980px;background:var(--ac);color:#fff;font:inherit;font-size:16px;font-weight:650;padding:0 18px;min-height:44px;cursor:pointer}.fl-page .m-btn.alt,.fl-home .m-btn.alt,.fl-dlg .m-btn.alt{background:var(--s3);color:var(--tx)}.m-btn:disabled{opacity:.6}
 .m-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.fl-page .back-btn{border:0;background:none;color:var(--mu);font:inherit;font-weight:600;min-height:44px;padding:0;cursor:pointer}.fl-page .chip{flex:none;padding:8px 14px}.fl-page .m-sub,.fl-home .m-sub{font-weight:400}.fl-page label b,.fl-home label b{font-size:17px;color:var(--tx);font-weight:650}
 #main:has(>.fl-page){display:block!important;columns:auto!important}.fl-page>.back-btn{display:block;margin:0 0 6px!important}''')
+# her notes box on Today: Vibha's app draws hers in index.html, so this line has to be added here (12/30: a new copy had lost it)
+NOTES_LINE = r'''{ const t1 = V.today; V.today = function () { t1(); const w = document.querySelector("#main .fl-home"); if (!w) return; const n = document.createElement("section"); n.className = "fl-home"; n.innerHTML = '<div class="card" id="nt-box" style="padding:16px"></div>'; w.before(n); const put = () => window.NOTES && NOTES.kid("nt-box", "jeevika"); if (window.NOTES) put(); else addEventListener("load", put, { once: true }); }; }'''
 i = s.rindex('`;')
 s = s[:i] + '.fl-dlg{background:#fff!important}.fl-plate .p0,.fl-seg i{fill:var(--s3)}.fl-undo{background:#1d1d1f!important;color:#fff!important}.fl-week i{color:#fff!important}.fl-wake input{color-scheme:light!important}.k1{color:#1b7f3b!important}.k2{color:#8f5200!important}.k3{color:#0b6b87!important}' + s[i:]
+k = s.rindex('if (state.name && FEEL_V() === "today") V.today();'); s = s[:k] + NOTES_LINE + '\n' + s[k:]
+assert 'NOTES' in s
 open(os.path.join(J, 'feel.js'), 'w').write(s)
 d = os.path.join(J, 'voice'); os.makedirs(d, exist_ok=True)
 for f in os.listdir(os.path.join(V, 'voice')): shutil.copy2(os.path.join(V, 'voice', f), d)
